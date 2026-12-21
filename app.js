@@ -10,6 +10,7 @@
   const pickCap = document.getElementById('pickCap');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tactile = matchMedia('(pointer: coarse)').matches;
+  if (tactile) document.querySelectorAll('.astuce').forEach(p => { p.textContent = p.textContent.replace(/^Click/, 'Tap'); });
 
   const MOIS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const pad3 = n => String(n + 1).padStart(3, '0');
@@ -76,7 +77,25 @@
   }
   /* Spirale (Lisboa) : les photos descendent en tournant autour d'un axe, comme dans
    * l'escalier de l'Elevador de Santa Justa, puis repartent de dos dans une 2e boucle à gauche. */
-  function spirale() {
+  const spirale = () => Object.assign(spiraleLarge(), { portrait: spiraleEtroite() });
+  /* variante pour écran en hauteur (téléphone) : tourbillon plus serré et plus proche, photos plus grandes à toucher */
+  function spiraleEtroite() {
+    const A = [], B = [], n = 40;
+    for (let i = 0; i <= n; i++) {
+      const u = i / n;
+      const th = Math.PI * .3 - (1 - u) * 2.2 * Math.PI;
+      const R = 200 + 110 * u;
+      A.push([140 + R * Math.sin(th), -40 + R * Math.cos(th) * 1.35, -2600 + 2420 * Math.pow(u, .85)]);
+    }
+    for (let i = 0; i <= n; i++) {
+      const u = i / n;
+      const th = -Math.PI / 2 - u * 1.8 * Math.PI;
+      const R = 450 - 170 * u;
+      B.push([-150 + R * Math.sin(th), -60 + R * Math.cos(th) * 1.3, -700 - 2000 * Math.pow(u, .8)]);
+    }
+    return { A: orienter(A), B: orienter(B), coude: .82 };
+  }
+  function spiraleLarge() {
     const A = [], B = [], n = 40;
     for (let i = 0; i <= n; i++) {             // branche A : tourbillon qui avance vers nous, photos de face
       const u = i / n;
@@ -291,12 +310,12 @@
   /* ---------- Sortie d'une photo du flux ---------- */
   function outPose() {
     const small = vw < 700;
-    const H = vh * (small ? .5 : .72);
-    const worldX = small ? vw * .12 : 0;        // le monde est décalé en mode portrait
+    const H = small ? Math.min(vh * .56, vw * .8 / .628) : vh * .72;   // téléphone : la photo ouverte prend presque toute la largeur
+    const worldX = vh > vw ? vw * .12 : 0;      // le monde est décalé en mode portrait (left: 38 %)
     // la photo sortie passe devant tout le flux (z positif) ; on compense la perspective
     const p = 1075 * k, z = 320 * k, f = (p - z) / p;
     const cx = small ? 0 : -vw / 4, y = small ? -vh * .08 : -vh * .02;
-    return { x: (cx + worldX) * f, y: y * f, z, s: H / CH * f, H, cx, yScreen: y };
+    return { x: cx * f + worldX, y: y * f, z, s: H / CH * f, H, cx, yScreen: y };
   }
 
   function clickFlux(g) {
@@ -459,6 +478,7 @@
         const front = L * Math.min(1, Math.max(0, (now - reveal.t0) / 1600)) * 1.1;
         o *= Math.min(1, Math.max(0, (front - s) / (GAP * 2)));
       }
+      if (pick && pick.g !== g && vw < 700) o *= 1 - .8 * ease(Math.min(1, pick.b));   // téléphone : le flux s'efface derrière la photo ouverte
       x *= k; y *= k; z *= k;
       let sc = 0.9;
       let away = 0;
@@ -535,7 +555,23 @@
   });
   addEventListener('pointerup', () => { drag = null; setTimeout(() => { dragMoved = false; }, 0); });
   addEventListener('pointercancel', () => { drag = null; });
-  stage.addEventListener('click', () => { if (pick && !dragMoved) closePick(); });
+  // au doigt, un toucher à côté d'un polaroid l'ouvre quand même (le plus proche, à moins de ~45 px de son bord)
+  function procheDuDoigt(cx, cy) {
+    let best = null, bd = 45;
+    for (const el of pool) {
+      if (el.g === null || el.style.visibility === 'hidden' || +el.style.getPropertyValue('--o') < .5) continue;
+      const r = el.getBoundingClientRect();
+      const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom);
+      const d = Math.hypot(dx, dy) - (+el.style.zIndex || 0) * 1e-6;
+      if (d < bd) { bd = d; best = el; }
+    }
+    return best;
+  }
+  stage.addEventListener('click', e => {
+    if (dragMoved) return;
+    if (pick) { closePick(); return; }
+    if (mode === 'flux' && tactile) { const el = procheDuDoigt(e.clientX, e.clientY); if (el) clickFlux(el.g); }
+  });
   addEventListener('pointermove', e => {
     if (!pick || pick.dir < 0 || pick.b < 1 || tactile) return;
     const el = pool[mod(pick.g, M)], r = el.getBoundingClientRect();
@@ -601,6 +637,7 @@
   }
   function applyMode(next) {
     mode = next;
+    setTimeout(() => signalerVue(), 0);
     body.classList.toggle('mode-grille', mode === 'grille');
     body.classList.toggle('mode-flux', mode === 'flux');
     if (mode === 'grille') scrollTo(0, 0);
@@ -711,6 +748,7 @@
     filtrer(AMIS); construireGrille();
     fadeBack.clear(); hover = null;
     for (const el of pool) { el.g = null; el.photo = -1; el.pull = 0; }
+    signalerVue();
   };
   // montre une image à la place du polaroid vide i (aperçu, puis photo enregistrée)
   function majImages(i, developper) {
@@ -726,7 +764,11 @@
       if (developper) { g.classList.remove('dev'); void g.offsetWidth; g.classList.add('dev'); g.style.setProperty('--dev-delay', '0ms'); }
     }
   }
+  // liste des photos de l'album affiché, pour la vue « caisse » (crate.js : téléphone à l'horizontale)
+  const signalerVue = () => dispatchEvent(new CustomEvent('sp:vue', { detail: { mode, album } }));
   window.Album = {
+    liste: () => photos.map((p, i) => ({ i, vide: estVide(i), src: src(i), mini: mini(i), legende: p.legende || '', lieu: p.lieu || '', date: formatDate(p.date), num: pad3(i) })).filter(x => !x.vide),
+    mode: () => mode,
     estVide,
     previsu(i, url) { photos[i] = { ...photos[i], url, mini: url }; majImages(i, true); },
     annuler(i) { photos[i] = { vide: true }; majImages(i); },
@@ -751,6 +793,7 @@
     Sons.jouer('theme', true);
     if (mode === 'flux') { t = -3; tTarget = 0; reveal = { t0: performance.now() }; }
     else { scrollTo(0, 0); arriveGrid(); }
+    signalerVue();
   }
 
   document.getElementById('toggleView').addEventListener('click', () => setMode(mode === 'grille' ? 'flux' : 'grille'));

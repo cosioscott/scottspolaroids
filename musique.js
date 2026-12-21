@@ -71,6 +71,7 @@
     const actif = surLeSite() && infos && infos.connected;
     $('.m-cherche').hidden = !actif;
     el.classList.toggle('inactif', !actif);
+    el.classList.toggle('absent', surLeSite() && !actif);   // en ligne, tant que Spotify n'est pas relié, on n'affiche pas la pastille
     if (!surLeSite()) etat.textContent = 'The playlist works on the real site: it can’t play in this preview.';
     else if (!infos || !infos.configured || !infos.connected) etat.textContent = 'Spotify isn’t connected yet.';
     else if (!n) etat.textContent = 'No songs yet. Search for one to start the playlist.';

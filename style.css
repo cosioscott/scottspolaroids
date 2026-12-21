@@ -370,6 +370,8 @@ body.cinema #vlog > a { color: #6d6a64; }
 /* ---------- Playlist partagée (album partagé) ---------- */
 #musique { display: none; position: fixed; left: 24px; bottom: 24px; z-index: 85; }
 body.album-amis #musique { display: block; }
+body.album-amis #musique.absent { display: none; }
+body.album-amis:has(#musique:not(.absent)) #grid { padding-bottom: 80px; }
 .m-pastille {
   display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px 9px 12px; border-radius: 999px; font-size: 11.5px;
   background: color-mix(in srgb, var(--bg) 80%, var(--fg) 20%); color: var(--fg);
@@ -420,3 +422,49 @@ body.album-amis #musique { display: block; }
   #musique { left: 14px; bottom: 14px; }
   .m-cherche input { font-size: 16px; }
 }
+
+/* ---------- Téléphone à l'horizontale, vue galerie : la caisse de polaroids (crate.js) ---------- */
+#crate, #crateBox { display: none; }
+body.crate-on #grid, body.crate-on #vlog { visibility: hidden; }
+body.crate-on #crate {
+  display: block; position: fixed; inset: 0; z-index: 15; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: var(--bg); perspective: var(--persp, 1200px); perspective-origin: 50% 50%;
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+#crate::before, #crate::after { content: ''; position: absolute; top: 0; bottom: 0; width: calc(7vw + env(safe-area-inset-left)); z-index: 2000; pointer-events: none; }
+#crate::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+#crate::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+.cr-row { position: absolute; left: 50%; top: calc(50% + 12px - var(--h) / 2); height: var(--h); width: 0; transform-style: preserve-3d; }
+.cr-item { position: absolute; left: 0; top: 0; width: var(--t); height: var(--h); transform-style: preserve-3d; will-change: transform; cursor: pointer; }
+#crate.arrive .cr-item { animation: cr-arrive .5s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes cr-arrive { from { opacity: 0; } }
+.cr-tranche {
+  position: absolute; inset: 0; box-sizing: border-box; padding: 9px 0;
+  display: flex; flex-direction: row; justify-content: space-between; align-items: center; writing-mode: vertical-rl;
+  background: hsl(45 14% calc(93% - var(--ton) * 4%)); color: #1b1a18; font-size: calc(var(--t) * .62); line-height: 1; white-space: nowrap; overflow: hidden;
+  box-shadow: inset -1px 0 0 rgba(0,0,0,.09), inset 1px 0 0 rgba(255,255,255,.5);
+}
+.cr-leg { overflow: hidden; text-overflow: ellipsis; max-height: 78%; }
+.cr-num { color: #8a8780; font-variant-numeric: tabular-nums; }
+.cr-face {
+  position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); transform-origin: 0 50%;
+  transform: translateX(var(--t)) rotateY(90deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: #e9e7e1; border-radius: calc(var(--w) * .03); overflow: hidden; visibility: hidden;
+}
+#crate.ouvert .cr-face { visibility: visible; }
+.cr-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cr-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.14), transparent 30%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.cr-astuce { position: absolute; left: 0; right: 0; bottom: calc(8px + env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 10.5px; color: var(--muted); transition: opacity .4s; z-index: 2001; pointer-events: none; }
+.cr-astuce.cache { opacity: 0; }
+
+body.crate-on #crateBox:not([hidden]) { display: grid; place-items: center; position: fixed; inset: 0; z-index: 25; touch-action: none; cursor: pointer; }
+.cb-fond { position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity .3s; }
+#crateBox.on .cb-fond { opacity: .93; }
+.cb-col { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; opacity: 0; transform: scale(.92); transition: opacity .3s, transform .45s cubic-bezier(.3,0,.1,1); }
+#crateBox.on .cb-col { opacity: 1; transform: none; }
+#crateBox.ferme .cb-col { opacity: 0; transform: scale(.96); transition-duration: .2s; }
+.cb-carte { height: min(calc(100dvh - 84px), 520px); aspect-ratio: .628; border-radius: 2.5%; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+.cb-carte img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cb-col figcaption { margin-top: 10px; text-align: center; display: grid; gap: 3px; }
+.cb-legende { font-size: 13px; }
+.cb-meta { font-size: 9.5px; color: var(--muted); }
