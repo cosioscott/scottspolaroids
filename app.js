@@ -312,11 +312,13 @@
   /* ---------- Sortie d'une photo du flux ---------- */
   function outPose() {
     const small = vw < 700 && vh > vw;   // téléphone tenu à la verticale
-    const H = small ? Math.min((vw - 8) / .628, vh - 76, (vh - 214) / .82) : vh * .72;   // téléphone : la photo ouverte en plein écran (toute la largeur), sans que la légende cache la photo
+    const paysage = tactile && vh < 560 && vw > vh;   // téléphone à l'horizontale
+    // téléphone vertical : la photo prend toute la largeur, la légende reste en dessous (jamais sur la photo)
+    const H = small ? Math.min((vw - 8) / .628, vh - 214) : paysage ? vh * .56 : vh * .72;
     const worldX = vh > vw ? vw * .12 : 0;      // le monde est décalé en mode portrait (left: 38 %)
     // la photo sortie passe devant tout le flux (z positif) ; on compense la perspective
     const p = 1075 * k, z = 320 * k, f = (p - z) / p;
-    const cx = small ? 0 : -vw / 4, y = small ? Math.min(0, 64 + H / 2 - vh / 2) : -vh * .02;   // juste sous la barre du haut
+    const cx = small ? 0 : -vw / 4, y = small ? Math.min(0, 64 + H / 2 - vh / 2) : paysage ? -vh * .07 : -vh * .02;   // juste sous la barre du haut
     return { x: cx * f + worldX, y: y * f, z, s: H / CH * f, H, cx, yScreen: y };
   }
 
@@ -397,8 +399,7 @@
     const o = outPose(), w = o.H * .628;
     pickCap.style.width = `${w}px`;
     pickCap.style.left = `calc(50% + ${o.cx - w / 2}px)`;
-    // téléphone : la légende reste visible en bas de l'écran, quitte à passer sur la bande blanche du polaroid
-    pickCap.style.top = vw < 700 && vh > vw ? `${Math.min(vh / 2 + o.yScreen + o.H / 2, vh - 150)}px` : `calc(50% + ${o.yScreen + o.H / 2}px)`;
+    pickCap.style.top = `calc(50% + ${o.yScreen + o.H / 2}px)`;
     pickCap.style.setProperty('--h', `${o.H}px`);
     pickClose.style.left = `calc(50% + ${Math.min(o.cx + w / 2 - 26, innerWidth / 2 - 44)}px)`;
     pickClose.style.top = `calc(50% + ${o.yScreen - o.H / 2 - 12}px)`;

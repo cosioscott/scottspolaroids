@@ -214,7 +214,10 @@ body.mode-grille #grid { display: grid; }
   .counter { top: 22px; left: 22px; }
   .close { top: 14px; right: 16px; }
   .keys { display: none; }
-  .pick-cap { padding-bottom: 54px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 85%, transparent) 25%); border-radius: 0 0 8px 8px; }
+}
+/* téléphone à la verticale : flèches sous la légende, texte sans fond */
+@media (max-width: 700px) and (orientation: portrait) {
+  .pick-cap { padding-bottom: 54px; }
   .pick-cap .step { top: auto; bottom: 10px; }
   .pick-cap .prev { right: auto; left: 0; }
   .pick-cap .next { left: auto; right: 0; }
