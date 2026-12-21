@@ -6,7 +6,8 @@
  * - toucher un polaroid : il sort de la caisse et s'affiche en grand ; glisser pour passer au suivant.
  * Notre propre code : même idée que la référence, rien n'en est repris. */
 (() => {
-  const mq = matchMedia('(orientation: landscape) and (max-height: 560px)');
+  // seulement un téléphone (écran tactile) tenu à l'horizontale
+  const mq = matchMedia('(orientation: landscape) and (max-height: 560px) and (pointer: coarse) and (hover: none)');
   const body = document.body;
   const jouer = (...a) => { try { Sons.jouer(...a); } catch (_) {} };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
