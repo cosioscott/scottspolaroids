@@ -18,6 +18,7 @@
   const pad3 = n => String(n + 1).padStart(3, '0');
   const mod = (a, n) => ((a % n) + n) % n;
   const lerp = (a, b, f) => a + (b - a) * f;
+  const easeOut = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const formatDate = iso => {
     if (!iso) return '';
@@ -357,11 +358,21 @@
     history.replaceState(null, '', location.pathname + location.search);
     lastInput = performance.now();
   }
+  // ordinateur : passer à la photo suivante fait glisser les photos ouvertes comme un carrousel
+  // (l'ancienne part sur le côté en s'effaçant, la nouvelle arrive de l'autre côté)
+  const GLISSE = 560;
+  let sortie = null;
   function switchPick(step, continu) {
     if (!pick || !step) return;
-    fadeBack.set(pick.g, performance.now());
+    const now = performance.now();
+    const glisse = !(vw < 700 && vh > vw) && !reduceMotion && pick.b >= 1;
+    if (glisse) {
+      sortie = { g: pick.g, t0: now, sens: Math.sign(step), flip: flip.v };
+      fadeBack.set(pick.g, now + GLISSE);   // elle ne revient dans le flux qu'une fois sortie
+    } else fadeBack.set(pick.g, now);
     const g = pick.g + step;
-    pick = { g, b: 1, dir: 1, t0: performance.now(), dur: 1, fadeIn: performance.now() };
+    pick = glisse ? { g, b: 1, dir: 1, t0: now, dur: 1, glisse: { t0: now, sens: Math.sign(step) } }
+                  : { g, b: 1, dir: 1, t0: now, dur: 1, fadeIn: now };
     retourner(0, true);
     if (!continu) tTarget += step;        // le flux avance d'une photo (en lecture auto, il avance déjà en continu)
     Sons.jouer('pas');
@@ -531,6 +542,12 @@
         lift = -12 * (1 - e) - up;
         o = Math.max(o, e);
         if (pick.fadeIn) o = Math.min(1, (now - pick.fadeIn) / 280);
+        if (pick.glisse) {                      // arrive de côté en apparaissant
+          const f = Math.min(1, (now - pick.glisse.t0) / GLISSE), eg = easeOut(f);
+          x += pick.glisse.sens * (1 - eg) * out.H * .628 * 1.12 * (out.s / (out.H / CH));
+          o = Math.min(1, f * 1.6);
+          if (f >= 1) pick.glisse = null;
+        }
         zi = 2000000;
         if (flip.v) {                           // retournement : demi-tour sur l'axe vertical, la carte avance un peu pendant le geste
           ry += Math.PI * flip.v;
@@ -544,11 +561,18 @@
           el.style.setProperty('--sh', (0.12 + 0.06 * tilt.lift).toFixed(3));
         }
       }
+      const sortant = !picked && sortie && sortie.g === g && now < sortie.t0 + GLISSE;
+      if (sortant) {                            // l'ancienne photo ouverte glisse sur le côté en s'effaçant
+        const f = (now - sortie.t0) / GLISSE, eg = easeOut(f);
+        x = out.x - sortie.sens * eg * out.H * .628 * 1.12 * (out.s / (out.H / CH)); y = out.y; z = out.z;
+        ry = sortie.flip ? Math.PI * sortie.flip : 0; rx = 0; sc = out.s; lift = 0;
+        o = Math.max(0, 1 - f * 1.5); zi = 1999999;
+      } else if (sortie && sortie.g === g && now >= sortie.t0 + GLISSE) sortie = null;
       // la photo ouverte est dessinée en grand puis réduite : le navigateur la rastérise à sa vraie taille (sinon elle est floue, surtout sur Safari / écrans Retina)
-      const HD = picked ? 2.6 : 1;
+      const HD = picked || sortant ? 2.6 : 1;
       if (el.hd !== HD) { el.hd = HD; if (HD > 1) el.style.setProperty('--ch', `${CH * HD}px`); else el.style.removeProperty('--ch'); }
       sc /= HD;
-      el.classList.toggle('picked', !!picked);
+      el.classList.toggle('picked', !!picked || sortant);
       el.classList.toggle('lifted', el.pull > .05 && !picked);
       el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateY(${ry}rad) rotateX(${rx}rad) scale(${sc}) translateY(${lift}%)`;
       // l'opacité va sur les faces : sur le polaroid lui-même, elle aplatirait la 3D (le dos ne se verrait plus)
