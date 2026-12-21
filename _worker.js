@@ -42,6 +42,10 @@ const TYPES = {
 const MAX = 95 * 1024 * 1024;
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 const jetonSuppr = async (pw, key) => (await hmac(pw, 'del:' + key)).slice(0, 32);
+const estAdmin = async (req, env) => {
+  const c = cookie(req, 'sp_admin');
+  return !!(c && env.ADMIN_PASSWORD && await egal(c, await hmac(env.ADMIN_PASSWORD, 'admin-amis')));
+};
 
 async function api(req, env, url, pw) {
   const B = env.UPLOADS;
@@ -85,6 +89,19 @@ async function api(req, env, url, pw) {
     return json({ key, del: await jetonSuppr(pw, key) }, 201);
   }
 
+  // Scott (administrateur) : se signale une fois avec ADMIN_PASSWORD, puis peut supprimer n'importe quelle photo
+  if (chemin === 'admin') {
+    if (req.method === 'GET') return json({ admin: await estAdmin(req, env) });
+    if (req.method !== 'POST') return json({ error: 'method' }, 405);
+    if (!env.ADMIN_PASSWORD) return json({ error: 'admin-unset' }, 503);
+    let mdp = '';
+    try { mdp = String((await req.json()).password || ''); } catch (_) {}
+    if (!(await egal(mdp, env.ADMIN_PASSWORD))) { await new Promise(r => setTimeout(r, 600)); return json({ error: 'forbidden' }, 403); }
+    const r = json({ admin: true });
+    r.headers.append('Set-Cookie', `sp_admin=${await hmac(env.ADMIN_PASSWORD, 'admin-amis')}; Path=/api/friends; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`);
+    return r;
+  }
+
   // lecture d'un fichier (avec prise en charge des plages, nécessaire aux vidéos sur iPhone)
   const key = 'amis/' + chemin.replace(/^f\//, '');
   if (!/^amis\/[0-9a-z]{9}-[0-9a-f]{8}$/.test(key)) return json({ error: 'not found' }, 404);
@@ -109,10 +126,10 @@ async function api(req, env, url, pw) {
     }
     return new Response(req.method === 'HEAD' ? null : obj.body, { status, headers: h });
   }
-  // suppression : seulement par la personne qui l'a ajouté (elle garde le jeton dans son navigateur)
+  // suppression : par la personne qui l'a ajoutée (elle garde le jeton dans son navigateur) ou par Scott (administrateur)
   if (req.method === 'DELETE') {
     const tok = url.searchParams.get('del') || '';
-    if (!(await egal(tok, await jetonSuppr(pw, key)))) return json({ error: 'forbidden' }, 403);
+    if (!(await egal(tok, await jetonSuppr(pw, key))) && !(await estAdmin(req, env))) return json({ error: 'forbidden' }, 403);
     await B.delete(key);
     return json({ ok: true });
   }

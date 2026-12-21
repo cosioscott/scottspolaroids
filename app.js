@@ -348,7 +348,7 @@
     if (!pick || pick.dir < 0) return;
     fondPhoto(-1);
     autoStop(true);
-    if (window.Amis) Amis.monter(null, -1);
+    if (window.Amis) { Amis.monter(null, -1); Amis.outils(null, -1); }
     pick = { g: pick.g, b: pick.b, from: pick.b, dir: -1, t0: performance.now(), dur: 800 };
     retourner(0);
     body.classList.remove('picking');
@@ -402,6 +402,7 @@
     const p = photos[i];
     pickCap.classList.toggle('vide', estVide(i));
     if (window.Amis) Amis.monter(estVide(i) || Amis.enCours() === i ? pickCap : null, i);
+    if (window.Amis) Amis.outils(amisOn && !estVide(i) ? pickCap : null, i);
     pickCap.querySelector('.legende').textContent = p.legende || '';
     pickCap.querySelector('.lieu').textContent = p.lieu || '';
     pickCap.querySelector('.date').textContent = formatDate(p.date);
@@ -823,6 +824,14 @@
     estVide,
     previsu(i, url) { photos[i] = { ...photos[i], url, mini: url }; majImages(i, true); },
     annuler(i) { photos[i] = { vide: true }; majImages(i); },
+    photo: i => photos[i],
+    // une photo de l'album partagé vient d'être supprimée : le polaroid redevient vide
+    vider(i) {
+      photos[i] = { vide: true }; majImages(i);
+      if (pick && mod(pick.g, N) === i) { autoStop(true); showCaption(i, true); }
+      if (current === i) fillCaption();
+      construireMenu();
+    },
     remplir(i, p) {
       photos[i] = p; majImages(i);
       if (pick && mod(pick.g, N) === i) showCaption(i, true);
@@ -895,6 +904,7 @@
     const p = photos[current];
     viewer.classList.toggle('vide', estVide(current));
     if (window.Amis) Amis.monter(estVide(current) || Amis.enCours() === current ? document.getElementById('caption') : null, current);
+    if (window.Amis) Amis.outils(amisOn && !estVide(current) ? document.getElementById('caption') : null, current);
     document.getElementById('cLegende').textContent = p.legende || '';
     document.getElementById('cLieu').textContent = p.lieu || '';
     document.getElementById('cDate').textContent = formatDate(p.date);
@@ -933,7 +943,7 @@
   }
   function closeViewer() {
     if (current < 0) return;
-    if (window.Amis) Amis.monter(null, -1);
+    if (window.Amis) { Amis.monter(null, -1); Amis.outils(null, -1); }
     Sons.jouer('fermer');
     current = -1;
     viewer.classList.remove('open');

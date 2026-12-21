@@ -66,8 +66,16 @@
         progres && progres(1);
         return { key, del: 'local' };
       },
+      async supprimer(key) {
+        await tx('readwrite', s => s.delete(key));
+        const u = urls.get(key); if (u) { URL.revokeObjectURL(u); urls.delete(key); }
+      },
     };
   })();
+  serveur.supprimer = async (key, del) => {
+    const r = await fetch('/api/friends/f/' + key.slice(5) + '?del=' + encodeURIComponent(del || ''), { method: 'DELETE', credentials: 'same-origin' });
+    if (!r.ok) throw Object.assign(new Error('delete ' + r.status), { status: r.status });
+  };
   const S = () => surLeSite() ? serveur : local;
 
   /* ---------- Les polaroids de l'album ---------- */
@@ -229,7 +237,75 @@
   // touches tapées dans les champs : ne pas piloter la trajectoire
   panneau.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); });
 
+  /* ---------- Supprimer une photo : la personne qui l'a ajoutée, ou Scott (administrateur) ---------- */
+  let admin = false;
+  const outils = document.createElement('div');
+  outils.className = 'amis-outils';
+  outils.innerHTML = `<button type="button" class="ao-suppr">Delete</button>
+    <span class="ao-conf" hidden>Delete it for everyone? <button type="button" class="ao-oui">Delete</button><button type="button" class="ao-non">Keep</button></span>
+    <span class="ao-etat" role="status"></span>`;
+  const $o = sel => outils.querySelector(sel);
+  ['click', 'pointerdown'].forEach(t => outils.addEventListener(t, e => e.stopPropagation()));
+  outils.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); });
+  let cible = -1;
+  function montrerOutils(conteneur, i) {
+    const p = conteneur && i >= 0 && window.Album && Album.photo(i);
+    const ok = p && !p.vide && p.cle && (admin || S().local || lireMiens()[p.cle]);
+    $o('.ao-conf').hidden = true; $o('.ao-suppr').hidden = false; $o('.ao-etat').textContent = '';
+    if (!ok) { outils.remove(); cible = -1; return; }
+    cible = i;
+    const ligne = conteneur.querySelector('.meta') || conteneur;   // sur la ligne « Added by … · date »
+    if (outils.parentNode !== ligne) ligne.appendChild(outils);
+  }
+  $o('.ao-suppr').addEventListener('click', () => { $o('.ao-suppr').hidden = true; $o('.ao-conf').hidden = false; jouer('souleve'); });
+  $o('.ao-non').addEventListener('click', () => { $o('.ao-conf').hidden = true; $o('.ao-suppr').hidden = false; });
+  $o('.ao-oui').addEventListener('click', async () => {
+    const i = cible, p = i >= 0 && Album.photo(i);
+    if (!p || !p.cle) return;
+    $o('.ao-conf').hidden = true; $o('.ao-etat').textContent = 'Deleting…';
+    try {
+      await S().supprimer(p.cle, lireMiens()[p.cle]);
+      items = items.filter(it => it.key !== p.cle);
+      const m = lireMiens(); delete m[p.cle]; try { localStorage.setItem('sp_mine', JSON.stringify(m)); } catch (_) {}
+      outils.remove(); cible = -1;
+      Album.vider(i);
+      jouer('fermer');
+    } catch (e) {
+      $o('.ao-suppr').hidden = false;
+      $o('.ao-etat').textContent = e.status === 403 ? 'Only the person who added it (or Scott) can delete it.' : 'It didn’t work. Try again.';
+    }
+  });
+  // Scott se signale une fois : https://scottspolaroids.pages.dev/?album=friends&admin
+  async function verifierAdmin() {
+    if (!surLeSite()) return;
+    try { admin = !!(await (await fetch('/api/friends/admin', { credentials: 'same-origin', cache: 'no-store' })).json()).admin; } catch (_) {}
+    if (!admin && new URLSearchParams(location.search).has('admin')) demanderAdmin();
+  }
+  function demanderAdmin() {
+    const d = document.createElement('form');
+    d.className = 'amis-admin';
+    d.innerHTML = `<p>Admin: type your admin password to delete any photo of the shared album.</p>
+      <input type="password" autocomplete="current-password" aria-label="Admin password" placeholder="Admin password">
+      <button type="submit">Unlock</button><button type="button" class="aa-non">Cancel</button><p class="aa-etat" role="status"></p>`;
+    ['click', 'pointerdown', 'keydown'].forEach(t => d.addEventListener(t, e => e.stopPropagation()));
+    d.querySelector('.aa-non').addEventListener('click', () => d.remove());
+    d.addEventListener('submit', async e => {
+      e.preventDefault();
+      const r = await fetch('/api/friends/admin', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: d.querySelector('input').value }) }).catch(() => null);
+      const st = d.querySelector('.aa-etat');
+      if (r && r.ok) {
+        admin = true; d.remove();
+        const q = new URLSearchParams(location.search); q.delete('admin');
+        history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+        window.rafraichirAmis && window.rafraichirAmis();
+      } else st.textContent = r && r.status === 503 ? 'ADMIN_PASSWORD isn’t set in Cloudflare yet.' : 'Wrong password.';
+    });
+    document.body.appendChild(d);
+    setTimeout(() => d.querySelector('input').focus(), 50);
+  }
+
   window.Amis = {
+    outils: montrerOutils,
     photos,
     charger,
     monter,
@@ -237,5 +313,5 @@
     enCours: () => brouillon ? brouillon.i : -1,
     n: () => items.filter(it => it.type === 'photo').length,
   };
-  (window.gateOuverte || Promise.resolve()).then(() => charger());
+  (window.gateOuverte || Promise.resolve()).then(() => { charger(); verifierAdmin(); });
 })();

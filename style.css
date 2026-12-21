@@ -15,6 +15,7 @@ body.light {
 html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); }
 body { transition: background .5s, color .5s; -webkit-font-smoothing: antialiased; }
 body.mode-flux { overflow: hidden; height: 100vh; height: 100dvh; }
+html:has(body.mode-grille), body.mode-grille { overflow-x: clip; }   /* la grille zoomée ne doit pas élargir la page sur téléphone */
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
 
 /* ---------- En-tête ---------- */
@@ -494,3 +495,20 @@ body.crate-on #crateBox:not([hidden]) { display: grid; place-items: center; posi
 .cb-col figcaption { margin-top: 10px; text-align: center; display: grid; gap: 3px; }
 .cb-legende { font-size: 13px; }
 .cb-meta { font-size: 9.5px; color: var(--muted); }
+
+/* Album partagé : supprimer une photo (la personne qui l'a ajoutée, ou Scott) */
+.amis-outils { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-left: 8px; color: var(--muted); pointer-events: auto; vertical-align: middle; }
+.amis-outils button { font: inherit; color: var(--muted); background: none; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); border-radius: 999px; padding: 3px 9px; cursor: pointer; }
+.amis-outils button:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+.amis-outils .ao-conf { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; color: var(--fg); }
+.amis-outils .ao-conf[hidden], .amis-outils button[hidden] { display: none; }
+.amis-outils .ao-oui { color: #fff !important; background: #b3261e !important; border-color: #b3261e !important; }
+.amis-outils .ao-etat:empty { display: none; }
+@media (pointer: coarse) { .amis-outils button { padding: 7px 12px; } }
+@media (max-width: 700px) { .amis-outils { display: flex; margin: 10px 0 0; white-space: normal; } }
+.amis-admin { position: fixed; z-index: 90; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(320px, calc(100vw - 32px)); box-sizing: border-box; padding: 18px; border-radius: 14px; background: var(--bg); color: var(--fg); border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); box-shadow: 0 20px 60px rgba(0,0,0,.4); display: grid; gap: 10px; font-size: 13px; }
+.amis-admin p { margin: 0; }
+.amis-admin input { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: transparent; color: var(--fg); }
+.amis-admin button { font: inherit; padding: 9px 12px; border-radius: 999px; border: 0; cursor: pointer; background: var(--fg); color: var(--bg); }
+.amis-admin .aa-non { background: none; color: var(--muted); }
+.amis-admin .aa-etat { color: var(--muted); min-height: 1em; }
