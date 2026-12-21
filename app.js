@@ -8,8 +8,10 @@
   const viewer = document.getElementById('viewer');
   const track = document.getElementById('track');
   const pickCap = document.getElementById('pickCap');
+  const pickClose = document.getElementById('pickClose');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tactile = matchMedia('(pointer: coarse)').matches;
+  const estMobile = () => innerWidth < 700 || (tactile && Math.min(innerWidth, innerHeight) < 560);
   if (tactile) document.querySelectorAll('.astuce').forEach(p => { p.textContent = p.textContent.replace(/^Click/, 'Tap'); });
 
   const MOIS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -139,7 +141,7 @@
   let cheminNom = 'ruban';
   function useChemin(nom) {
     cheminNom = nom;
-    const c0 = CHEMINS[nom] || CHEMINS.ruban;
+    const c0 = (estMobile() ? null : CHEMINS[nom]) || CHEMINS.ruban;   // sur téléphone, tous les albums suivent la même trajectoire (celle de London 2022)
     const c = (innerHeight > innerWidth && c0.portrait) || c0;   // variante plus étroite pour un écran en hauteur
     PA = c.A; PB = c.B; cA = lengths(PA); cB = lengths(PB);
     LA = cA[cA.length - 1]; LB = cB[cB.length - 1]; L = LA + LB;
@@ -310,11 +312,11 @@
   /* ---------- Sortie d'une photo du flux ---------- */
   function outPose() {
     const small = vw < 700;
-    const H = small ? Math.min(vh * .56, vw * .8 / .628) : vh * .72;   // téléphone : la photo ouverte prend presque toute la largeur
+    const H = small ? Math.min(vh * .56 * 1.5, vh - 250, (vw - 20) / .628) : vh * .72;   // téléphone : la photo ouverte prend toute la largeur (+50 %, sans déborder)
     const worldX = vh > vw ? vw * .12 : 0;      // le monde est décalé en mode portrait (left: 38 %)
     // la photo sortie passe devant tout le flux (z positif) ; on compense la perspective
     const p = 1075 * k, z = 320 * k, f = (p - z) / p;
-    const cx = small ? 0 : -vw / 4, y = small ? -vh * .08 : -vh * .02;
+    const cx = small ? 0 : -vw / 4, y = small ? Math.min(-vh * .08, 70 + H / 2 - vh / 2) : -vh * .02;   // sous la barre du haut
     return { x: cx * f + worldX, y: y * f, z, s: H / CH * f, H, cx, yScreen: y };
   }
 
@@ -377,6 +379,8 @@
     pickCap.style.left = `calc(50% + ${o.cx - w / 2}px)`;
     pickCap.style.top = `calc(50% + ${o.yScreen + o.H / 2}px)`;
     pickCap.style.setProperty('--h', `${o.H}px`);
+    pickClose.style.left = `calc(50% + ${Math.min(o.cx + w / 2 - 26, innerWidth / 2 - 44)}px)`;
+    pickClose.style.top = `calc(50% + ${o.yScreen - o.H / 2 - 12}px)`;
     pickCap.classList.remove('on');
     void pickCap.offsetWidth;
     setTimeout(() => { if (pick && pick.dir > 0) pickCap.classList.add('on'); }, quick ? 60 : 700);
@@ -419,6 +423,7 @@
     capPlay.setAttribute('aria-label', 'Play slideshow');
     if (!silencieux) Sons.jouer('declic');
   }
+  pickClose.addEventListener('click', e => { e.stopPropagation(); closePick(); });
   capPlay.addEventListener('click', e => { e.stopPropagation(); auto ? autoStop() : autoStart(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) autoStop(true); });
 
