@@ -1,0 +1,617 @@
+{
+  "albums": [
+    {
+      "id": "london-2022",
+      "titre": "London 2022",
+      "date": "2022",
+      "lieu": "London",
+      "trajectoire": "ruban"
+    },
+    {
+      "id": "lisboa-2022",
+      "titre": "Lisboa 2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "trajectoire": "vague"
+    },
+    {
+      "id": "amsterdam-2023",
+      "titre": "Amsterdam 2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "trajectoire": "canal",
+      "youtube": "5QrHqW8xO0U",
+      "affiche": "amsterdam1-08.jpg"
+    }
+  ],
+  "photos": [
+    {
+      "fichier": "scan1-03.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Fried chicken and iced tea",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-02.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Sandwich break",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-01.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Earl's Court station",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-06.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Flowers in the window",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-05.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "At the restaurant",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-04.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Lunch with friends",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-09.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Birthday plate",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-08.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "In front of Tower Bridge",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan1-07.jpg",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "In front of Tower Bridge",
+      "album": "london-2022"
+    },
+    {
+      "fichier": "scan2-01.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Selfie at Tower Bridge"
+    },
+    {
+      "fichier": "scan2-02.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Doughnut break"
+    },
+    {
+      "fichier": "scan2-03.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Canal-side terrace"
+    },
+    {
+      "fichier": "scan2-05.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Workout, part two"
+    },
+    {
+      "fichier": "scan2-04.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Workout"
+    },
+    {
+      "fichier": "scan2-06.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "By the white houses"
+    },
+    {
+      "fichier": "scan2-07.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Pink coat on the steps"
+    },
+    {
+      "fichier": "scan2-08.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Colourful houses"
+    },
+    {
+      "fichier": "scan3-03.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Pink jumper on the steps"
+    },
+    {
+      "fichier": "scan3-02.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Outside Lee Brothers, King's Cross"
+    },
+    {
+      "fichier": "scan3-01.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Fish and chips from Bread Ahead"
+    },
+    {
+      "fichier": "scan3-04.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Burgers and fries"
+    },
+    {
+      "fichier": "scan3-05.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Milkshake and burgers"
+    },
+    {
+      "fichier": "scan3-06.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "The burger tray"
+    },
+    {
+      "fichier": "scan3-07.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Chinatown by night"
+    },
+    {
+      "fichier": "scan3-08.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Under the Chinatown lanterns"
+    },
+    {
+      "fichier": "scan3-09.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Chocolate haul"
+    },
+    {
+      "fichier": "scan4-01.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Champagne and chocolates"
+    },
+    {
+      "fichier": "scan4-02.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Cheers for two"
+    },
+    {
+      "fichier": "scan4-03.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Face mask and a lie-in"
+    },
+    {
+      "fichier": "scan4-04.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "In front of Big Ben"
+    },
+    {
+      "fichier": "scan4-05.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Facing the London Eye"
+    },
+    {
+      "fichier": "scan4-06.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "The red phone box"
+    },
+    {
+      "fichier": "scan4-07.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "The Trafalgar Square lion"
+    },
+    {
+      "fichier": "scan4-08.jpg",
+      "album": "london-2022",
+      "date": "2022",
+      "lieu": "London",
+      "legende": "Feast at Jollibee"
+    },
+    {
+      "fichier": "lisboa1-01.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "On the tram"
+    },
+    {
+      "fichier": "lisboa1-02.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Tiled doorway"
+    },
+    {
+      "fichier": "lisboa1-03.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Pastéis de nata, two each"
+    },
+    {
+      "fichier": "lisboa1-04.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Clean plates"
+    },
+    {
+      "fichier": "lisboa1-05.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Meeting a peacock at the castle"
+    },
+    {
+      "fichier": "lisboa1-06.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Peace signs on the castle walls"
+    },
+    {
+      "fichier": "lisboa1-07.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Evening in Baixa"
+    },
+    {
+      "fichier": "lisboa1-08.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Selfie at Belém Tower"
+    },
+    {
+      "fichier": "lisboa1-09.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Tiles and Belém custard tarts"
+    },
+    {
+      "fichier": "lisboa2-01.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Time Out Market at night"
+    },
+    {
+      "fichier": "lisboa2-02.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Petiscos to share"
+    },
+    {
+      "fichier": "lisboa2-03.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Brunch spread"
+    },
+    {
+      "fichier": "lisboa2-04.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Under the umbrella street"
+    },
+    {
+      "fichier": "lisboa2-05.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Grilled chicken and fries"
+    },
+    {
+      "fichier": "lisboa2-06.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Smiles in a wood-panelled café"
+    },
+    {
+      "fichier": "lisboa2-07.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Late lunch together"
+    },
+    {
+      "fichier": "lisboa2-08.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Peace signs over brunch"
+    },
+    {
+      "fichier": "lisboa2-09.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "The flying bike at Ler Devagar"
+    },
+    {
+      "fichier": "lisboa3-01.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Into the dark"
+    },
+    {
+      "fichier": "lisboa3-02.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Axe throwing, his turn"
+    },
+    {
+      "fichier": "lisboa3-03.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Axe throwing, her turn"
+    },
+    {
+      "fichier": "lisboa3-04.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Seafood feast"
+    },
+    {
+      "fichier": "lisboa3-05.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Cracking the crab"
+    },
+    {
+      "fichier": "lisboa3-06.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Stocked up on water"
+    },
+    {
+      "fichier": "lisboa3-07.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Windy selfie by the Tagus"
+    },
+    {
+      "fichier": "lisboa3-08.jpg",
+      "album": "lisboa-2022",
+      "date": "2022",
+      "lieu": "Lisbon",
+      "legende": "Last lunch on red trays"
+    },
+    {
+      "fichier": "amsterdam1-03.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Brunch with friends"
+    },
+    {
+      "fichier": "amsterdam1-04.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Catching up"
+    },
+    {
+      "fichier": "amsterdam1-05.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Chicken and waffle fries"
+    },
+    {
+      "fichier": "amsterdam1-06.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Waffle fries, round two"
+    },
+    {
+      "fichier": "amsterdam1-07.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Drinks on the rooftop"
+    },
+    {
+      "fichier": "amsterdam1-08.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "At the A'DAM Lookout"
+    },
+    {
+      "fichier": "amsterdam1-09.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Above the IJ"
+    },
+    {
+      "fichier": "amsterdam2-01.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Riding the red horse"
+    },
+    {
+      "fichier": "amsterdam2-02.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Drinks and a menu"
+    },
+    {
+      "fichier": "amsterdam2-03.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "A smoke break"
+    },
+    {
+      "fichier": "amsterdam2-04.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Night out"
+    },
+    {
+      "fichier": "amsterdam2-05.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "All smiles"
+    },
+    {
+      "fichier": "amsterdam2-06.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Albert Cuyp Market"
+    },
+    {
+      "fichier": "amsterdam2-07.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Kibbeling to share"
+    },
+    {
+      "fichier": "amsterdam2-08.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Fries for two"
+    },
+    {
+      "fichier": "amsterdam2-09.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Squad in the sun"
+    },
+    {
+      "fichier": "amsterdam3-01.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Market day in the sun"
+    },
+    {
+      "fichier": "amsterdam3-02.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Ribs night"
+    },
+    {
+      "fichier": "amsterdam3-03.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Street food stop"
+    },
+    {
+      "fichier": "amsterdam3-04.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Cycling along the canal"
+    },
+    {
+      "fichier": "amsterdam3-05.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Night ride"
+    },
+    {
+      "fichier": "amsterdam3-06.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Wings for the table"
+    },
+    {
+      "fichier": "amsterdam3-07.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Burgers and wings"
+    },
+    {
+      "fichier": "amsterdam3-08.jpg",
+      "album": "amsterdam-2023",
+      "date": "2023",
+      "lieu": "Amsterdam",
+      "legende": "Wings, round two"
+    }
+  ]
+}
