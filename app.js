@@ -343,6 +343,7 @@
   }
   function closePick() {
     if (!pick || pick.dir < 0) return;
+    fondPhoto(-1);
     autoStop(true);
     if (window.Amis) Amis.monter(null, -1);
     pick = { g: pick.g, b: pick.b, from: pick.b, dir: -1, t0: performance.now(), dur: 800 };
@@ -365,7 +366,26 @@
     showCaption(mod(g, N), true);
     history.replaceState(null, '', '#/' + pad3(mod(g, N)));
   }
+  /* Essai : quand une photo est ouverte dans la trajectoire, le fond devient cette photo, très floue, avec du grain */
+  const ambiance = document.getElementById('ambiance'), ambCouches = ambiance.querySelectorAll('i');
+  let ambTour = 0, ambUrl = '';
+  function fondPhoto(i) {
+    const url = i < 0 || estVide(i) ? '' : mini(i);
+    if (url === ambUrl) return;
+    ambUrl = url;
+    if (!url) { ambiance.classList.remove('on'); return; }
+    const img = new Image();
+    img.onload = () => {
+      if (ambUrl !== url) return;
+      ambTour ^= 1;
+      ambCouches[ambTour].style.backgroundImage = `url("${url}")`;
+      ambCouches[ambTour].classList.add('vue'); ambCouches[ambTour ^ 1].classList.remove('vue');
+      ambiance.classList.add('on');
+    };
+    img.src = url;
+  }
   function showCaption(i, quick) {
+    fondPhoto(i);
     const p = photos[i];
     pickCap.classList.toggle('vide', estVide(i));
     if (window.Amis) Amis.monter(estVide(i) || Amis.enCours() === i ? pickCap : null, i);
