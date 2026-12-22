@@ -195,7 +195,9 @@
   let hover = null;                       // polaroid survolé
   // une souris immobile laissée là (ex. sur le bouton du mot de passe) ne doit pas « survoler » le flux et l'arrêter
   let sourisBougee = false;
-  addEventListener('pointermove', e => { if (e.movementX || e.movementY) sourisBougee = true; }, true);
+  let souris = null;   // dernière position de la souris (pour retrouver le polaroid survolé pendant que le flux défile)
+  addEventListener('pointermove', e => { if (e.movementX || e.movementY) sourisBougee = true; if (e.pointerType === 'mouse') souris = { x: e.clientX, y: e.clientY }; }, true);
+  document.addEventListener('pointerleave', () => { souris = null; hover = null; });
   let reveal = null, leaving = null;      // le flux se dessine / s'envole (changement de vue)
   const tilt = { x: 0, y: 0, tx: 0, ty: 0, on: false, lift: 0 };  // inclinaison de la photo ouverte
   // retournement de la photo ouverte : 0 = face, 1 = dos
@@ -474,7 +476,16 @@
       flip.v = u >= 1 ? flip.to : flip.from + (flip.to - flip.from) * e;
     }
     if (mode === 'flux') {
-      if (!reduceMotion && !pick && !drag && !hover && now - lastInput > 2200) tTarget += dt * 0.0006;  // défilement lent
+      // défilement lent ; il continue sous la souris (Scott le 2026-12-22), juste ralenti sur un polaroid survolé
+      if (!reduceMotion && !pick && !drag && now - lastInput > 2200) tTarget += dt * 0.0006 * (hover ? .35 : 1);
+      // le polaroid sous une souris immobile change pendant que le flux défile : on le recalcule
+      if (souris && sourisBougee && !tactile && !pick && !drag && now - (frame.verif || 0) > 120) {
+        frame.verif = now;
+        const sous = document.elementFromPoint(souris.x, souris.y);
+        const el = sous && sous.closest && sous.closest('.pol');
+        const nouveau = el && pool.includes(el) ? el : null;
+        if (nouveau !== hover) { hover = nouveau; if (hover) Sons.jouer('souleve'); }
+      }
       if (auto && pick && pick.dir > 0) tTarget += dt / 3000;   // lecture auto : la trajectoire avance sans s'arrêter, une photo toutes les 3 s
       t += (tTarget - t) * (1 - Math.pow(0.9, dt / 16.7));
       const cran = Math.floor(t);
