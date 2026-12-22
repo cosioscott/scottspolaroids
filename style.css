@@ -525,3 +525,7 @@ body.crate-on #crateBox:not([hidden]) { display: grid; place-items: center; posi
 .amis-admin button { font: inherit; padding: 9px 12px; border-radius: 999px; border: 0; cursor: pointer; background: var(--fg); color: var(--bg); }
 .amis-admin .aa-non { background: none; color: var(--muted); }
 .amis-admin .aa-etat { color: var(--muted); min-height: 1em; }
+
+/* téléphone : galerie seulement (Scott le 2026-12-22) */
+body.galerie-seule #toggleView { display: none; }
+body.galerie-seule.mode-flux #stage { visibility: hidden; }

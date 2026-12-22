@@ -17,7 +17,13 @@
     html.light { --bg: #fbfaf7; --fg: #1b1a18; --muted: #7a776f; }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); font-family: "Space Grotesk", system-ui, sans-serif; }
-    body { display: grid; place-items: center; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    body { display: grid; place-items: center; overflow: hidden; -webkit-font-smoothing: antialiased; isolation: isolate; }
+    /* grain de pellicule, comme sur le site */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .11;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+    html.light body::before { opacity: .12; filter: invert(1); }
     main { display: flex; flex-direction: column; align-items: center; gap: 34px; padding: 24px; }
 
     /* le dos d'un polaroid, qui s'incline vers la souris comme sur le site */

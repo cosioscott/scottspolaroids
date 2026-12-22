@@ -12,6 +12,9 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tactile = matchMedia('(pointer: coarse)').matches;
   const estMobile = () => innerWidth < 700 || (tactile && Math.min(innerWidth, innerHeight) < 560);
+  // téléphone : galerie seulement, pas de trajectoire (Scott le 2026-12-22)
+  const galerieSeule = () => tactile && Math.min(innerWidth, innerHeight) < 700;
+  if (galerieSeule()) document.body.classList.add('galerie-seule');
   if (tactile) document.querySelectorAll('.astuce').forEach(p => { p.textContent = p.textContent.replace(/^Click/, 'Tap'); });
 
   const MOIS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -227,7 +230,7 @@
     t = -3; tTarget = 0;                  // entrée : le flux se dessine depuis le fond
     reveal = { t0: performance.now() + 300 };
     requestAnimationFrame(frame);
-    if (new URLSearchParams(location.search).get('vue') === 'grille') setMode('grille', true);
+    if (galerieSeule() || new URLSearchParams(location.search).get('vue') === 'grille') setMode('grille', true);
     route();
   });
 
@@ -870,7 +873,7 @@
     signalerVue();
   }
 
-  document.getElementById('toggleView').addEventListener('click', () => setMode(mode === 'grille' ? 'flux' : 'grille'));
+  document.getElementById('toggleView').addEventListener('click', () => { if (!galerieSeule()) setMode(mode === 'grille' ? 'flux' : 'grille'); });
 
   /* ---------- Thème et son ---------- */
   const themeMeta = document.querySelector('meta[name="theme-color"]');
