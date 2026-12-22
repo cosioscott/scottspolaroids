@@ -88,6 +88,15 @@
     root.classList.toggle('ouvert', z > .02);
     astuce.classList.toggle('cache', z > .02 || !items.length || ouvert >= 0);
   }
+  // petit « tic » haptique quand un polaroid passe au centre ; appelé aussi depuis pointermove,
+  // car l'iPhone ne fait vibrer que pendant un événement du doigt
+  function tic(pos) {
+    const k = Math.round(pos);
+    if (k === dernierTic) return;
+    const t = performance.now();
+    if (dernierTic !== null && t - tTic > 45) { try { Sons.haptique(3); } catch (_) {} tTic = t; }
+    dernierTic = k;
+  }
   function boucle() {
     raf = 0;
     if (!actif) return;
@@ -101,12 +110,7 @@
     }
     c = tient ? cT : lerp(c, cT, .2);
     // petit « tic » haptique chaque fois qu'un polaroid passe au centre (au plus un toutes les 45 ms)
-    const k = Math.round(c);
-    if (k !== dernierTic) {
-      const t = performance.now();
-      if (dernierTic !== null && t - tTic > 45) { try { Sons.haptique(3); } catch (_) {} tTic = t; }
-      dernierTic = k;
-    }
+    tic(c);
     rendre();
     if (tient || Math.abs(c - cT) > .001 || Math.abs(z - zT) > .001 || Math.abs(v) > .002) raf = requestAnimationFrame(boucle);
     else { c = cT; z = zT; rendre(); }
@@ -138,6 +142,7 @@
       if (Math.abs(dx) + Math.abs(e.clientY - geste.y0) > 8) geste.bouge = true;
       const e1 = ecart(z) * (z < .5 ? 1.6 : 1);              // fermés, un doigt fait défiler plusieurs tranches
       cT = geste.c0 - dx / e1;
+      tic(clamp(cT, 0, Math.max(0, items.length - 1)));
       const now = performance.now(), dt = Math.max(1, now - geste.lt);
       v = -(e.clientX - geste.lx) / e1 / dt * 16;
       geste.lx = e.clientX; geste.lt = now;

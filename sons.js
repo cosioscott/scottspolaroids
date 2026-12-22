@@ -88,21 +88,13 @@ window.Sons = (() => {
 
   // retour haptique : Android a navigator.vibrate ; l'iPhone (Safari 18+) n'a pas cette API, mais un
   // interrupteur <input switch> touché par le code fait un petit « tic » du moteur haptique
-  let tic = null;
   function haptique(motif) {
     if (!tactile) return;
     if (navigator.vibrate) { navigator.vibrate(motif); return; }
-    try {
-      if (!tic) {
-        tic = document.createElement('label');
-        tic.setAttribute('aria-hidden', 'true');
-        tic.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';
-        const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
-        tic.appendChild(i);
-        tic.addEventListener('click', e => e.stopPropagation());   // ce clic ne doit rien fermer sur la page
-        document.body.appendChild(tic);
-      }
-      tic.click();
+    try {   // nouveau <label> à chaque fois, dans <head>, cliqué puis retiré (iOS 18+, pendant un geste)
+      const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.style.display = 'none';
+      const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', '');
+      l.appendChild(i); document.head.appendChild(l); l.click(); l.remove();
     } catch (_) {}
   }
   function jouer(nom, ...args) {
