@@ -62,6 +62,7 @@
     <p class="err" id="err" role="alert">Wrong password</p>
   </main>
   <script>
+  (() => {
     const q = new URLSearchParams(location.search);
     const next = q.get('next');
     if (next && next.startsWith('/') && !next.startsWith('//')) document.getElementById('next').value = next;
@@ -86,7 +87,9 @@
       on = Math.abs(px) < 1.6 && Math.abs(py) < 1.4;
       tx = on ? Math.max(-1, Math.min(1, px)) : 0; ty = on ? Math.max(-1, Math.min(1, py)) : 0;
     });
+    let fini = false;
     (function tick() {
+      if (fini) return;
       x += (tx - x) * .12; y += (ty - y) * .12; lift += ((on ? 1 : 0) - lift) * .12;
       card.style.setProperty('--ry', `${x * 0.16}rad`);
       card.style.setProperty('--rx', `${-y * 0.13}rad`);
@@ -95,6 +98,34 @@
       card.style.setProperty('--sy', `${8 + (6 + y * 4) * lift}px`);
       requestAnimationFrame(tick);
     })();
+
+    // Bon mot de passe : on ouvre le site DANS cette même page (sans rechargement), pour que le geste
+    // de la personne (Entrée ou clic sur →) compte encore et que la musique puisse démarrer tout de suite.
+    // Si quelque chose ne va pas, on retombe sur l'envoi classique du formulaire.
+    const f = document.getElementById('f');
+    let envoi = false;
+    f.addEventListener('submit', async e => {
+      if (envoi || !window.fetch || !('open' in document)) return;
+      e.preventDefault();
+      envoi = true;
+      // Safari n'autorise le son que sur un lecteur lancé pendant un geste : on le prépare maintenant (silence)
+      try {
+        const a = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
+        const p = a.play(); if (p) p.then(() => { if (a.src.startsWith('data:')) a.pause(); }).catch(() => {});
+        window.spAudio = a;
+      } catch (_) {}
+      let r;
+      try {
+        r = await fetch('/login', { method: 'POST', body: new URLSearchParams(new FormData(f)), credentials: 'same-origin', headers: { Accept: 'text/html' } });
+      } catch (_) { envoi = true; f.submit(); return; }
+      const fin = new URL(r.url);
+      if (!r.ok || fin.pathname === '/login' || fin.pathname === '/login.html') { location.replace(r.url); return; }
+      const html = await r.text();
+      fini = true;
+      history.replaceState(null, '', fin.pathname + fin.search + fin.hash);
+      document.open(); document.write(html); document.close();
+    });
+  })();
   </script>
 </body>
 </html>

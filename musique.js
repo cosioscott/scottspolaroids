@@ -45,7 +45,7 @@
   const $ = s => el.querySelector(s);
   const panneau = $('.m-panneau'), ouvre = $('.m-ouvre'), liste = $('.m-liste');
 
-  const audio = new Audio();
+  const audio = window.spAudio || new Audio();   // lecteur déjà autorisé par l'écran du mot de passe (Safari)
   audio.preload = 'auto';
   let pistes = [], n = 0, veutJouer = true, ordre = [];
 
