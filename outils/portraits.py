@@ -11,7 +11,7 @@ Nécessite Pillow.
 """
 import json, re, sys, unicodedata
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageOps
 
 RACINE = Path(__file__).resolve().parent.parent
 PHOTOS = RACINE / 'photos'
@@ -19,7 +19,7 @@ JSON = RACINE / 'photos.json'
 FENETRE = (83, 163, 1090, 1468)      # fenêtre photo dans photos/cadre.jpg (x, y, largeur, hauteur)
 MINI = (540, 860)
 HAUT = 0.2                           # recadrage vertical : 0 = tout en haut, 0.5 = centré
-FOND = '#dcdcda'                     # fond de studio gris clair, le même partout (choisi par Scott)
+FOND = '#f1f1f0'                     # fond de studio gris très clair, sans ombre, le même partout (choisi par Scott)
 # id, titre, premier et dernier numéro, trajectoire
 REGIONS = [
     ('kanto', 'Kanto', 1, 151, 'ruban'),
@@ -40,18 +40,11 @@ def simple(s):
     return re.sub(r'[^a-z0-9]', '', s.encode('ascii', 'ignore').decode().lower())
 
 
-def studio(couleur=FOND):
-    """Fond de portrait : couleur unie, lumière douce derrière le sujet, bords plus sombres."""
+def studio():
+    """Fond de portrait : gris très clair, uni, avec un léger grain de papier photo."""
     _, _, w, h = FENETRE
-    fond = Image.new('RGB', (w, h), couleur)
-    lueur = Image.new('L', (w // 8, h // 8), 0)
-    d = ImageDraw.Draw(lueur)
-    lw, lh = lueur.size
-    d.ellipse((lw * .08, lh * .08, lw * .92, lh * .72), fill=150)
-    lueur = lueur.filter(ImageFilter.GaussianBlur(24)).resize((w, h), Image.BICUBIC)
-    fond = Image.composite(Image.new('RGB', (w, h), '#f6f6f4'), Image.blend(fond, Image.new('RGB', (w, h), '#8c8c8a'), .22), lueur)
     grain = Image.effect_noise((w, h), 14).convert('RGB')
-    return Image.blend(fond, grain, .06)
+    return Image.blend(Image.new('RGB', (w, h), FOND), grain, .03)
 
 
 def enregistrer(image, nom):
@@ -104,10 +97,6 @@ def ajouter(dossier):
             im = ImageOps.contain(im, (int(w * .92), int(h * .86)), Image.LANCZOS)
             carte = studio().convert('RGBA')
             x, y = (w - im.width) // 2, min(int(h * .54 - im.height / 2), h - im.height - int(h * .06))
-            ombre = Image.new('L', (w // 8, h // 8), 0)      # ombre douce derrière le sujet
-            ombre.paste(im.getchannel('A').resize((im.width // 8, im.height // 8)).point(lambda a: a * 2 // 5), (x // 8, y // 8 + 5))
-            ombre = ombre.filter(ImageFilter.GaussianBlur(5)).resize((w, h), Image.BICUBIC)
-            carte.paste('#14100e', (0, 0), ombre)
             carte.alpha_composite(im, (x, y))
         else:
             carte = ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(.5, HAUT))

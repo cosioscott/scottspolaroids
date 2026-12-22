@@ -30,7 +30,7 @@
     return d ? `${MOIS[m - 1]} ${d}, ${y}` : `${MOIS[m - 1]} ${y}`;
   };
   // album partagé : photos venues du serveur (url) ou polaroids vides (vide)
-  const V = '?v=gris1';   // à changer quand des images gardent leur nom mais changent (sinon le navigateur montre les anciennes)
+  const V = '?v=gris2';   // à changer quand des images gardent leur nom mais changent (sinon le navigateur montre les anciennes)
   const src = i => { const p = photos[i]; return p.url || (p.vide ? 'photos/vide.jpg' : 'photos/' + p.fichier + V); };   // pleine taille
   const mini = i => { const p = photos[i]; return p.mini || p.url || (p.vide ? 'photos/mini/vide.jpg' : 'photos/mini/' + p.fichier + V); };   // miniature (flux, grille)
   const idPhoto = i => { const p = photos[i]; return !p || p.vide ? null : p.numero ? 'pk-' + p.numero : (p.cle || p.fichier || null); };   // pour les réactions / commentaires
