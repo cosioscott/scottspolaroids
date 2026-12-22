@@ -408,12 +408,12 @@ body.album-amis:has(#musique:not(.absent)) #grid { padding-bottom: 80px; }
 .m-pastille:hover { transform: translateY(-1px); }
 .m-n { color: var(--muted); }
 .m-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
-.m-eq i { width: 2.5px; height: 4px; border-radius: 1px; background: #1ed760; }
+.m-eq i { width: 2.5px; height: 4px; border-radius: 1px; background: #fa2d48; }
 #musique.joue .m-eq i { animation: m-eq .9s ease-in-out infinite alternate; }
 #musique.joue .m-eq i:nth-child(2) { animation-delay: -.3s; } #musique.joue .m-eq i:nth-child(3) { animation-delay: -.6s; }
 @keyframes m-eq { from { height: 3px; } to { height: 11px; } }
 .m-panneau {
-  position: absolute; left: 0; bottom: calc(100% + 10px); width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 620px); overflow: auto;
+  position: absolute; left: 0; bottom: calc(100% + 10px); width: min(360px, calc(100vw - 32px)); max-height: min(78vh, 640px); overflow: auto;
   box-sizing: border-box; padding: 16px; border-radius: 14px;
   background: color-mix(in srgb, var(--bg) 92%, var(--fg) 8%);
   box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent);
@@ -421,8 +421,12 @@ body.album-amis:has(#musique:not(.absent)) #grid { padding-bottom: 80px; }
 .m-panneau[hidden] { display: none; }
 .m-tete { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
 .m-tete p { margin: 0; font-size: 14px; font-weight: 500; }
-.m-spotify { font-size: 11px; color: #1ed760; text-decoration: none; }
-.m-spotify:hover { text-decoration: underline; }
+.m-ouvrir { font-size: 11px; color: #fa2d48; text-decoration: none; }
+.m-ouvrir:hover { text-decoration: underline; }
+.m-ajout { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: #fa2d48; color: #fff; text-decoration: none; font-size: 12.5px; }
+.m-ajout span { font-size: 16px; line-height: 1; }
+.m-ajout:hover { opacity: .9; }
+#musique.ouvert .m-eq i { animation: m-eq .9s ease-in-out infinite alternate; }
 .m-lecteur:empty, #musique.inactif .m-lecteur { display: none; }
 .m-lecteur { margin-bottom: 12px; border-radius: 12px; overflow: hidden; }
 .m-lecteur iframe { display: block; border: 0; }
