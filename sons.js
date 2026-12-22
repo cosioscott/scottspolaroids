@@ -86,20 +86,9 @@ window.Sons = (() => {
   };
   const VIBRE = { souleve: 4, pas: 5, ouvrir: 10, fermer: [6, 60, 10], declic: [8, 40, 8], theme: 6 };
 
-  // retour haptique : Android a navigator.vibrate ; l'iPhone (Safari 18+) n'a pas cette API, mais un
-  // interrupteur <input switch> touché par le code fait un petit « tic » du moteur haptique
-  function haptique(motif) {
-    if (!tactile) return;
-    if (navigator.vibrate) { navigator.vibrate(motif); return; }
-    try {   // nouveau <label> à chaque fois, dans <head>, cliqué puis retiré (iOS 18+, pendant un geste)
-      const l = document.createElement('label'); l.setAttribute('aria-hidden', 'true'); l.style.display = 'none';
-      const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', '');
-      l.appendChild(i); document.head.appendChild(l); l.click(); l.remove();
-    } catch (_) {}
-  }
   function jouer(nom, ...args) {
-    if (VIBRE[nom]) haptique(VIBRE[nom]);   // le retour haptique marche même son coupé
     if (!actif) return;
+    if (tactile && navigator.vibrate && VIBRE[nom]) navigator.vibrate(VIBRE[nom]);
     if (!ctx || ctx.state !== 'running') return;
     SONS[nom](ctx.currentTime + 0.005, ...args);
   }
@@ -109,5 +98,5 @@ window.Sons = (() => {
     document.dispatchEvent(new CustomEvent('sp:son', { detail: { on: actif } }));   // la musique suit le bouton son
     return actif;
   }
-  return { jouer, basculer, haptique, get actif() { return actif; } };
+  return { jouer, basculer, get actif() { return actif; } };
 })();
