@@ -155,8 +155,19 @@
         pistes.forEach(p => { const t = par.get(p.id); if (t && !p.preview) { p.preview = t.previewUrl || ''; if (!p.image && t.artworkUrl100) p.image = t.artworkUrl100.replace('100x100', '300x300'); } });
       } catch (_) {}
     }
+    const toutes = pistes.slice();
     pistes = pistes.filter(t => /^(https:\/\/|\/[^/])/.test(t.preview || ''));
-    if (!pistes.length) return;
+    if (!pistes.length) {
+      // pas d'extrait disponible : la pastille reste visible et ouvre la playlist dans Apple Music
+      console.warn('Music: no previews available', j.debug || '');
+      el.classList.remove('absent'); el.classList.add('sans-extrait');
+      const p = toutes[0];
+      $('.m-t1').textContent = p ? p.title : 'Shared playlist';
+      $('.m-a1').textContent = p ? p.artist : 'Apple Music';
+      if (p && p.image) $('.m-mini').src = p.image;
+      $('.m-pp').addEventListener('click', e => { e.stopImmediatePropagation(); open(j.playlist, '_blank', 'noopener'); }, true);
+      return;
+    }
     // ordre mélangé, différent à chaque visite
     for (let i = pistes.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pistes[i], pistes[k]] = [pistes[k], pistes[i]]; }
     liste.replaceChildren(...pistes.map((p, i) => {
