@@ -95,6 +95,7 @@ window.Sons = (() => {
   function basculer() {
     actif = !actif;
     try { localStorage.setItem('son', actif ? 'on' : 'off'); } catch (_) {}
+    document.dispatchEvent(new CustomEvent('sp:son', { detail: { on: actif } }));   // la musique suit le bouton son
     return actif;
   }
   return { jouer, basculer, get actif() { return actif; } };

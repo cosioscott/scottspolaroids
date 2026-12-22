@@ -137,132 +137,58 @@ async function api(req, env, url, pw) {
 }
 
 
-// ---------- Playlist Spotify partagée (album partagé) ----------
-// Réglages Cloudflare (Settings > Variables and Secrets) : SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET (secret),
-// ADMIN_PASSWORD (secret, différent du mot de passe du site : sert seulement à relier le compte Spotify de Scott).
-// Scott relie son compte une fois sur /spotify-setup ; le site garde ses jetons et l'id de la playlist dans R2 (spotify/).
-// Les amis cherchent et ajoutent des titres sans compte Spotify : le serveur les ajoute à la playlist de Scott.
-const SP_AUTH = 'spotify/auth.json';
-const SP_SCOPES = 'playlist-modify-public playlist-modify-private playlist-read-private';
-const SP_NOM_PLAYLIST = "Scott's Polaroids · Shared album";
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const page = (titre, corps) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titre)}</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0a;color:#e9e7e1;font:15px/1.5 system-ui,sans-serif}main{width:min(380px,90vw)}h1{font-size:20px;font-weight:500}input,button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #333;background:#161614;color:inherit;width:100%;box-sizing:border-box;margin-top:8px}button{background:#1ed760;color:#000;border:0;font-weight:600;cursor:pointer}a{color:#1ed760}p{color:#8a8780}</style></head><body><main>${corps}</main></body></html>`,
-  { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+// ---------- Playlist partagée : Apple Music (choix de Scott le 2026-12-22, à la place de Spotify) ----------
+// La playlist collaborative de Scott est publique : on lit sa page music.apple.com (liste des morceaux),
+// puis l'API publique iTunes donne pour chaque morceau un extrait de 30 s (previewUrl), sans compte ni clé.
+// Les amis ajoutent des morceaux dans l'app Apple Music avec le lien d'invitation.
+const APPLE_MUSIC = {
+  playlist: 'https://music.apple.com/fr/playlist/scotts-polaroids/pl.u-qxylKg6u8a2yjP',
+  invite: 'https://music.apple.com/fr/playlist/pl.u-qxylKg6u8a2yjP?a=join&it=qK8wQv7cxGmoKAhnXbAl',
+};
+const NAV = { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15', 'Accept-Language': 'fr,en;q=0.8' };
 
-async function spLire(B) { const o = await B.get(SP_AUTH); return o ? o.json() : null; }
-async function spEcrire(B, a) { await B.put(SP_AUTH, JSON.stringify(a), { httpMetadata: { contentType: 'application/json' } }); }
-async function spJeton(env, corps) {
-  const r = await fetch('https://accounts.spotify.com/api/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: 'Basic ' + btoa(env.SPOTIFY_CLIENT_ID + ':' + env.SPOTIFY_CLIENT_SECRET) },
-    body: new URLSearchParams(corps),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error('token ' + (j.error || r.status)), { code: j.error });
-  return j;
-}
-// jeton d'accès valide (rafraîchi si besoin) ; null si le compte n'est pas (ou plus) relié
-async function spAcces(env) {
-  const B = env.UPLOADS, a = await spLire(B);
-  if (!a || !a.refresh_token) return null;
-  if (a.access_token && a.expires_at > Date.now() + 60000) return a;
-  try {
-    const j = await spJeton(env, { grant_type: 'refresh_token', refresh_token: a.refresh_token });
-    a.access_token = j.access_token; a.expires_at = Date.now() + j.expires_in * 1000;
-    if (j.refresh_token) a.refresh_token = j.refresh_token;
-    await spEcrire(B, a);
-    return a;
-  } catch (e) {
-    if (e.code === 'invalid_grant') { a.refresh_token = ''; a.expire = true; await spEcrire(B, a); return null; }   // à relier de nouveau (tous les 6 mois)
-    throw e;
-  }
-}
-const spApi = (a, chemin, init = {}) => fetch('https://api.spotify.com/v1' + chemin, { ...init, headers: { Authorization: 'Bearer ' + a.access_token, 'Content-Type': 'application/json', ...(init.headers || {}) } });
-
-async function musique(req, env, url, pw) {
-  const B = env.UPLOADS;
-  const pret = !!(B && env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET);
-  const chemin = url.pathname.replace(/^\/api\/music\/?/, '');
-  if (!pret) return json({ configured: false, connected: false, tracks: [] });
-
-  if (chemin === '' && req.method === 'GET') {
-    const a = await spLire(B);
-    const objets = []; let cursor;
-    do { const r = await B.list({ prefix: 'spotify/t/', cursor, include: ['customMetadata'] }); objets.push(...r.objects); cursor = r.truncated ? r.cursor : undefined; } while (cursor);
-    const d = v => { try { return decodeURIComponent(v || ''); } catch (_) { return ''; } };
-    const tracks = objets.map(o => { const m = o.customMetadata || {}; return { uri: m.uri, title: d(m.title), artist: d(m.artist), image: m.image || '', name: d(m.name), date: m.date || '' }; })
-      .sort((x, y) => (x.date < y.date ? -1 : 1));
-    return json({ configured: true, connected: !!(a && a.refresh_token), playlist: a && a.playlist_id ? { id: a.playlist_id, url: 'https://open.spotify.com/playlist/' + a.playlist_id } : null, tracks });
-  }
-  if (chemin === 'search' && req.method === 'GET') {
-    const q = (url.searchParams.get('q') || '').trim().slice(0, 100);
-    if (!q) return json({ results: [] });
-    const a = await spAcces(env);
-    if (!a) return json({ error: 'not connected' }, 409);
-    const r = await spApi(a, '/search?' + new URLSearchParams({ q, type: 'track', limit: '10' }));
-    if (!r.ok) return json({ error: 'spotify ' + r.status }, 502);
-    const j = await r.json();
-    const results = (j.tracks?.items || []).filter(Boolean).map(t => ({
-      uri: t.uri, title: t.name, artist: (t.artists || []).map(x => x.name).join(', '),
-      image: (t.album?.images || []).slice(-1)[0]?.url || (t.album?.images || [])[0]?.url || '', ms: t.duration_ms,
-    }));
-    return json({ results });
-  }
-  if (chemin === 'add' && req.method === 'POST') {
-    const b = await req.json().catch(() => ({}));
-    const uri = String(b.uri || '');
-    if (!/^spotify:track:[A-Za-z0-9]{22}$/.test(uri)) return json({ error: 'uri' }, 400);
-    const a = await spAcces(env);
-    if (!a || !a.playlist_id) return json({ error: 'not connected' }, 409);
-    const id = uri.split(':')[2];
-    const deja = await B.list({ prefix: 'spotify/t/', include: ['customMetadata'] });
-    if (deja.objects.some(o => o.customMetadata?.uri === uri)) return json({ error: 'duplicate' }, 409);
-    const r = await spApi(a, `/playlists/${a.playlist_id}/items`, { method: 'POST', body: JSON.stringify({ uris: [uri] }) });
-    if (!r.ok) return json({ error: 'spotify ' + r.status }, 502);
-    const image = /^https:\/\/i\.scdn\.co\/image\/[A-Za-z0-9]+$/.test(b.image || '') ? b.image : '';
-    const meta = { uri, title: encodeURIComponent(String(b.title || '').slice(0, 120)), artist: encodeURIComponent(String(b.artist || '').slice(0, 120)), image, name: encodeURIComponent(String(b.name || '').trim().slice(0, 40)), date: new Date().toISOString() };
-    await B.put(`spotify/t/${Date.now().toString(36).padStart(9, '0')}-${id}`, '', { customMetadata: meta });
-    return json({ ok: true }, 201);
-  }
-  return json({ error: 'not found' }, 404);
-}
-
-// relier le compte Spotify de Scott (une fois, puis tous les 6 mois quand Spotify le redemande)
-async function spotifySetup(req, env, url) {
-  if (!env.UPLOADS || !env.SPOTIFY_CLIENT_ID || !env.SPOTIFY_CLIENT_SECRET || !env.ADMIN_PASSWORD)
-    return page('Spotify', '<h1>Spotify isn’t set up yet</h1><p>Add SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and ADMIN_PASSWORD in Cloudflare, plus the R2 binding UPLOADS, then redeploy.</p>');
-  const retour = url.origin + '/spotify-setup/callback';
-  if (url.pathname === '/spotify-setup' && req.method === 'GET') {
-    const a = await spLire(env.UPLOADS);
-    const etat = a && a.refresh_token ? `<p>Connected. Playlist: <a href="https://open.spotify.com/playlist/${esc(a.playlist_id)}" target="_blank" rel="noopener">open in Spotify</a>. You can connect again to switch account.</p>` : a && a.expire ? '<p>Spotify asked to connect again (it does every 6 months).</p>' : '<p>Not connected yet.</p>';
-    return page('Connect Spotify', `<h1>Shared playlist</h1>${etat}<form method="post"><input type="password" name="admin" placeholder="Admin password" autocomplete="current-password" required><button>Connect my Spotify</button></form>`);
-  }
-  if (url.pathname === '/spotify-setup' && req.method === 'POST') {
-    const f = await req.formData();
-    if (!(await egal(String(f.get('admin') || ''), env.ADMIN_PASSWORD))) { await new Promise(r => setTimeout(r, 600)); return page('Connect Spotify', '<h1>Wrong password</h1><p><a href="/spotify-setup">Try again</a></p>'); }
-    const state = crypto.randomUUID();
-    const q = new URLSearchParams({ response_type: 'code', client_id: env.SPOTIFY_CLIENT_ID, scope: SP_SCOPES, redirect_uri: retour, state, show_dialog: 'true' });
-    return new Response(null, { status: 303, headers: { Location: 'https://accounts.spotify.com/authorize?' + q, 'Set-Cookie': `sp_state=${await hmac(env.ADMIN_PASSWORD, state)}.${state}; Path=/spotify-setup; Max-Age=600; HttpOnly; Secure; SameSite=Lax`, 'Cache-Control': 'no-store' } });
-  }
-  if (url.pathname === '/spotify-setup/callback') {
-    const [sig, state] = (cookie(req, 'sp_state') || '.').split('.');
-    if (!state || state !== url.searchParams.get('state') || sig !== await hmac(env.ADMIN_PASSWORD, state)) return page('Spotify', '<h1>That didn’t work</h1><p><a href="/spotify-setup">Start again</a></p>');
-    if (url.searchParams.get('error')) return page('Spotify', '<h1>Cancelled</h1><p><a href="/spotify-setup">Start again</a></p>');
-    const j = await spJeton(env, { grant_type: 'authorization_code', code: url.searchParams.get('code') || '', redirect_uri: retour });
-    const B = env.UPLOADS, ancien = await spLire(B);
-    const a = { refresh_token: j.refresh_token, access_token: j.access_token, expires_at: Date.now() + j.expires_in * 1000, playlist_id: ancien?.playlist_id || '' };
-    const moi = await (await spApi(a, '/me')).json().catch(() => ({}));
-    if (!a.playlist_id || (ancien?.owner && ancien.owner !== moi.id)) {
-      const r = await spApi(a, '/me/playlists', { method: 'POST', body: JSON.stringify({ name: SP_NOM_PLAYLIST, public: true, description: 'Songs added by friends on Scott’s Polaroids.' }) });
-      if (!r.ok) return page('Spotify', `<h1>Couldn’t create the playlist</h1><p>Spotify answered ${r.status}. A Spotify Premium account is required for the app owner.</p>`);
-      a.playlist_id = (await r.json()).id;
+async function morceauxPlaylist() {
+  const r = await fetch(APPLE_MUSIC.playlist, { headers: NAV, cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!r.ok) throw new Error('apple ' + r.status);
+  const html = await r.text();
+  const m = html.match(/<script type="application\/json" id="serialized-server-data">([\s\S]*?)<\/script>/);
+  if (!m) throw new Error('format');
+  const d = JSON.parse(m[1]);
+  const sections = (d.data && d.data[0] && d.data[0].data && d.data[0].data.sections) || [];
+  const out = [];
+  for (const sec of sections) {
+    if (sec.itemKind !== 'trackLockup') continue;
+    for (const it of sec.items || []) {
+      const id = it.contentDescriptor && it.contentDescriptor.identifiers && it.contentDescriptor.identifiers.storeAdamID;
+      if (!id || !/^\d+$/.test(id)) continue;
+      const art = it.artwork && it.artwork.dictionary && it.artwork.dictionary.url;
+      out.push({
+        id, title: it.title || '',
+        artist: (it.subtitleLinks || []).map(l => l.title).join(', '),
+        image: art ? art.replace('{w}x{h}', '300x300').replace('{f}', 'jpg') : '',
+        url: it.contentDescriptor.url || '',
+      });
     }
-    a.owner = moi.id || '';
-    await spEcrire(B, a);
-    return page('Spotify', `<h1>Connected</h1><p>The shared playlist is ready: <a href="https://open.spotify.com/playlist/${esc(a.playlist_id)}" target="_blank" rel="noopener">open in Spotify</a>.</p><p><a href="/?album=friends">Back to the album</a></p>`);
   }
-  return page('Spotify', '<h1>Not found</h1>');
+  return out;
+}
+async function extraits(ids) {
+  const res = {};
+  for (let i = 0; i < ids.length; i += 150) {
+    const r = await fetch('https://itunes.apple.com/lookup?country=fr&entity=song&id=' + ids.slice(i, i + 150).join(','), { cf: { cacheTtl: 3600, cacheEverything: true } });
+    if (!r.ok) continue;
+    const j = await r.json();
+    for (const t of j.results || []) if (t.trackId && t.previewUrl) res[String(t.trackId)] = { preview: t.previewUrl, image: t.artworkUrl100 ? t.artworkUrl100.replace('100x100', '300x300') : '' };
+  }
+  return res;
+}
+async function musique() {
+  const pistes = await morceauxPlaylist();
+  const ex = await extraits(pistes.map(p => p.id));
+  const tracks = pistes.filter(p => ex[p.id]).map(p => ({ ...p, preview: ex[p.id].preview, image: p.image || ex[p.id].image }));
+  return new Response(JSON.stringify({ playlist: APPLE_MUSIC.playlist, invite: APPLE_MUSIC.invite, tracks }), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=60' },
+  });
 }
 
 export default {
@@ -288,13 +214,9 @@ export default {
     }
 
     const ok = cookie(req, COOKIE) === jeton;
-    if (url.pathname === '/spotify-setup' || url.pathname === '/spotify-setup/callback') {
-      if (!ok) return redirige(`/login?next=${encodeURIComponent('/spotify-setup')}`);
-      return spotifySetup(req, env, url);
-    }
-    if (url.pathname.startsWith('/api/music')) {
+    if (url.pathname === '/api/music') {
       if (!ok) return json({ error: 'auth' }, 401);
-      try { return await musique(req, env, url, pw); } catch (e) { return json({ error: 'spotify' }, 502); }
+      try { return await musique(); } catch (e) { return json({ error: 'apple', playlist: APPLE_MUSIC.playlist, invite: APPLE_MUSIC.invite, tracks: [] }, 502); }
     }
     if (url.pathname.startsWith('/api/friends')) {
       if (!ok) return json({ error: 'auth' }, 401);
