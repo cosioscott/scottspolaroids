@@ -6,11 +6,10 @@
 
 Une image s'appelle par son numéro (001.jpg, 25.png, 0025_nom.png) ou par le nom français (Bulbizarre.jpg).
 Elle est recadrée en portrait (haut de l'image privilégié) dans la fenêtre du cadre ;
-une image détourée (fond transparent) est posée sur le fond gris, cadrée serré, avec un rendu de flash ;
-ses couleurs principales sont notées dans photos.json pour le fond de la page.
+une image détourée (fond transparent) est posée sur le fond gris, cadrée serré, avec un rendu de flash.
 Nécessite Pillow.
 """
-import colorsys, functools, json, re, sys, unicodedata
+import functools, json, re, sys, unicodedata
 from multiprocessing import Pool
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
@@ -83,28 +82,6 @@ def studio():
     _, _, w, h = FENETRE
     grain = Image.effect_noise((w, h), 14).convert('RGB')
     return Image.blend(Image.new('RGB', (w, h), FOND), grain, .03)
-
-
-def palette(im):
-    """Les 3 couleurs qui résument le sujet, de la plus présente à la moins présente."""
-    petit = im.resize((96, 96), Image.BILINEAR)
-    px = [p[:3] for p in list(petit.getdata()) if p[3] > 200]
-    bande = Image.new('RGB', (len(px), 1))
-    bande.putdata(px)
-    q = bande.quantize(12, method=Image.MEDIANCUT, kmeans=4)
-    pal = q.getpalette()
-    couleurs = []
-    for n, i in q.getcolors():
-        c = tuple(pal[i * 3:i * 3 + 3])
-        _, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
-        # les contours noirs et les reflets blancs comptent peu, les couleurs vives davantage
-        couleurs.append((n / len(px) * (.15 + s) * (.1 if v < .25 else 1), c))
-    couleurs.sort(reverse=True)
-    choix = [couleurs[0][1]]
-    while len(choix) < 3:
-        ecart = lambda c: min(sum((a - b) ** 2 for a, b in zip(c, d)) ** .5 for d in choix)
-        choix.append(max(couleurs, key=lambda x: x[0] ** .5 * ecart(x[1]))[1])
-    return choix
 
 
 @functools.lru_cache(1)
@@ -200,28 +177,24 @@ def init(chemin):
             p = {'fichier': f'pk-{num}.jpg', 'album': ident, 'numero': num, 'lieu': f'No. {num} · {titre}', 'legende': noms[n - 1]}
             if num not in faits:
                 p.update(fichier=f'fond-{ident}.jpg', attente=True)
-            elif faits[num].get('couleurs'):
-                p['couleurs'] = faits[num]['couleurs']
             photos.append(p)
     ecrire({'albums': albums, 'photos': photos})
     print(f'{len(albums)} albums, {len(photos)} polaroids, {len(faits)} portraits gardés')
 
 
 def developper(tache):
-    """Une image -> un polaroid (photos/ et photos/mini/). Rend le numéro et les couleurs du sujet."""
+    """Une image -> un polaroid (photos/ et photos/mini/). Rend le numéro."""
     fichier, num = tache
     im = ImageOps.exif_transpose(Image.open(fichier)).convert('RGBA')
     _, _, w, h = FENETRE
     if im.getchannel('A').getextrema()[0] < 250:      # image détourée
         im = im.crop(im.getchannel('A').getbbox() or (0, 0, *im.size))
-        couleurs = palette(im)
         sujet, x, y = cadrer(im, int(num))
         carte = photo_flash(sujet, studio(), x, y)
     else:
-        couleurs = palette(im)
         carte = ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(.5, HAUT)).convert('RGB')
     enregistrer(carte, f'pk-{num}')
-    return num, ['#%02x%02x%02x' % c for c in couleurs]
+    return num
 
 
 def ajouter(dossier):
@@ -239,9 +212,9 @@ def ajouter(dossier):
         else:
             ignores.append(f.name)
     with Pool() as pool:
-        for num, couleurs in pool.imap_unordered(developper, taches):
+        for num in pool.imap_unordered(developper, taches):
             p = par_num[int(num)]
-            p.update(fichier=f'pk-{num}.jpg', couleurs=couleurs)      # couleurs : fond de la page quand la photo est ouverte
+            p['fichier'] = f'pk-{num}.jpg'
             p.pop('attente', None)
     ecrire(data)
     print(f'{len(taches)} portraits ajoutés')

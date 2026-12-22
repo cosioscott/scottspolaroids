@@ -408,22 +408,23 @@
     showCaption(mod(g, N), true);
     history.replaceState(null, '', '#/' + pad3(mod(g, N)));
   }
-  /* Photo ouverte (trajectoire, galerie ou caisse) : le fond de la page prend les couleurs du Pokémon
-   * (champ "couleurs" de photos.json), très floues, avec du grain. Mode sombre / clair : voir #ambiance dans style.css. */
+  /* Photo ouverte (trajectoire, galerie ou caisse) : le fond de la page devient cette photo, très floue, avec du grain */
   const ambiance = document.getElementById('ambiance'), ambCouches = ambiance.querySelectorAll('i');
-  let ambTour = 0, ambCle = '';
+  let ambTour = 0, ambUrl = '';
   function fondPhoto(i) {
-    const c = i >= 0 && photos[i] && photos[i].couleurs;
-    const cle = c ? c.join() : '';
-    if (cle === ambCle) return;
-    ambCle = cle;
-    ambiance.classList.toggle('on', !!c);
-    if (!c) return;
-    ambTour ^= 1;
-    const couche = ambCouches[ambTour];
-    couche.style.backgroundColor = c[0];
-    couche.style.backgroundImage = `radial-gradient(circle at 18% 22%, ${c[1]} 0, transparent 46%), radial-gradient(circle at 84% 80%, ${c[2]} 0, transparent 48%), radial-gradient(circle at 86% 14%, ${c[0]} 0, transparent 40%)`;
-    couche.classList.add('vue'); ambCouches[ambTour ^ 1].classList.remove('vue');
+    const url = i < 0 || !photos[i] || estVide(i) || photos[i].attente ? '' : mini(i);
+    if (url === ambUrl) return;
+    ambUrl = url;
+    if (!url) { ambiance.classList.remove('on'); return; }
+    const img = new Image();
+    img.onload = () => {
+      if (ambUrl !== url) return;
+      ambTour ^= 1;
+      ambCouches[ambTour].style.backgroundImage = `url("${url}")`;
+      ambCouches[ambTour].classList.add('vue'); ambCouches[ambTour ^ 1].classList.remove('vue');
+      ambiance.classList.add('on');
+    };
+    img.src = url;
   }
   addEventListener('sp:fond', e => fondPhoto(e.detail));   // caisse (crate.js)
   function showCaption(i, quick) {

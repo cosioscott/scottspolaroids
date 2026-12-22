@@ -61,1812 +61,1057 @@
    "album": "kanto",
    "numero": "001",
    "lieu": "No. 001 · Kanto",
-   "legende": "Bulbizarre",
-   "couleurs": [
-    "#489c2e",
-    "#9cf6e3",
-    "#ba3236"
-   ]
+   "legende": "Bulbizarre"
   },
   {
    "fichier": "pk-002.jpg",
    "album": "kanto",
    "numero": "002",
    "lieu": "No. 002 · Kanto",
-   "legende": "Herbizarre",
-   "couleurs": [
-    "#3f8d28",
-    "#f54773",
-    "#5ebac9"
-   ]
+   "legende": "Herbizarre"
   },
   {
    "fichier": "pk-003.jpg",
    "album": "kanto",
    "numero": "003",
    "lieu": "No. 003 · Kanto",
-   "legende": "Florizarre",
-   "couleurs": [
-    "#04c5db",
-    "#f74978",
-    "#499c2e"
-   ]
+   "legende": "Florizarre"
   },
   {
    "fichier": "pk-004.jpg",
    "album": "kanto",
    "numero": "004",
    "lieu": "No. 004 · Kanto",
-   "legende": "Salamèche",
-   "couleurs": [
-    "#eb7702",
-    "#fbf68b",
-    "#1b4542"
-   ]
+   "legende": "Salamèche"
   },
   {
    "fichier": "pk-005.jpg",
    "album": "kanto",
    "numero": "005",
    "lieu": "No. 005 · Kanto",
-   "legende": "Reptincel",
-   "couleurs": [
-    "#e23c2b",
-    "#f5e9a1",
-    "#f1c703"
-   ]
+   "legende": "Reptincel"
   },
   {
    "fichier": "pk-006.jpg",
    "album": "kanto",
    "numero": "006",
    "lieu": "No. 006 · Kanto",
-   "legende": "Dracaufeu",
-   "couleurs": [
-    "#015569",
-    "#ee8a01",
-    "#f1e476"
-   ]
+   "legende": "Dracaufeu"
   },
   {
    "fichier": "pk-007.jpg",
    "album": "kanto",
    "numero": "007",
    "lieu": "No. 007 · Kanto",
-   "legende": "Carapuce",
-   "couleurs": [
-    "#67bfe3",
-    "#6e331a",
-    "#dbcea7"
-   ]
+   "legende": "Carapuce"
   },
   {
    "fichier": "pk-008.jpg",
    "album": "kanto",
    "numero": "008",
    "lieu": "No. 008 · Kanto",
-   "legende": "Carabaffe",
-   "couleurs": [
-    "#90a6d8",
-    "#f5edba",
-    "#73523c"
-   ]
+   "legende": "Carabaffe"
   },
   {
    "fichier": "pk-009.jpg",
    "album": "kanto",
    "numero": "009",
    "lieu": "No. 009 · Kanto",
-   "legende": "Tortank",
-   "couleurs": [
-    "#7e5429",
-    "#78afd5",
-    "#f5f6f4"
-   ]
+   "legende": "Tortank"
   },
   {
    "fichier": "pk-010.jpg",
    "album": "kanto",
    "numero": "010",
    "lieu": "No. 010 · Kanto",
-   "legende": "Chenipan",
-   "couleurs": [
-    "#63b547",
-    "#ebe480",
-    "#d15b6e"
-   ]
+   "legende": "Chenipan"
   },
   {
    "fichier": "pk-011.jpg",
    "album": "kanto",
    "numero": "011",
    "lieu": "No. 011 · Kanto",
-   "legende": "Chrysacier",
-   "couleurs": [
-    "#569f16",
-    "#8fe52d",
-    "#72bc22"
-   ]
+   "legende": "Chrysacier"
   },
   {
    "fichier": "pk-012.jpg",
    "album": "kanto",
    "numero": "012",
    "lieu": "No. 012 · Kanto",
-   "legende": "Papilusion",
-   "couleurs": [
-    "#38afca",
-    "#cfd2d0",
-    "#07313d"
-   ]
+   "legende": "Papilusion"
   },
   {
    "fichier": "pk-013.jpg",
    "album": "kanto",
    "numero": "013",
    "lieu": "No. 013 · Kanto",
-   "legende": "Aspicot",
-   "couleurs": [
-    "#e5487d",
-    "#a88054",
-    "#f3ce93"
-   ]
+   "legende": "Aspicot"
   },
   {
    "fichier": "pk-014.jpg",
    "album": "kanto",
    "numero": "014",
    "lieu": "No. 014 · Kanto",
-   "legende": "Coconfort",
-   "couleurs": [
-    "#dfc701",
-    "#fffd00",
-    "#68620f"
-   ]
+   "legende": "Coconfort"
   },
   {
    "fichier": "pk-015.jpg",
    "album": "kanto",
    "numero": "015",
    "lieu": "No. 015 · Kanto",
-   "legende": "Dardargnan",
-   "couleurs": [
-    "#f3be2a",
-    "#d0d4d6",
-    "#6a84a8"
-   ]
+   "legende": "Dardargnan"
   },
   {
    "fichier": "pk-016.jpg",
    "album": "kanto",
    "numero": "016",
    "lieu": "No. 016 · Kanto",
-   "legende": "Roucool",
-   "couleurs": [
-    "#9e6427",
-    "#fdfbc6",
-    "#d2c494"
-   ]
+   "legende": "Roucool"
   },
   {
    "fichier": "pk-017.jpg",
    "album": "kanto",
    "numero": "017",
    "lieu": "No. 017 · Kanto",
-   "legende": "Roucoups",
-   "couleurs": [
-    "#de405c",
-    "#f7f1ba",
-    "#ecc369"
-   ]
+   "legende": "Roucoups"
   },
   {
    "fichier": "pk-018.jpg",
    "album": "kanto",
    "numero": "018",
    "lieu": "No. 018 · Kanto",
-   "legende": "Roucarnage",
-   "couleurs": [
-    "#c72f48",
-    "#e4daa7",
-    "#ab7a57"
-   ]
+   "legende": "Roucarnage"
   },
   {
    "fichier": "pk-019.jpg",
    "album": "kanto",
    "numero": "019",
    "lieu": "No. 019 · Kanto",
-   "legende": "Rattata",
-   "couleurs": [
-    "#833f86",
-    "#e9d9a0",
-    "#ad58b8"
-   ]
+   "legende": "Rattata"
   },
   {
    "fichier": "pk-020.jpg",
    "album": "kanto",
    "numero": "020",
    "lieu": "No. 020 · Kanto",
-   "legende": "Rattatac",
-   "couleurs": [
-    "#b87302",
-    "#fae491",
-    "#ae8161"
-   ]
+   "legende": "Rattatac"
   },
   {
    "fichier": "pk-021.jpg",
    "album": "kanto",
    "numero": "021",
    "lieu": "No. 021 · Kanto",
-   "legende": "Piafabec",
-   "couleurs": [
-    "#ce7c02",
-    "#e4c9ae",
-    "#e07572"
-   ]
+   "legende": "Piafabec"
   },
   {
    "fichier": "pk-022.jpg",
    "album": "kanto",
    "numero": "022",
    "lieu": "No. 022 · Kanto",
-   "legende": "Rapasdepic",
-   "couleurs": [
-    "#ca8540",
-    "#f9edc9",
-    "#f09f4e"
-   ]
+   "legende": "Rapasdepic"
   },
   {
    "fichier": "pk-023.jpg",
    "album": "kanto",
    "numero": "023",
    "lieu": "No. 023 · Kanto",
-   "legende": "Abo",
-   "couleurs": [
-    "#cbba23",
-    "#a175c0",
-    "#cd97f5"
-   ]
+   "legende": "Abo"
   },
   {
    "fichier": "pk-024.jpg",
    "album": "kanto",
    "numero": "024",
    "lieu": "No. 024 · Kanto",
-   "legende": "Arbok",
-   "couleurs": [
-    "#75718b",
-    "#e0c328",
-    "#b9b3da"
-   ]
+   "legende": "Arbok"
   },
   {
    "fichier": "pk-025.jpg",
    "album": "kanto",
    "numero": "025",
    "lieu": "No. 025 · Kanto",
-   "legende": "Pikachu",
-   "couleurs": [
-    "#f0c400",
-    "#ee0b1d",
-    "#75401c"
-   ]
+   "legende": "Pikachu"
   },
   {
    "fichier": "pk-026.jpg",
    "album": "kanto",
    "numero": "026",
    "lieu": "No. 026 · Kanto",
-   "legende": "Raichu",
-   "couleurs": [
-    "#dbc401",
-    "#674f2f",
-    "#fbfaf9"
-   ]
+   "legende": "Raichu"
   },
   {
    "fichier": "pk-027.jpg",
    "album": "kanto",
    "numero": "027",
    "lieu": "No. 027 · Kanto",
-   "legende": "Sabelette",
-   "couleurs": [
-    "#bea303",
-    "#e2c3a1",
-    "#fbe001"
-   ]
+   "legende": "Sabelette"
   },
   {
    "fichier": "pk-028.jpg",
    "album": "kanto",
    "numero": "028",
    "lieu": "No. 028 · Kanto",
-   "legende": "Sablaireau",
-   "couleurs": [
-    "#dfc302",
-    "#844f0a",
-    "#d2c0a4"
-   ]
+   "legende": "Sablaireau"
   },
   {
    "fichier": "pk-029.jpg",
    "album": "kanto",
    "numero": "029",
    "lieu": "No. 029 · Kanto",
-   "legende": "Nidoran♀",
-   "couleurs": [
-    "#bec9e6",
-    "#822b38",
-    "#5f6cb8"
-   ]
+   "legende": "Nidoran♀"
   },
   {
    "fichier": "pk-030.jpg",
    "album": "kanto",
    "numero": "030",
    "lieu": "No. 030 · Kanto",
-   "legende": "Nidorina",
-   "couleurs": [
-    "#97b5ca",
-    "#085d89",
-    "#c3e5f9"
-   ]
+   "legende": "Nidorina"
   },
   {
    "fichier": "pk-031.jpg",
    "album": "kanto",
    "numero": "031",
    "lieu": "No. 031 · Kanto",
-   "legende": "Nidoqueen",
-   "couleurs": [
-    "#74abd1",
-    "#7c4a33",
-    "#e2ce88"
-   ]
+   "legende": "Nidoqueen"
   },
   {
    "fichier": "pk-032.jpg",
    "album": "kanto",
    "numero": "032",
    "lieu": "No. 032 · Kanto",
-   "legende": "Nidoran♂",
-   "couleurs": [
-    "#018487",
-    "#bb95c4",
-    "#efc6f6"
-   ]
+   "legende": "Nidoran♂"
   },
   {
    "fichier": "pk-033.jpg",
    "album": "kanto",
    "numero": "033",
    "lieu": "No. 033 · Kanto",
-   "legende": "Nidorino",
-   "couleurs": [
-    "#029695",
-    "#caa2d2",
-    "#835c80"
-   ]
+   "legende": "Nidorino"
   },
   {
    "fichier": "pk-034.jpg",
    "album": "kanto",
    "numero": "034",
    "lieu": "No. 034 · Kanto",
-   "legende": "Nidoking",
-   "couleurs": [
-    "#b68abd",
-    "#07738d",
-    "#eaecf0"
-   ]
+   "legende": "Nidoking"
   },
   {
    "fichier": "pk-035.jpg",
    "album": "kanto",
    "numero": "035",
    "lieu": "No. 035 · Kanto",
-   "legende": "Mélofée",
-   "couleurs": [
-    "#e7bcc6",
-    "#573f2b",
-    "#c08281"
-   ]
+   "legende": "Mélofée"
   },
   {
    "fichier": "pk-036.jpg",
    "album": "kanto",
    "numero": "036",
    "lieu": "No. 036 · Kanto",
-   "legende": "Mélodelfe",
-   "couleurs": [
-    "#f5bcb4",
-    "#33261d",
-    "#916d68"
-   ]
+   "legende": "Mélodelfe"
   },
   {
    "fichier": "pk-037.jpg",
    "album": "kanto",
    "numero": "037",
    "lieu": "No. 037 · Kanto",
-   "legende": "Goupix",
-   "couleurs": [
-    "#fb8a00",
-    "#94552c",
-    "#fba25f"
-   ]
+   "legende": "Goupix"
   },
   {
    "fichier": "pk-038.jpg",
    "album": "kanto",
    "numero": "038",
    "lieu": "No. 038 · Kanto",
-   "legende": "Feunard",
-   "couleurs": [
-    "#e1d47a",
-    "#e36c0e",
-    "#faf69e"
-   ]
+   "legende": "Feunard"
   },
   {
    "fichier": "pk-039.jpg",
    "album": "kanto",
    "numero": "039",
    "lieu": "No. 039 · Kanto",
-   "legende": "Rondoudou",
-   "couleurs": [
-    "#1e5b67",
-    "#f5cad4",
-    "#e0b1ba"
-   ]
+   "legende": "Rondoudou"
   },
   {
    "fichier": "pk-040.jpg",
    "album": "kanto",
    "numero": "040",
    "lieu": "No. 040 · Kanto",
-   "legende": "Grodoudou",
-   "couleurs": [
-    "#254e5a",
-    "#dfb7c6",
-    "#fcdae5"
-   ]
+   "legende": "Grodoudou"
   },
   {
    "fichier": "pk-041.jpg",
    "album": "kanto",
    "numero": "041",
    "lieu": "No. 041 · Kanto",
-   "legende": "Nosferapti",
-   "couleurs": [
-    "#05b5f2",
-    "#a999e3",
-    "#048cc1"
-   ]
+   "legende": "Nosferapti"
   },
   {
    "fichier": "pk-042.jpg",
    "album": "kanto",
    "numero": "042",
    "lieu": "No. 042 · Kanto",
-   "legende": "Nosferalto",
-   "couleurs": [
-    "#03a4de",
-    "#b29de6",
-    "#07090a"
-   ]
+   "legende": "Nosferalto"
   },
   {
    "fichier": "pk-043.jpg",
    "album": "kanto",
    "numero": "043",
    "lieu": "No. 043 · Kanto",
-   "legende": "Mystherbe",
-   "couleurs": [
-    "#52ad34",
-    "#5693b1",
-    "#447487"
-   ]
+   "legende": "Mystherbe"
   },
   {
    "fichier": "pk-044.jpg",
    "album": "kanto",
    "numero": "044",
    "lieu": "No. 044 · Kanto",
-   "legende": "Ortide",
-   "couleurs": [
-    "#fc8801",
-    "#5785ad",
-    "#a9604b"
-   ]
+   "legende": "Ortide"
   },
   {
    "fichier": "pk-045.jpg",
    "album": "kanto",
    "numero": "045",
    "lieu": "No. 045 · Kanto",
-   "legende": "Rafflesia",
-   "couleurs": [
-    "#fe495d",
-    "#5a87af",
-    "#ed9731"
-   ]
+   "legende": "Rafflesia"
   },
   {
    "fichier": "pk-046.jpg",
    "album": "kanto",
    "numero": "046",
    "lieu": "No. 046 · Kanto",
-   "legende": "Paras",
-   "couleurs": [
-    "#f95e36",
-    "#e50543",
-    "#93abbd"
-   ]
+   "legende": "Paras"
   },
   {
    "fichier": "pk-047.jpg",
    "album": "kanto",
    "numero": "047",
    "lieu": "No. 047 · Kanto",
-   "legende": "Parasect",
-   "couleurs": [
-    "#d1013a",
-    "#fbc338",
-    "#fc673b"
-   ]
+   "legende": "Parasect"
   },
   {
    "fichier": "pk-048.jpg",
    "album": "kanto",
    "numero": "048",
    "lieu": "No. 048 · Kanto",
-   "legende": "Mimitoss",
-   "couleurs": [
-    "#833097",
-    "#ca072f",
-    "#cb9e74"
-   ]
+   "legende": "Mimitoss"
   },
   {
    "fichier": "pk-049.jpg",
    "album": "kanto",
    "numero": "049",
    "lieu": "No. 049 · Kanto",
-   "legende": "Aéromite",
-   "couleurs": [
-    "#c39acb",
-    "#e2b5e9",
-    "#907696"
-   ]
+   "legende": "Aéromite"
   },
   {
    "fichier": "pk-050.jpg",
    "album": "kanto",
    "numero": "050",
    "lieu": "No. 050 · Kanto",
-   "legende": "Taupiqueur",
-   "couleurs": [
-    "#c29784",
-    "#f9d4f1",
-    "#828588"
-   ]
+   "legende": "Taupiqueur"
   },
   {
    "fichier": "pk-051.jpg",
    "album": "kanto",
    "numero": "051",
    "lieu": "No. 051 · Kanto",
-   "legende": "Triopikeur",
-   "couleurs": [
-    "#b68e7c",
-    "#e6b49e",
-    "#87685a"
-   ]
+   "legende": "Triopikeur"
   },
   {
    "fichier": "pk-052.jpg",
    "album": "kanto",
    "numero": "052",
    "lieu": "No. 052 · Kanto",
-   "legende": "Miaouss",
-   "couleurs": [
-    "#c95a18",
-    "#f5eba3",
-    "#fce048"
-   ]
+   "legende": "Miaouss"
   },
   {
    "fichier": "pk-053.jpg",
    "album": "kanto",
    "numero": "053",
    "lieu": "No. 053 · Kanto",
-   "legende": "Persian",
-   "couleurs": [
-    "#e3d57e",
-    "#5d4e32",
-    "#b6a15b"
-   ]
+   "legende": "Persian"
   },
   {
    "fichier": "pk-054.jpg",
    "album": "kanto",
    "numero": "054",
    "lieu": "No. 054 · Kanto",
-   "legende": "Psykokwak",
-   "couleurs": [
-    "#fbc428",
-    "#fbf7cc",
-    "#e1a41f"
-   ]
+   "legende": "Psykokwak"
   },
   {
    "fichier": "pk-055.jpg",
    "album": "kanto",
    "numero": "055",
    "lieu": "No. 055 · Kanto",
-   "legende": "Akwakwak",
-   "couleurs": [
-    "#73a1da",
-    "#fbfaa7",
-    "#97d1fd"
-   ]
+   "legende": "Akwakwak"
   },
   {
    "fichier": "pk-056.jpg",
    "album": "kanto",
    "numero": "056",
    "lieu": "No. 056 · Kanto",
-   "legende": "Férosinge",
-   "couleurs": [
-    "#ba8551",
-    "#fdf0e3",
-    "#d1bfb0"
-   ]
+   "legende": "Férosinge"
   },
   {
    "fichier": "pk-057.jpg",
    "album": "kanto",
    "numero": "057",
    "lieu": "No. 057 · Kanto",
-   "legende": "Colossinge",
-   "couleurs": [
-    "#ad7948",
-    "#f9ebdf",
-    "#ccb9a8"
-   ]
+   "legende": "Colossinge"
   },
   {
    "fichier": "pk-058.jpg",
    "album": "kanto",
    "numero": "058",
    "lieu": "No. 058 · Kanto",
-   "legende": "Caninos",
-   "couleurs": [
-    "#f7ab5b",
-    "#feeed3",
-    "#7a5938"
-   ]
+   "legende": "Caninos"
   },
   {
    "fichier": "pk-059.jpg",
    "album": "kanto",
    "numero": "059",
    "lieu": "No. 059 · Kanto",
-   "legende": "Arcanin",
-   "couleurs": [
-    "#ed9f53",
-    "#f3ddc1",
-    "#9c6c3d"
-   ]
+   "legende": "Arcanin"
   },
   {
    "fichier": "pk-060.jpg",
    "album": "kanto",
    "numero": "060",
    "lieu": "No. 060 · Kanto",
-   "legende": "Ptitard",
-   "couleurs": [
-    "#5d8db6",
-    "#fafbfd",
-    "#83bff3"
-   ]
+   "legende": "Ptitard"
   },
   {
    "fichier": "pk-061.jpg",
    "album": "kanto",
    "numero": "061",
    "lieu": "No. 061 · Kanto",
-   "legende": "Têtarte",
-   "couleurs": [
-    "#507da4",
-    "#fbfcfc",
-    "#6fa8d7"
-   ]
+   "legende": "Têtarte"
   },
   {
    "fichier": "pk-062.jpg",
    "album": "kanto",
    "numero": "062",
    "lieu": "No. 062 · Kanto",
-   "legende": "Tartard",
-   "couleurs": [
-    "#5f8fba",
-    "#f6f7f8",
-    "#456e93"
-   ]
+   "legende": "Tartard"
   },
   {
    "fichier": "pk-063.jpg",
    "album": "kanto",
    "numero": "063",
    "lieu": "No. 063 · Kanto",
-   "legende": "Abra",
-   "couleurs": [
-    "#d6a602",
-    "#9a6e55",
-    "#fece00"
-   ]
+   "legende": "Abra"
   },
   {
    "fichier": "pk-064.jpg",
    "album": "kanto",
    "numero": "064",
    "lieu": "No. 064 · Kanto",
-   "legende": "Kadabra",
-   "couleurs": [
-    "#ba8a02",
-    "#8e634a",
-    "#f1b601"
-   ]
+   "legende": "Kadabra"
   },
   {
    "fichier": "pk-065.jpg",
    "album": "kanto",
    "numero": "065",
    "lieu": "No. 065 · Kanto",
-   "legende": "Alakazam",
-   "couleurs": [
-    "#bb8b02",
-    "#8a614b",
-    "#f1b601"
-   ]
+   "legende": "Alakazam"
   },
   {
    "fichier": "pk-066.jpg",
    "album": "kanto",
    "numero": "066",
    "lieu": "No. 066 · Kanto",
-   "legende": "Machoc",
-   "couleurs": [
-    "#95b9c5",
-    "#c26667",
-    "#c6f2fd"
-   ]
+   "legende": "Machoc"
   },
   {
    "fichier": "pk-067.jpg",
    "album": "kanto",
    "numero": "067",
    "lieu": "No. 067 · Kanto",
-   "legende": "Machopeur",
-   "couleurs": [
-    "#a9b1cd",
-    "#e5c91c",
-    "#a3634c"
-   ]
+   "legende": "Machopeur"
   },
   {
    "fichier": "pk-068.jpg",
    "album": "kanto",
    "numero": "068",
    "lieu": "No. 068 · Kanto",
-   "legende": "Mackogneur",
-   "couleurs": [
-    "#90aec9",
-    "#c0a914",
-    "#bce0fb"
-   ]
+   "legende": "Mackogneur"
   },
   {
    "fichier": "pk-069.jpg",
    "album": "kanto",
    "numero": "069",
    "lieu": "No. 069 · Kanto",
-   "legende": "Chétiflor",
-   "couleurs": [
-    "#fefd1c",
-    "#a37652",
-    "#b6f898"
-   ]
+   "legende": "Chétiflor"
   },
   {
    "fichier": "pk-070.jpg",
    "album": "kanto",
    "numero": "070",
    "lieu": "No. 070 · Kanto",
-   "legende": "Boustiflor",
-   "couleurs": [
-    "#e9e518",
-    "#eca2a8",
-    "#aded90"
-   ]
+   "legende": "Boustiflor"
   },
   {
    "fichier": "pk-071.jpg",
    "album": "kanto",
    "numero": "071",
    "lieu": "No. 071 · Kanto",
-   "legende": "Empiflor",
-   "couleurs": [
-    "#9ed683",
-    "#e5e117",
-    "#9b7654"
-   ]
+   "legende": "Empiflor"
   },
   {
    "fichier": "pk-072.jpg",
    "album": "kanto",
    "numero": "072",
    "lieu": "No. 072 · Kanto",
-   "legende": "Tentacool",
-   "couleurs": [
-    "#3fe6fe",
-    "#d60c37",
-    "#1a6485"
-   ]
+   "legende": "Tentacool"
   },
   {
    "fichier": "pk-073.jpg",
    "album": "kanto",
    "numero": "073",
    "lieu": "No. 073 · Kanto",
-   "legende": "Tentacruel",
-   "couleurs": [
-    "#d70637",
-    "#3fe8fe",
-    "#938682"
-   ]
+   "legende": "Tentacruel"
   },
   {
    "fichier": "pk-074.jpg",
    "album": "kanto",
    "numero": "074",
    "lieu": "No. 074 · Kanto",
-   "legende": "Racaillou",
-   "couleurs": [
-    "#96978d",
-    "#e7e8db",
-    "#c3c4b9"
-   ]
+   "legende": "Racaillou"
   },
   {
    "fichier": "pk-075.jpg",
    "album": "kanto",
    "numero": "075",
    "lieu": "No. 075 · Kanto",
-   "legende": "Gravalanch",
-   "couleurs": [
-    "#898c82",
-    "#d1d5c4",
-    "#df867e"
-   ]
+   "legende": "Gravalanch"
   },
   {
    "fichier": "pk-076.jpg",
    "album": "kanto",
    "numero": "076",
    "lieu": "No. 076 · Kanto",
-   "legende": "Grolem",
-   "couleurs": [
-    "#c6a090",
-    "#736f6a",
-    "#eceaea"
-   ]
+   "legende": "Grolem"
   },
   {
    "fichier": "pk-077.jpg",
    "album": "kanto",
    "numero": "077",
    "lieu": "No. 077 · Kanto",
-   "legende": "Ponyta",
-   "couleurs": [
-    "#f7c205",
-    "#fc5901",
-    "#dfd681"
-   ]
+   "legende": "Ponyta"
   },
   {
    "fichier": "pk-078.jpg",
    "album": "kanto",
    "numero": "078",
    "lieu": "No. 078 · Kanto",
-   "legende": "Galopa",
-   "couleurs": [
-    "#fa7902",
-    "#e1d883",
-    "#f8b704"
-   ]
+   "legende": "Galopa"
   },
   {
    "fichier": "pk-079.jpg",
    "album": "kanto",
    "numero": "079",
    "lieu": "No. 079 · Kanto",
-   "legende": "Ramoloss",
-   "couleurs": [
-    "#f1abba",
-    "#d2746f",
-    "#fcf5c3"
-   ]
+   "legende": "Ramoloss"
   },
   {
    "fichier": "pk-080.jpg",
    "album": "kanto",
    "numero": "080",
    "lieu": "No. 080 · Kanto",
-   "legende": "Flagadoss",
-   "couleurs": [
-    "#eca8b6",
-    "#bad6e0",
-    "#f9efc0"
-   ]
+   "legende": "Flagadoss"
   },
   {
    "fichier": "pk-081.jpg",
    "album": "kanto",
    "numero": "081",
    "lieu": "No. 081 · Kanto",
-   "legende": "Magnéti",
-   "couleurs": [
-    "#a2bfcb",
-    "#d93e46",
-    "#06d8fd"
-   ]
+   "legende": "Magnéti"
   },
   {
    "fichier": "pk-082.jpg",
    "album": "kanto",
    "numero": "082",
    "lieu": "No. 082 · Kanto",
-   "legende": "Magnéton",
-   "couleurs": [
-    "#08c3f5",
-    "#f0444c",
-    "#c9f1f9"
-   ]
+   "legende": "Magnéton"
   },
   {
    "fichier": "pk-083.jpg",
    "album": "kanto",
    "numero": "083",
    "lieu": "No. 083 · Kanto",
-   "legende": "Canarticho",
-   "couleurs": [
-    "#dfc1a7",
-    "#467539",
-    "#fbd447"
-   ]
+   "legende": "Canarticho"
   },
   {
    "fichier": "pk-084.jpg",
    "album": "kanto",
    "numero": "084",
    "lieu": "No. 084 · Kanto",
-   "legende": "Doduo",
-   "couleurs": [
-    "#c46a0e",
-    "#dcba98",
-    "#fd9516"
-   ]
+   "legende": "Doduo"
   },
   {
    "fichier": "pk-085.jpg",
    "album": "kanto",
    "numero": "085",
    "lieu": "No. 085 · Kanto",
-   "legende": "Dodrio",
-   "couleurs": [
-    "#da790e",
-    "#f2d6b6",
-    "#ce897e"
-   ]
+   "legende": "Dodrio"
   },
   {
    "fichier": "pk-086.jpg",
    "album": "kanto",
    "numero": "086",
    "lieu": "No. 086 · Kanto",
-   "legende": "Otaria",
-   "couleurs": [
-    "#d9e1ec",
-    "#ec8c9f",
-    "#bec5d5"
-   ]
+   "legende": "Otaria"
   },
   {
    "fichier": "pk-087.jpg",
    "album": "kanto",
    "numero": "087",
    "lieu": "No. 087 · Kanto",
-   "legende": "Lamantine",
-   "couleurs": [
-    "#eeeeef",
-    "#d0cfd8",
-    "#707174"
-   ]
+   "legende": "Lamantine"
   },
   {
    "fichier": "pk-088.jpg",
    "album": "kanto",
    "numero": "088",
    "lieu": "No. 088 · Kanto",
-   "legende": "Tadmorv",
-   "couleurs": [
-    "#8a89c6",
-    "#f8e7fc",
-    "#b8b9f8"
-   ]
+   "legende": "Tadmorv"
   },
   {
    "fichier": "pk-089.jpg",
    "album": "kanto",
    "numero": "089",
    "lieu": "No. 089 · Kanto",
-   "legende": "Grotadmorv",
-   "couleurs": [
-    "#6869b4",
-    "#a1a3fc",
-    "#8587de"
-   ]
+   "legende": "Grotadmorv"
   },
   {
    "fichier": "pk-090.jpg",
    "album": "kanto",
    "numero": "090",
    "lieu": "No. 090 · Kanto",
-   "legende": "Kokiyas",
-   "couleurs": [
-    "#655dd0",
-    "#fa95ad",
-    "#040405"
-   ]
+   "legende": "Kokiyas"
   },
   {
    "fichier": "pk-091.jpg",
    "album": "kanto",
    "numero": "091",
    "lieu": "No. 091 · Kanto",
-   "legende": "Crustabri",
-   "couleurs": [
-    "#8b8cb7",
-    "#3d375e",
-    "#cdd0f9"
-   ]
+   "legende": "Crustabri"
   },
   {
    "fichier": "pk-092.jpg",
    "album": "kanto",
    "numero": "092",
    "lieu": "No. 092 · Kanto",
-   "legende": "Fantominus",
-   "couleurs": [
-    "#66496f",
-    "#f3f3f3",
-    "#3b3a48"
-   ]
+   "legende": "Fantominus"
   },
   {
    "fichier": "pk-093.jpg",
    "album": "kanto",
    "numero": "093",
    "lieu": "No. 093 · Kanto",
-   "legende": "Spectrum",
-   "couleurs": [
-    "#71629c",
-    "#ee8583",
-    "#907bc7"
-   ]
+   "legende": "Spectrum"
   },
   {
    "fichier": "pk-094.jpg",
    "album": "kanto",
    "numero": "094",
    "lieu": "No. 094 · Kanto",
-   "legende": "Ectoplasma",
-   "couleurs": [
-    "#5f5184",
-    "#9c88d6",
-    "#e95a58"
-   ]
+   "legende": "Ectoplasma"
   },
   {
    "fichier": "pk-095.jpg",
    "album": "kanto",
    "numero": "095",
    "lieu": "No. 095 · Kanto",
-   "legende": "Onix",
-   "couleurs": [
-    "#919497",
-    "#bfc3c7",
-    "#a6aaad"
-   ]
+   "legende": "Onix"
   },
   {
    "fichier": "pk-096.jpg",
    "album": "kanto",
    "numero": "096",
    "lieu": "No. 096 · Kanto",
-   "legende": "Soporifik",
-   "couleurs": [
-    "#fee61c",
-    "#713416",
-    "#e1c317"
-   ]
+   "legende": "Soporifik"
   },
   {
    "fichier": "pk-097.jpg",
    "album": "kanto",
    "numero": "097",
    "lieu": "No. 097 · Kanto",
-   "legende": "Hypnomade",
-   "couleurs": [
-    "#dcbf16",
-    "#e4e3e1",
-    "#ffea1c"
-   ]
+   "legende": "Hypnomade"
   },
   {
    "fichier": "pk-098.jpg",
    "album": "kanto",
    "numero": "098",
    "lieu": "No. 098 · Kanto",
-   "legende": "Krabby",
-   "couleurs": [
-    "#fe6f0e",
-    "#ddad81",
-    "#55453c"
-   ]
+   "legende": "Krabby"
   },
   {
    "fichier": "pk-099.jpg",
    "album": "kanto",
    "numero": "099",
    "lieu": "No. 099 · Kanto",
-   "legende": "Krabboss",
-   "couleurs": [
-    "#fc5601",
-    "#c5a284",
-    "#43403e"
-   ]
+   "legende": "Krabboss"
   },
   {
    "fichier": "pk-100.jpg",
    "album": "kanto",
    "numero": "100",
    "lieu": "No. 100 · Kanto",
-   "legende": "Voltorbe",
-   "couleurs": [
-    "#ea0135",
-    "#d0d1d1",
-    "#f2687f"
-   ]
+   "legende": "Voltorbe"
   },
   {
    "fichier": "pk-101.jpg",
    "album": "kanto",
    "numero": "101",
    "lieu": "No. 101 · Kanto",
-   "legende": "Électrode",
-   "couleurs": [
-    "#c61e36",
-    "#e6e8e6",
-    "#967a7f"
-   ]
+   "legende": "Électrode"
   },
   {
    "fichier": "pk-102.jpg",
    "album": "kanto",
    "numero": "102",
    "lieu": "No. 102 · Kanto",
-   "legende": "Nœunœuf",
-   "couleurs": [
-    "#eabac2",
-    "#f3c907",
-    "#8e6967"
-   ]
+   "legende": "Nœunœuf"
   },
   {
    "fichier": "pk-103.jpg",
    "album": "kanto",
    "numero": "103",
    "lieu": "No. 103 · Kanto",
-   "legende": "Noadkoko",
-   "couleurs": [
-    "#489a2c",
-    "#d3c774",
-    "#ab805d"
-   ]
+   "legende": "Noadkoko"
   },
   {
    "fichier": "pk-104.jpg",
    "album": "kanto",
    "numero": "104",
    "lieu": "No. 104 · Kanto",
-   "legende": "Osselait",
-   "couleurs": [
-    "#e4af68",
-    "#f8faf6",
-    "#bd8d51"
-   ]
+   "legende": "Osselait"
   },
   {
    "fichier": "pk-105.jpg",
    "album": "kanto",
    "numero": "105",
    "lieu": "No. 105 · Kanto",
-   "legende": "Ossatueur",
-   "couleurs": [
-    "#ce9a5a",
-    "#d0d3d2",
-    "#f8c173"
-   ]
+   "legende": "Ossatueur"
   },
   {
    "fichier": "pk-106.jpg",
    "album": "kanto",
    "numero": "106",
    "lieu": "No. 106 · Kanto",
-   "legende": "Kicklee",
-   "couleurs": [
-    "#b7866b",
-    "#ebde79",
-    "#86614d"
-   ]
+   "legende": "Kicklee"
   },
   {
    "fichier": "pk-107.jpg",
    "album": "kanto",
    "numero": "107",
    "lieu": "No. 107 · Kanto",
-   "legende": "Tygnon",
-   "couleurs": [
-    "#f94b37",
-    "#facc7d",
-    "#bb955c"
-   ]
+   "legende": "Tygnon"
   },
   {
    "fichier": "pk-108.jpg",
    "album": "kanto",
    "numero": "108",
    "lieu": "No. 108 · Kanto",
-   "legende": "Excelangue",
-   "couleurs": [
-    "#d28292",
-    "#662428",
-    "#fcd1dd"
-   ]
+   "legende": "Excelangue"
   },
   {
    "fichier": "pk-109.jpg",
    "album": "kanto",
    "numero": "109",
    "lieu": "No. 109 · Kanto",
-   "legende": "Smogo",
-   "couleurs": [
-    "#b2a867",
-    "#9091ce",
-    "#c2c2fa"
-   ]
+   "legende": "Smogo"
   },
   {
    "fichier": "pk-110.jpg",
    "album": "kanto",
    "numero": "110",
    "lieu": "No. 110 · Kanto",
-   "legende": "Smogogo",
-   "couleurs": [
-    "#9e924b",
-    "#ac97b6",
-    "#823332"
-   ]
+   "legende": "Smogogo"
   },
   {
    "fichier": "pk-111.jpg",
    "album": "kanto",
    "numero": "111",
    "lieu": "No. 111 · Kanto",
-   "legende": "Rhinocorne",
-   "couleurs": [
-    "#8d9eb4",
-    "#c0d8f6",
-    "#a6bbd4"
-   ]
+   "legende": "Rhinocorne"
   },
   {
    "fichier": "pk-112.jpg",
    "album": "kanto",
    "numero": "112",
    "lieu": "No. 112 · Kanto",
-   "legende": "Rhinoféros",
-   "couleurs": [
-    "#95a8bf",
-    "#e47f7b",
-    "#c4dbf6"
-   ]
+   "legende": "Rhinoféros"
   },
   {
    "fichier": "pk-113.jpg",
    "album": "kanto",
    "numero": "113",
    "lieu": "No. 113 · Kanto",
-   "legende": "Leveinard",
-   "couleurs": [
-    "#d696ac",
-    "#ffd2eb",
-    "#f3b6cc"
-   ]
+   "legende": "Leveinard"
   },
   {
    "fichier": "pk-114.jpg",
    "album": "kanto",
    "numero": "114",
    "lieu": "No. 114 · Kanto",
-   "legende": "Saquedeneu",
-   "couleurs": [
-    "#2e7ac0",
-    "#ce3646",
-    "#4cbbfb"
-   ]
+   "legende": "Saquedeneu"
   },
   {
    "fichier": "pk-115.jpg",
    "album": "kanto",
    "numero": "115",
    "lieu": "No. 115 · Kanto",
-   "legende": "Kangourex",
-   "couleurs": [
-    "#996d4c",
-    "#f7ed8e",
-    "#c7b569"
-   ]
+   "legende": "Kangourex"
   },
   {
    "fichier": "pk-116.jpg",
    "album": "kanto",
    "numero": "116",
    "lieu": "No. 116 · Kanto",
-   "legende": "Hypotrempe",
-   "couleurs": [
-    "#309dcd",
-    "#e4e09b",
-    "#c1393b"
-   ]
+   "legende": "Hypotrempe"
   },
   {
    "fichier": "pk-117.jpg",
    "album": "kanto",
    "numero": "117",
    "lieu": "No. 117 · Kanto",
-   "legende": "Hypocéan",
-   "couleurs": [
-    "#35b3e6",
-    "#f8f8b3",
-    "#3ecefd"
-   ]
+   "legende": "Hypocéan"
   },
   {
    "fichier": "pk-118.jpg",
    "album": "kanto",
    "numero": "118",
    "lieu": "No. 118 · Kanto",
-   "legende": "Poissirène",
-   "couleurs": [
-    "#eb6d3b",
-    "#faf5f0",
-    "#f6a488"
-   ]
+   "legende": "Poissirène"
   },
   {
    "fichier": "pk-119.jpg",
    "album": "kanto",
    "numero": "119",
    "lieu": "No. 119 · Kanto",
-   "legende": "Poissoroy",
-   "couleurs": [
-    "#fc7c44",
-    "#fefefe",
-    "#5f5856"
-   ]
+   "legende": "Poissoroy"
   },
   {
    "fichier": "pk-120.jpg",
    "album": "kanto",
    "numero": "120",
    "lieu": "No. 120 · Kanto",
-   "legende": "Stari",
-   "couleurs": [
-    "#aa6c0d",
-    "#fdfc2d",
-    "#e63d49"
-   ]
+   "legende": "Stari"
   },
   {
    "fichier": "pk-121.jpg",
    "album": "kanto",
    "numero": "121",
    "lieu": "No. 121 · Kanto",
-   "legende": "Staross",
-   "couleurs": [
-    "#ef5866",
-    "#9495d8",
-    "#ebce25"
-   ]
+   "legende": "Staross"
   },
   {
    "fichier": "pk-122.jpg",
    "album": "kanto",
    "numero": "122",
    "lieu": "No. 122 · Kanto",
-   "legende": "M. Mime",
-   "couleurs": [
-    "#125e8f",
-    "#f4647b",
-    "#fbc0b6"
-   ]
+   "legende": "M. Mime"
   },
   {
    "fichier": "pk-123.jpg",
    "album": "kanto",
    "numero": "123",
    "lieu": "No. 123 · Kanto",
-   "legende": "Insécateur",
-   "couleurs": [
-    "#65ba4a",
-    "#e4d28f",
-    "#87f465"
-   ]
+   "legende": "Insécateur"
   },
   {
    "fichier": "pk-124.jpg",
    "album": "kanto",
    "numero": "124",
    "lieu": "No. 124 · Kanto",
-   "legende": "Lippoutou",
-   "couleurs": [
-    "#db232a",
-    "#9526aa",
-    "#fbf69b"
-   ]
+   "legende": "Lippoutou"
   },
   {
    "fichier": "pk-125.jpg",
    "album": "kanto",
    "numero": "125",
    "lieu": "No. 125 · Kanto",
-   "legende": "Élektek",
-   "couleurs": [
-    "#efcd02",
-    "#4d574f",
-    "#a5921e"
-   ]
+   "legende": "Élektek"
   },
   {
    "fichier": "pk-126.jpg",
    "album": "kanto",
    "numero": "126",
    "lieu": "No. 126 · Kanto",
-   "legende": "Magmar",
-   "couleurs": [
-    "#fa2939",
-    "#ebd501",
-    "#b39004"
-   ]
+   "legende": "Magmar"
   },
   {
    "fichier": "pk-127.jpg",
    "album": "kanto",
    "numero": "127",
    "lieu": "No. 127 · Kanto",
-   "legende": "Scarabrute",
-   "couleurs": [
-    "#a28072",
-    "#e6b7a4",
-    "#80655a"
-   ]
+   "legende": "Scarabrute"
   },
   {
    "fichier": "pk-128.jpg",
    "album": "kanto",
    "numero": "128",
    "lieu": "No. 128 · Kanto",
-   "legende": "Tauros",
-   "couleurs": [
-    "#b26a1d",
-    "#2e649b",
-    "#4a2f23"
-   ]
+   "legende": "Tauros"
   },
   {
    "fichier": "pk-129.jpg",
    "album": "kanto",
    "numero": "129",
    "lieu": "No. 129 · Kanto",
-   "legende": "Magicarpe",
-   "couleurs": [
-    "#d73a02",
-    "#f9f87a",
-    "#fbf7f7"
-   ]
+   "legende": "Magicarpe"
   },
   {
    "fichier": "pk-130.jpg",
    "album": "kanto",
    "numero": "130",
    "lieu": "No. 130 · Kanto",
-   "legende": "Léviator",
-   "couleurs": [
-    "#38acdc",
-    "#dacf82",
-    "#863d3e"
-   ]
+   "legende": "Léviator"
   },
   {
    "fichier": "pk-131.jpg",
    "album": "kanto",
    "numero": "131",
    "lieu": "No. 131 · Kanto",
-   "legende": "Lokhlass",
-   "couleurs": [
-    "#5fb4e5",
-    "#d7c3d1",
-    "#4b91ba"
-   ]
+   "legende": "Lokhlass"
   },
   {
    "fichier": "pk-132.jpg",
    "album": "kanto",
    "numero": "132",
    "lieu": "No. 132 · Kanto",
-   "legende": "Métamorph",
-   "couleurs": [
-    "#aa94d9",
-    "#e8ccff",
-    "#c5adfb"
-   ]
+   "legende": "Métamorph"
   },
   {
    "fichier": "pk-133.jpg",
    "album": "kanto",
    "numero": "133",
    "lieu": "No. 133 · Kanto",
-   "legende": "Évoli",
-   "couleurs": [
-    "#804b22",
-    "#fdb655",
-    "#c5883f"
-   ]
+   "legende": "Évoli"
   },
   {
    "fichier": "pk-134.jpg",
    "album": "kanto",
    "numero": "134",
    "lieu": "No. 134 · Kanto",
-   "legende": "Aquali",
-   "couleurs": [
-    "#30a6c0",
-    "#f4ee9a",
-    "#1f6e9d"
-   ]
+   "legende": "Aquali"
   },
   {
    "fichier": "pk-135.jpg",
    "album": "kanto",
    "numero": "135",
    "lieu": "No. 135 · Kanto",
-   "legende": "Voltali",
-   "couleurs": [
-    "#fed701",
-    "#fcfcfb",
-    "#b48804"
-   ]
+   "legende": "Voltali"
   },
   {
    "fichier": "pk-136.jpg",
    "album": "kanto",
    "numero": "136",
    "lieu": "No. 136 · Kanto",
-   "legende": "Pyroli",
-   "couleurs": [
-    "#e07e38",
-    "#fefca2",
-    "#dace7a"
-   ]
+   "legende": "Pyroli"
   },
   {
    "fichier": "pk-137.jpg",
    "album": "kanto",
    "numero": "137",
    "lieu": "No. 137 · Kanto",
-   "legende": "Porygon",
-   "couleurs": [
-    "#f7667e",
-    "#59c0c1",
-    "#85fefe"
-   ]
+   "legende": "Porygon"
   },
   {
    "fichier": "pk-138.jpg",
    "album": "kanto",
    "numero": "138",
    "lieu": "No. 138 · Kanto",
-   "legende": "Amonita",
-   "couleurs": [
-    "#02a3c9",
-    "#e5c188",
-    "#c5a573"
-   ]
+   "legende": "Amonita"
   },
   {
    "fichier": "pk-139.jpg",
    "album": "kanto",
    "numero": "139",
    "lieu": "No. 139 · Kanto",
-   "legende": "Amonistar",
-   "couleurs": [
-    "#0294b7",
-    "#e5c489",
-    "#01b8e0"
-   ]
+   "legende": "Amonistar"
   },
   {
    "fichier": "pk-140.jpg",
    "album": "kanto",
    "numero": "140",
    "lieu": "No. 140 · Kanto",
-   "legende": "Kabuto",
-   "couleurs": [
-    "#aa6b02",
-    "#f6b0c3",
-    "#e9cd4a"
-   ]
+   "legende": "Kabuto"
   },
   {
    "fichier": "pk-141.jpg",
    "album": "kanto",
    "numero": "141",
    "lieu": "No. 141 · Kanto",
-   "legende": "Kabutops",
-   "couleurs": [
-    "#e09113",
-    "#dae1e6",
-    "#975e0d"
-   ]
+   "legende": "Kabutops"
   },
   {
    "fichier": "pk-142.jpg",
    "album": "kanto",
    "numero": "142",
    "lieu": "No. 142 · Kanto",
-   "legende": "Ptéra",
-   "couleurs": [
-    "#9f71ac",
-    "#712a2e",
-    "#dcc9f2"
-   ]
+   "legende": "Ptéra"
   },
   {
    "fichier": "pk-143.jpg",
    "album": "kanto",
    "numero": "143",
    "lieu": "No. 143 · Kanto",
-   "legende": "Ronflex",
-   "couleurs": [
-    "#016e95",
-    "#fbf2e4",
-    "#746352"
-   ]
+   "legende": "Ronflex"
   },
   {
    "fichier": "pk-144.jpg",
    "album": "kanto",
    "numero": "144",
    "lieu": "No. 144 · Kanto",
-   "legende": "Artikodin",
-   "couleurs": [
-    "#0c85bb",
-    "#65bae2",
-    "#d9f1f7"
-   ]
+   "legende": "Artikodin"
   },
   {
    "fichier": "pk-145.jpg",
    "album": "kanto",
    "numero": "145",
    "lieu": "No. 145 · Kanto",
-   "legende": "Électhor",
-   "couleurs": [
-    "#fdd751",
-    "#040402",
-    "#e5942f"
-   ]
+   "legende": "Électhor"
   },
   {
    "fichier": "pk-146.jpg",
    "album": "kanto",
    "numero": "146",
    "lieu": "No. 146 · Kanto",
-   "legende": "Sulfura",
-   "couleurs": [
-    "#f7cb01",
-    "#fe3a1a",
-    "#f7840d"
-   ]
+   "legende": "Sulfura"
   },
   {
    "fichier": "pk-147.jpg",
    "album": "kanto",
    "numero": "147",
    "lieu": "No. 147 · Kanto",
-   "legende": "Minidraco",
-   "couleurs": [
-    "#8c9cce",
-    "#f0f4f7",
-    "#bec2c7"
-   ]
+   "legende": "Minidraco"
   },
   {
    "fichier": "pk-148.jpg",
    "album": "kanto",
    "numero": "148",
    "lieu": "No. 148 · Kanto",
-   "legende": "Draco",
-   "couleurs": [
-    "#029ade",
-    "#fdfefe",
-    "#02b1f9"
-   ]
+   "legende": "Draco"
   },
   {
    "fichier": "pk-149.jpg",
    "album": "kanto",
    "numero": "149",
    "lieu": "No. 149 · Kanto",
-   "legende": "Dracolosse",
-   "couleurs": [
-    "#dd9201",
-    "#02bfc6",
-    "#e1d28c"
-   ]
+   "legende": "Dracolosse"
   },
   {
    "fichier": "pk-150.jpg",
    "album": "kanto",
    "numero": "150",
    "lieu": "No. 150 · Kanto",
-   "legende": "Mewtwo",
-   "couleurs": [
-    "#a783a0",
-    "#fbe7fd",
-    "#805f78"
-   ]
+   "legende": "Mewtwo"
   },
   {
    "fichier": "pk-151.jpg",
    "album": "kanto",
    "numero": "151",
    "lieu": "No. 151 · Kanto",
-   "legende": "Mew",
-   "couleurs": [
-    "#e3c7cd",
-    "#309aca",
-    "#fff2f8"
-   ]
+   "legende": "Mew"
   },
   {
    "fichier": "fond-johto.jpg",
