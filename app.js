@@ -193,6 +193,9 @@
   let lastInput = -1e9, dernierCran = null;
   let vw = innerWidth, vh = innerHeight, k = 1, CH = 245;
   let hover = null;                       // polaroid survolé
+  // une souris immobile laissée là (ex. sur le bouton du mot de passe) ne doit pas « survoler » le flux et l'arrêter
+  let sourisBougee = false;
+  addEventListener('pointermove', e => { if (e.movementX || e.movementY) sourisBougee = true; }, true);
   let reveal = null, leaving = null;      // le flux se dessine / s'envole (changement de vue)
   const tilt = { x: 0, y: 0, tx: 0, ty: 0, on: false, lift: 0 };  // inclinaison de la photo ouverte
   // retournement de la photo ouverte : 0 = face, 1 = dos
@@ -236,7 +239,7 @@
       el.innerHTML = '<span class="front"><img alt="" draggable="false" decoding="async"></span><span class="rear"></span><span class="ex"></span><span class="ey"></span>';
       el.img = el.querySelector('img');
       el.g = null; el.photo = -1; el.pull = 0;
-      el.addEventListener('pointerenter', () => { if (mode === 'flux' && !tactile && !drag && !pick) { hover = el; Sons.jouer('souleve'); } });
+      el.addEventListener('pointerenter', () => { if (mode === 'flux' && !tactile && !drag && !pick && sourisBougee) { hover = el; Sons.jouer('souleve'); } });
       el.addEventListener('pointerleave', () => { if (hover === el) hover = null; });
       el.addEventListener('click', e => { e.stopPropagation(); if (!dragMoved && el.g !== null) clickFlux(el.g); });
       world.appendChild(el);
