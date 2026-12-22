@@ -34,6 +34,20 @@ REGIONS = [
 ]
 
 
+# gros plans : numéro -> (zoom, position du visage dans l'image, de 0 à 1 en largeur puis en hauteur)
+ZOOMS = {
+    1: (1.35, .38, .5), 4: (1.6, .42, .28), 7: (1.6, .42, .28), 9: (1.5, .52, .28), 10: (1.5, .42, .32), 16: (1.4, .4, .32),
+    20: (1.4, .38, .38), 24: (1.5, .5, .34), 25: (1.45, .38, .4), 27: (1.5, .42, .3), 31: (1.5, .5, .3), 35: (1.35, .5, .38),
+    37: (1.6, .36, .38), 39: (1.35, .47, .5), 50: (1.4, .5, .42), 52: (1.6, .5, .32), 54: (1.5, .48, .36), 58: (1.6, .52, .3),
+    59: (1.5, .42, .32), 61: (1.35, .48, .42), 66: (1.6, .55, .28), 68: (1.5, .5, .35), 77: (1.6, .38, .28), 79: (1.4, .32, .62),
+    80: (1.5, .4, .3), 86: (1.4, .42, .68), 87: (1.5, .34, .38), 92: (1.35, .47, .52), 94: (1.4, .5, .48), 96: (1.5, .5, .3),
+    97: (1.6, .5, .28), 101: (1.3, .5, .5), 104: (1.6, .46, .34), 108: (1.5, .42, .34), 109: (1.5, .5, .48), 113: (1.4, .5, .36),
+    115: (1.5, .42, .28), 122: (1.6, .5, .3), 124: (1.5, .5, .34), 125: (1.6, .47, .3), 128: (1.5, .34, .42), 131: (1.6, .4, .28),
+    132: (1.35, .5, .42), 133: (1.6, .42, .42), 134: (1.6, .47, .38), 135: (1.5, .38, .36), 136: (1.5, .38, .42), 143: (1.5, .5, .32),
+    147: (1.6, .62, .28), 149: (1.6, .42, .26), 150: (1.8, .56, .24), 151: (1.6, .47, .34),
+}
+
+
 def simple(s):
     s = s.replace('♀', 'f').replace('♂', 'm').replace('œ', 'oe').replace('Œ', 'oe')
     s = unicodedata.normalize('NFKD', s)
@@ -107,7 +121,7 @@ def flou(masque, rayon):
 def eclat():
     """Lumière du flash : forte au centre, elle tombe vite vers les bords."""
     _, _, w, h = FENETRE
-    m = Image.new('L', (w // 8, h // 8), 92)
+    m = Image.new('L', (w // 8, h // 8), 74)
     ImageDraw.Draw(m).ellipse((-w * .004, h * .006, w * .129, h * .108), fill=255)
     return m.filter(ImageFilter.GaussianBlur(w / 8 * .2)).resize((w, h), Image.BICUBIC)
 
@@ -117,19 +131,22 @@ def photo_flash(im, fond, x, y):
     w, h = fond.size
     masque = Image.new('L', (w, h), 0)
     masque.paste(im.getchannel('A'), (x, y))
-    # ombre portée du flash : nette, sombre, décalée sur le fond juste derrière
-    ombre = ImageChops.offset(masque, 30, 26)
-    ImageDraw.Draw(ombre).rectangle((0, 0, 30, h), fill=0)
-    ImageDraw.Draw(ombre).rectangle((0, 0, w, 26), fill=0)
-    ombre = ImageChops.lighter(ombre.filter(ImageFilter.GaussianBlur(7)).point(lambda v: v * 50 // 100), flou(masque, 60).point(lambda v: v * 22 // 100))
-    carte = fond.copy()
-    carte.paste('#1a1214', (0, 0), ombre)
+    # ombre du flash : l'éclair est à gauche de l'objectif, l'ombre tombe donc à droite, dure et dense,
+    # à peine plus grande que le sujet, collée au mur juste derrière lui
+    a = im.getchannel('A')
+    grande = a.resize((round(a.width * 1.025), round(a.height * 1.025)), Image.BILINEAR)
+    dure = Image.new('L', (w, h), 0)
+    dure.paste(grande, (x + 34, y + 20))
+    penombre = dure.filter(ImageFilter.GaussianBlur(16)).point(lambda v: v * 34 // 100)
+    ombre = ImageChops.lighter(dure.filter(ImageFilter.GaussianBlur(4)).point(lambda v: v * 66 // 100), penombre)
+    carte = fond.point(lambda v: v * 90 // 100)      # le mur, plus loin, reçoit moins de lumière
+    carte.paste('#140e12', (0, 0), ombre)
     # sujet : plein éclairage de face, contours qui s'assombrissent
     sujet = Image.new('RGB', (w, h))
     sujet.paste(im.convert('RGB'), (x, y))
     volume = flou(masque, 46).point(lambda v: min(255, 60 + v * 215 // 255))
     sujet = ImageChops.multiply(sujet, Image.merge('RGB', [volume] * 3))
-    sujet = sujet.point([min(255, round(v * 1.1 + 34 * (v / 255) ** 3)) for v in range(256)] * 3)
+    sujet = sujet.point([min(255, round(v * 1.14 + 44 * (v / 255) ** 3)) for v in range(256)] * 3)
     carte.paste(sujet, (0, 0), masque)
     # chute de lumière, halo des hautes lumières
     carte = ImageChops.multiply(carte, Image.merge('RGB', [eclat()] * 3))
@@ -142,6 +159,18 @@ def photo_flash(im, fond, x, y):
     # la chimie de l'Instax : piqué doux, grain sur toute l'image
     carte = carte.filter(ImageFilter.GaussianBlur(1.1))
     return Image.blend(carte, ImageChops.soft_light(carte, grain()), .42)
+
+
+def cadrer(im, numero):
+    """Taille et place du sujet dans la fenêtre : gros plan pour ceux de ZOOMS, léger penché pour tous."""
+    _, _, w, h = FENETRE
+    zoom, fx, fy = ZOOMS.get(numero, (1, None, None))
+    im = im.rotate((numero * 37 % 7 - 3) * .9, Image.BICUBIC, expand=True)
+    im = im.crop(im.getchannel('A').getbbox())
+    im = ImageOps.contain(im, (int(w * .92 * zoom), int(h * .86 * zoom)), Image.LANCZOS)
+    if fx is None:
+        return im, (w - im.width) // 2, min(int(h * .54 - im.height / 2), h - im.height - int(h * .06))
+    return im, int(w * .48 - fx * im.width), int(h * .44 - fy * im.height)
 
 
 def enregistrer(image, nom):
@@ -191,9 +220,8 @@ def ajouter(dossier):
         _, _, w, h = FENETRE
         if im.getchannel('A').getextrema()[0] < 250:      # image détourée
             im = im.crop(im.getchannel('A').getbbox() or (0, 0, *im.size))
-            im = ImageOps.contain(im, (int(w * .92), int(h * .86)), Image.LANCZOS)
             fond = degrade(im)
-            x, y = (w - im.width) // 2, min(int(h * .54 - im.height / 2), h - im.height - int(h * .06))
+            im, x, y = cadrer(im, int(p['numero']))
             carte = photo_flash(im, fond, x, y)
         else:
             carte = ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(.5, HAUT))
