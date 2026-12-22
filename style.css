@@ -551,7 +551,7 @@ body.galerie-seule.mode-flux #stage { visibility: hidden; }
 .feutre {
   position: absolute; left: 9%; right: 9%; bottom: 4%; height: 12.5%;
   display: flex; align-items: center; justify-content: center;
-  font: 400 8.6cqw/1 'Ann Marker', 'Caveat', 'Bradley Hand', cursive; color: #23232e; opacity: .82;
+  font: 400 7.3cqw/1 'Ann Marker', 'Caveat', 'Bradley Hand', cursive; color: #23232e; opacity: .82;
   transform: rotate(-2.2deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   pointer-events: none; user-select: none; letter-spacing: .01em;
 }

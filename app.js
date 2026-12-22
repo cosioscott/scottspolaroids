@@ -32,7 +32,7 @@
   // album partagé : photos venues du serveur (url) ou polaroids vides (vide)
   const src = i => { const p = photos[i]; return p.url || (p.vide ? 'photos/vide.jpg' : 'photos/' + p.fichier); };   // pleine taille
   const mini = i => { const p = photos[i]; return p.mini || p.url || (p.vide ? 'photos/mini/vide.jpg' : 'photos/mini/' + p.fichier); };   // miniature (flux, grille)
-  const idPhoto = i => { const p = photos[i]; return !p || p.vide ? null : (p.cle || p.fichier || null); };   // pour les réactions / commentaires
+  const idPhoto = i => { const p = photos[i]; return !p || p.vide ? null : p.numero ? 'pk-' + p.numero : (p.cle || p.fichier || null); };   // pour les réactions / commentaires
   const estVide = i => !!(photos[i] && photos[i].vide);
   // affiche la miniature tout de suite, puis la pleine taille une fois chargée
   function pleine(img, i) {
@@ -219,20 +219,13 @@
   const fadeBack = new Map();             // photos qui reviennent dans le flux en fondu
 
   /* ---------- Chargement ---------- */
-  // scans ajoutés par Scott depuis le site (R2, /api/scans) : seulement en ligne
-  const chargerScans = () => document.documentElement.dataset.gate === 'server'
-    ? fetch('/api/scans', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
-  (window.gateOuverte || Promise.resolve()).then(() => Promise.all([fetch('photos.json').then(r => r.json()), chargerScans()])).then(([data, sc]) => {
-    // photos.json : { albums: [{ id, titre, date }], photos: [{ fichier, album, date, lieu, legende }] }
+  (window.gateOuverte || Promise.resolve()).then(() => fetch('photos.json').then(r => r.json())).then(data => {
+    // photos.json : { albums: [{ id, titre, date }], photos: [{ fichier, album, numero, lieu, legende, attente }] }
     toutes = Array.isArray(data) ? data : data.photos;
-    let listeAlbums = Array.isArray(data) ? [] : data.albums || [];
-    if (sc && Array.isArray(sc.photos)) {
-      listeAlbums = listeAlbums.concat((sc.albums || []).filter(a => a && a.id && !listeAlbums.some(b => b.id === a.id)));
-      toutes = toutes.concat(sc.photos.filter(p => p && p.album && p.url));
-    }
+    const listeAlbums = Array.isArray(data) ? [] : data.albums || [];
     albums = listeAlbums.map(a => ({ ...a, n: toutes.filter(p => p.album === a.id).length }));
     const demande = new URLSearchParams(location.search).get('album');
-    filtrer(demande === AMIS || albums.some(a => a.id === demande) ? demande : (albums.length === 1 ? albums[0].id : null));
+    filtrer(albums.some(a => a.id === demande) ? demande : (albums.length === 1 ? albums[0].id : null));
     build();
     construireMenu();
     measure();
@@ -248,6 +241,7 @@
   function feutre(i) {
     const p = photos[i];
     if (!p) return '';
+    if (p.numero) return `${p.numero} ${p.legende}`.replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // version Pokémon : numéro + nom (la police Ann Marker n'a pas d'accents)
     if (p.vide) {   // polaroids vides de l'album partagé : un petit mot écrit à la main
       const premier = photos.findIndex(x => x.vide);
       if (i === premier) return premier === 0 ? 'be the first ♡' : "you're next ♡";
@@ -768,8 +762,7 @@
     const items = [{ id: null, titre: 'All albums', n: toutes.length }, ...albums];
     const sel = id => id === album;
     albumMenu.innerHTML = `<li class="sep-accueil"><button type="button" role="menuitem" data-accueil="1">Home<span>←</span></button></li>` + items.map(a =>
-      `<li><button type="button" role="menuitemradio" data-id="${a.id ? escapeHtml(a.id) : ''}" aria-checked="${sel(a.id)}">${escapeHtml(a.titre)}<span>${a.n}</span></button></li>`).join('')
-      + `<li class="sep-amis"><button type="button" role="menuitemradio" data-id="${AMIS}" aria-checked="${sel(AMIS)}">Shared album<span>${window.Amis && Amis.n() != null ? Amis.n() : ''}</span></button></li>`;
+      `<li><button type="button" role="menuitemradio" data-id="${a.id ? escapeHtml(a.id) : ''}" aria-checked="${sel(a.id)}">${escapeHtml(a.titre)}<span>${a.n}</span></button></li>`).join('');
     albumMenu.querySelectorAll('button').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); ouvrirMenu(false);
       if (b.dataset.accueil) { montrerAccueil(true); return; }
@@ -868,7 +861,7 @@
   window.Album = {
     albums: () => albums.map(a => ({ id: a.id, titre: a.titre, lieu: a.lieu || '', date: a.date || '', n: a.n })),
     album: () => album,
-    liste: () => photos.map((p, i) => ({ i, vide: estVide(i), src: src(i), mini: mini(i), legende: p.legende || '', lieu: p.lieu || '', date: formatDate(p.date), num: pad3(i) })).filter(x => !x.vide),
+    liste: () => photos.map((p, i) => ({ i, vide: estVide(i), src: src(i), mini: mini(i), legende: p.legende || '', lieu: p.lieu || '', date: formatDate(p.date), num: p.numero || pad3(i) })).filter(x => !x.vide),
     mode: () => mode,
     estVide,
     previsu(i, url) { photos[i] = { ...photos[i], url, mini: url }; majImages(i, true); },
@@ -929,12 +922,9 @@
     return choix.map(p => p.mini || p.url || 'photos/mini/' + p.fichier);
   }
   function construireAccueil() {
-    const amisPh = window.Amis ? Amis.photos() : [];
-    const nAmis = amisPh.filter(p => !p.vide).length;
     const piles = [
-      ...albums.map(a => ({ id: a.id, titre: a.titre, sous: `${a.n} photos`, ims: couvertures(toutes.filter(p => p.album === a.id), a.affiche) })),
-      { id: '', titre: 'All albums', sous: `${toutes.length} photos`, ims: couvertures(toutes.filter((_, k) => k % 7 === 3)) },
-      { id: AMIS, titre: 'Shared album', sous: nAmis ? `${nAmis} from friends` : 'Add yours', ims: couvertures(amisPh), amis: true },
+      ...albums.map(a => ({ id: a.id, titre: a.titre, sous: `${a.n} Pokémon`, ims: couvertures(toutes.filter(p => p.album === a.id), a.affiche) })),
+      { id: '', titre: 'All albums', sous: `${toutes.length} Pokémon`, ims: couvertures(toutes.filter((_, k) => k % 7 === 3)) },
     ];
     accueil.innerHTML = `<div class="ac-grille">${piles.map((p, k) => `<button type="button" class="pile${p.amis ? ' pile-amis' : ''}" data-id="${escapeHtml(p.id)}" style="--k:${k}">
         <span class="pile-cartes">${p.ims.map((u, j) => `<i style="--j:${j}"><img src="${escapeHtml(u)}" alt="" decoding="async" draggable="false"></i>`).join('')}</span>
@@ -952,7 +942,7 @@
       ouvrirMenu(false);
       construireAccueil();
       history.replaceState(null, '', location.pathname);
-      document.title = "Scott's Polaroids";
+      document.title = "Scott's Pokémon Polaroids";
       body.classList.add('accueil');
       accueil.classList.remove('sort'); void accueil.offsetWidth; accueil.classList.add('entre');
       scrollTo(0, 0);
