@@ -123,7 +123,7 @@
       </div>
     </form>
     <p class="ap-etat" role="status"></p>
-    <input type="file" accept="image/*,.heic,.heif" hidden>`;
+    <input type="file" accept="image/*,.heic,.heif,.heics" hidden>`;
   const $p = sel => panneau.querySelector(sel);
   const fIn = $p('input[type=file]'), etat = $p('.ap-etat'), form = $p('.ap-form');
   const legIn = $p('.ap-legende'), nomIn = $p('.ap-nom');
@@ -160,23 +160,38 @@
   let cadre = null;
   const chargerCadre = () => cadre || (cadre = new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ko; im.src = 'photos/cadre.jpg'; }));
   // la photo devient un polaroid : cadrée dans la fenêtre d'un vrai cadre Instax scanné
-  // photos HEIC d'iPhone : Safari sait les lire, Chrome et Firefox non → on les convertit en JPEG dans le
-  // navigateur avec heic2any (lib/heic2any.min.js, MIT), chargé seulement quand on en a besoin
-  const estHeic = async f => /image\/hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name || '')
-    || /^ftyp(heic|heix|hevc|heim|heis|hevm|hevs|mif1|msf1)/.test(await f.slice(4, 12).text().catch(() => ''));
-  let heicLib = null;
-  const chargerHeic = () => heicLib || (heicLib = new Promise((ok, ko) => {
-    const s = document.createElement('script'); s.src = 'lib/heic2any.min.js';
-    s.onload = () => window.heic2any ? ok(window.heic2any) : ko(new Error('heic2any')); s.onerror = ko;
+  // photos HEIC/HEIF d'iPhone : Safari sait les lire, Chrome et Firefox non → on les décode dans le navigateur
+  // avec libheif (lib/libheif.js + libheif.wasm, LGPL, version 1.23), chargé seulement quand on en a besoin
+  const estHeic = async f => /image\/hei[cf]/i.test(f.type) || /\.hei[cfs]$/i.test(f.name || '')
+    || /^ftyp(heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1|avif)/.test(await f.slice(4, 12).text().catch(() => ''));
+  let heifLib = null;
+  const chargerHeif = () => heifLib || (heifLib = new Promise((ok, ko) => {
+    const s = document.createElement('script'); s.src = 'lib/libheif.js?v=1.23.7';
+    s.onload = () => {
+      if (!window.libheif) return ko(new Error('libheif'));
+      fetch('lib/libheif.wasm?v=1.23.7').then(r => { if (!r.ok) throw new Error('wasm ' + r.status); return r.arrayBuffer(); })
+        .then(wasmBinary => window.libheif({ wasmBinary })).then(ok, ko);
+    };
+    s.onerror = ko;
     document.head.appendChild(s);
-  }));
+  }).catch(e => { heifLib = null; throw e; }));
+  async function decoderHeif(file) {
+    const M = await chargerHeif();
+    const images = new M.HeifDecoder().decode(new Uint8Array(await file.arrayBuffer()));
+    if (!images || !images.length) throw new Error('heif vide');
+    const im = images[0];
+    const w = im.get_width(), h = im.get_height();
+    const data = new ImageData(w, h);
+    await new Promise((ok, ko) => im.display(data, d => d ? ok() : ko(new Error('heif display'))));
+    images.forEach(x => x.free && x.free());
+    return createImageBitmap(data);
+  }
   async function lireImage(file) {
     try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
     catch (e) {
       if (!(await estHeic(file))) throw e;
       etat.textContent = 'Converting your photo…';
-      const conv = await (await chargerHeic())({ blob: file, toType: 'image/jpeg', quality: .92 });
-      return createImageBitmap(Array.isArray(conv) ? conv[0] : conv, { imageOrientation: 'from-image' });
+      return decoderHeif(file);
     }
   }
   async function composer(file) {
