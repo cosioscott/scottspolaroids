@@ -7,7 +7,7 @@
 
 const COOKIE = 'sp_auth';                   // photos et fichiers : valable jusqu'à la fermeture du navigateur
 const PASS = 'sp_pass';                     // page : valable pour un seul chargement
-const PUBLIC = new Set(['/login', '/login.html', '/photos/dos-instax-hd.jpg']);
+const PUBLIC = new Set(['/login', '/login.html', '/photos/dos-instax-hd.jpg', '/favicon.svg', '/favicon.png', '/favicon.ico', '/apple-touch-icon.png']);
 
 const enc = s => new TextEncoder().encode(s);
 async function hmac(secret, msg) {
