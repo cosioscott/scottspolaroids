@@ -8,8 +8,8 @@
  *   playlist : Partager → Copier le lien (https://music.apple.com/…/playlist/…/pl.u-…)
  *   invite   : Collaborer → lien d'invitation (si vide, « Add a song » ouvre la playlist elle-même) */
 const APPLE_MUSIC = {
-  playlist: '',
-  invite: '',
+  playlist: 'https://music.apple.com/fr/playlist/scotts-polaroids/pl.u-qxylKg6u8a2yjP',
+  invite: 'https://music.apple.com/fr/playlist/pl.u-qxylKg6u8a2yjP?a=join&it=qK8wQv7cxGmoKAhnXbAl',
 };
 
 (() => {
