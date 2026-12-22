@@ -98,7 +98,7 @@ async function api(req, env, url, pw) {
     try { mdp = String((await req.json()).password || ''); } catch (_) {}
     if (!(await egal(mdp, env.ADMIN_PASSWORD))) { await new Promise(r => setTimeout(r, 600)); return json({ error: 'forbidden' }, 403); }
     const r = json({ admin: true });
-    r.headers.append('Set-Cookie', `sp_admin=${await hmac(env.ADMIN_PASSWORD, 'admin-amis')}; Path=/api/friends; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`);
+    r.headers.append('Set-Cookie', `sp_admin=${await hmac(env.ADMIN_PASSWORD, 'admin-amis')}; Path=/api; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict`);
     return r;
   }
 
@@ -134,6 +134,62 @@ async function api(req, env, url, pw) {
     return json({ ok: true });
   }
   return json({ error: 'method' }, 405);
+}
+
+
+// ---------- Réactions emoji et commentaires sous chaque photo (tous les albums) ----------
+// Un fichier JSON par photo dans R2 : social/<id>.json = { r: { emoji: { uid: prénom } }, c: [ { id, uid, name, text, date } ] }
+// uid = identifiant aléatoire gardé dans le navigateur (en-tête X-SP-Uid) ; on n'en garde que l'empreinte.
+const idSocial = id => /^[A-Za-z0-9._\/-]{1,120}$/.test(id) ? 'social/' + id.replace(/\//g, '~') + '.json' : null;
+const EMOJI = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u200d\ufe0f\u20e3#*0-9]|\p{Emoji_Modifier}|[\u{E0020}-\u{E007F}])+$/u;
+async function lireSocial(B, cle) { const o = await B.get(cle); if (!o) return { r: {}, c: [] }; try { const d = await o.json(); return { r: d.r || {}, c: d.c || [] }; } catch (_) { return { r: {}, c: [] }; } }
+function vueSocial(d, moi) {
+  const reactions = Object.entries(d.r).map(([e, qui]) => ({ e, n: Object.keys(qui).length, mine: !!qui[moi], names: Object.values(qui).filter(Boolean).slice(0, 12) }))
+    .filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+  const comments = d.c.map(c => ({ id: c.id, name: c.name, text: c.text, date: c.date, mine: c.uid === moi }));
+  return { reactions, comments };
+}
+async function social(req, env, url) {
+  const B = env.UPLOADS;
+  if (!B) return json({ error: 'storage' }, 503);
+  const uidBrut = (req.headers.get('X-SP-Uid') || '').slice(0, 64);
+  const moi = /^[A-Za-z0-9-]{8,64}$/.test(uidBrut) ? (await hmac('uid', uidBrut)).slice(0, 20) : '';
+  const id = decodeURIComponent(url.pathname.replace(/^\/api\/social\/?/, ''));
+  // compteurs de plusieurs photos à la fois : GET /api/social?ids=a,b,c
+  if (!id && req.method === 'GET') {
+    const ids = (url.searchParams.get('ids') || '').split(',').filter(Boolean).slice(0, 200);
+    const out = {};
+    await Promise.all(ids.map(async i => { const cle = idSocial(i); if (!cle) return; const d = await lireSocial(B, cle); const n = Object.values(d.r).reduce((t, q) => t + Object.keys(q).length, 0); if (n || d.c.length) out[i] = { r: n, c: d.c.length }; }));
+    return json(out);
+  }
+  const cle = idSocial(id);
+  if (!cle) return json({ error: 'id' }, 400);
+  if (req.method === 'GET') return json(vueSocial(await lireSocial(B, cle), moi));
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  if (!moi) return json({ error: 'uid' }, 400);
+  let b = {}; try { b = await req.json(); } catch (_) {}
+  const nom = String(b.name || '').trim().slice(0, 40);
+  const d = await lireSocial(B, cle);
+  if (b.action === 'react') {
+    const e = String(b.e || '').slice(0, 32);
+    if (!EMOJI.test(e)) return json({ error: 'emoji' }, 400);
+    const qui = d.r[e] || (d.r[e] = {});
+    if (qui[moi] !== undefined) delete qui[moi]; else qui[moi] = nom;
+    if (!Object.keys(qui).length) delete d.r[e];
+    if (Object.keys(d.r).length > 60) return json({ error: 'full' }, 400);
+  } else if (b.action === 'comment') {
+    const text = String(b.text || '').trim().slice(0, 500);
+    if (!text) return json({ error: 'text' }, 400);
+    if (d.c.length >= 300) return json({ error: 'full' }, 400);
+    d.c.push({ id: crypto.randomUUID().slice(0, 8), uid: moi, name: nom, text, date: new Date().toISOString() });
+  } else if (b.action === 'delete') {
+    const k = d.c.findIndex(c => c.id === b.cid);
+    if (k < 0) return json({ error: 'not found' }, 404);
+    if (d.c[k].uid !== moi && !(await estAdmin(req, env))) return json({ error: 'forbidden' }, 403);
+    d.c.splice(k, 1);
+  } else return json({ error: 'action' }, 400);
+  await B.put(cle, JSON.stringify(d), { httpMetadata: { contentType: 'application/json' } });
+  return json(vueSocial(d, moi));
 }
 
 
@@ -221,6 +277,10 @@ export default {
     if (url.pathname === '/api/music') {
       if (!ok) return json({ error: 'auth' }, 401);
       try { return await musique(); } catch (e) { return json({ error: 'apple', playlist: APPLE_MUSIC.playlist, invite: APPLE_MUSIC.invite, tracks: [] }, 502); }
+    }
+    if (url.pathname.startsWith('/api/social')) {
+      if (!ok) return json({ error: 'auth' }, 401);
+      return social(req, env, url);
     }
     if (url.pathname.startsWith('/api/friends')) {
       if (!ok) return json({ error: 'auth' }, 401);

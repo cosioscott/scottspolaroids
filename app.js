@@ -32,6 +32,7 @@
   // album partagé : photos venues du serveur (url) ou polaroids vides (vide)
   const src = i => { const p = photos[i]; return p.url || (p.vide ? 'photos/vide.jpg' : 'photos/' + p.fichier); };   // pleine taille
   const mini = i => { const p = photos[i]; return p.mini || p.url || (p.vide ? 'photos/mini/vide.jpg' : 'photos/mini/' + p.fichier); };   // miniature (flux, grille)
+  const idPhoto = i => { const p = photos[i]; return !p || p.vide ? null : (p.cle || p.fichier || null); };   // pour les réactions / commentaires
   const estVide = i => !!(photos[i] && photos[i].vide);
   // affiche la miniature tout de suite, puis la pleine taille une fois chargée
   function pleine(img, i) {
@@ -376,7 +377,7 @@
     pick = { g: pick.g, b: pick.b, from: pick.b, dir: -1, t0: performance.now(), dur: 800 };
     retourner(0);
     body.classList.remove('picking');
-    pickCap.classList.remove('on');
+    pickCap.classList.remove('on'); if (window.Social) Social.monter(null, null);
     Sons.jouer('fermer');
     document.title = titreBase();
     history.replaceState(null, '', location.pathname + location.search);
@@ -427,6 +428,7 @@
     pickCap.classList.toggle('vide', estVide(i));
     if (window.Amis) Amis.monter(estVide(i) || Amis.enCours() === i ? pickCap : null, i);
     if (window.Amis) Amis.outils(amisOn && !estVide(i) ? pickCap : null, i);
+    if (window.Social) Social.monter(estVide(i) ? null : pickCap, idPhoto(i));
     pickCap.querySelector('.legende').textContent = p.legende || '';
     pickCap.querySelector('.lieu').textContent = p.lieu || '';
     pickCap.querySelector('.date').textContent = formatDate(p.date);
@@ -439,7 +441,7 @@
     pickCap.style.setProperty('--h', `${o.H}px`);
     pickClose.style.left = `calc(50% + ${Math.min(o.cx + w / 2 - 26, innerWidth / 2 - 44)}px)`;
     pickClose.style.top = `calc(50% + ${o.yScreen - o.H / 2 - 12}px)`;
-    pickCap.classList.remove('on');
+    pickCap.classList.remove('on'); if (window.Social) Social.monter(null, null);
     void pickCap.offsetWidth;
     setTimeout(() => { if (pick && pick.dir > 0) pickCap.classList.add('on'); }, quick ? 60 : 700);
   }
@@ -696,7 +698,7 @@
   function setMode(next, instant) {
     arreterVlog();
     if (next === mode || switching) return;
-    if (pick) { pick = null; body.classList.remove('picking'); pickCap.classList.remove('on'); }
+    if (pick) { pick = null; body.classList.remove('picking'); pickCap.classList.remove('on'); if (window.Social) Social.monter(null, null); }
     if (instant || reduceMotion) { applyMode(next); if (next === 'grille') arriveGrid(instant); else reveal = { t0: performance.now() }; return; }
     Sons.jouer('declic');
     switching = true;
@@ -876,7 +878,7 @@
   function changerAlbum(id) {
     if (id === AMIS && window.Amis) Amis.charger();
     if (id === album) return;
-    if (pick) { pick = null; body.classList.remove('picking'); pickCap.classList.remove('on'); retourner(0, true); }
+    if (pick) { pick = null; body.classList.remove('picking'); pickCap.classList.remove('on'); if (window.Social) Social.monter(null, null); retourner(0, true); }
     if (current >= 0) closeViewer();
     history.replaceState(null, '', location.pathname + (id ? '?album=' + encodeURIComponent(id) : '') + (mode === 'grille' ? (id ? '&' : '?') + 'vue=grille' : ''));
     filtrer(id);
@@ -942,6 +944,7 @@
     viewer.classList.toggle('vide', estVide(current));
     if (window.Amis) Amis.monter(estVide(current) || Amis.enCours() === current ? document.getElementById('caption') : null, current);
     if (window.Amis) Amis.outils(amisOn && !estVide(current) ? document.getElementById('caption') : null, current);
+    if (window.Social) Social.monter(estVide(current) ? null : document.getElementById('caption'), idPhoto(current));
     document.getElementById('cLegende').textContent = p.legende || '';
     document.getElementById('cLieu').textContent = p.lieu || '';
     document.getElementById('cDate').textContent = formatDate(p.date);
@@ -981,6 +984,7 @@
   function closeViewer() {
     if (current < 0) return;
     if (window.Amis) { Amis.monter(null, -1); Amis.outils(null, -1); }
+    if (window.Social) Social.monter(null, null);
     Sons.jouer('fermer');
     current = -1;
     viewer.classList.remove('open');

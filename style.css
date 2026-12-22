@@ -554,3 +554,87 @@ body.galerie-seule.mode-flux #stage { visibility: hidden; }
   pointer-events: none; user-select: none; letter-spacing: .01em;
 }
 .feutre:empty { display: none; }
+
+/* ---------- réactions emoji + commentaires (social.js) ---------- */
+.soc { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 1.4vh; pointer-events: auto; }
+.soc button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.soc-chips { display: contents; }
+.soc-chip, .soc-add, .soc-com {
+  height: 26px; min-width: 26px; padding: 0 8px !important; border-radius: 13px;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent) !important;
+  box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--fg) 14%, transparent);
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.soc-chip span { font-size: 14px; line-height: 1; }
+.soc-chip b { font-weight: 500; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.soc-chip.moi { background: color-mix(in srgb, #5b8cff 20%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, #5b8cff 55%, transparent); }
+.soc-chip.moi b { color: var(--fg); }
+.soc-chip.pop { animation: socpop .35s cubic-bezier(.3,1.6,.5,1); }
+@keyframes socpop { 40% { transform: scale(1.22); } }
+.soc-add, .soc-com { color: var(--muted) !important; padding: 0 7px !important; }
+.soc-add:hover, .soc-com:hover, .soc.pal-on .soc-add { color: var(--fg) !important; }
+.soc-add svg, .soc-com svg { width: 16px; height: 16px; }
+.soc-n { font-size: 10px; font-variant-numeric: tabular-nums; }
+.soc-n:empty { display: none; }
+.soc-pal {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5;
+  padding: 6px; border-radius: 22px; background: color-mix(in srgb, var(--bg) 88%, var(--fg) 6%);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 0 0 .5px color-mix(in srgb, var(--fg) 14%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: socpal .22s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes socpal { from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(.92); } }
+.soc-prets { display: flex; gap: 2px; }
+.soc-pal button[data-e], .soc-plus { width: 36px; height: 36px; border-radius: 50%; font-size: 22px !important; line-height: 1; display: grid; place-items: center; transition: transform .15s, background .15s; }
+.soc-pal button[data-e]:hover { transform: scale(1.18) translateY(-2px); }
+.soc-plus { font-size: 18px !important; color: var(--muted); background: color-mix(in srgb, var(--fg) 8%, transparent) !important; }
+.soc-tous { margin-top: 6px; padding-top: 6px; border-top: .5px solid color-mix(in srgb, var(--fg) 12%, transparent); }
+.soc-grille { display: grid; grid-template-columns: repeat(7, 36px); gap: 2px; }
+.soc-grille button { font-size: 20px !important; }
+.soc-libre {
+  margin-top: 6px; width: 100%; box-sizing: border-box; height: 32px; border-radius: 16px; border: 0; padding: 0 12px;
+  font-family: inherit; font-size: 16px; color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); outline: none; text-align: center;
+}
+.soc-libre::placeholder { font-size: 11px; color: var(--muted); }
+
+.soc-fil {
+  position: fixed; z-index: 2000010; top: 12px; right: 12px; bottom: 12px; width: min(340px, calc(100vw - 24px));
+  display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 90%, var(--fg) 5%); color: var(--fg);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4), inset 0 0 0 .5px color-mix(in srgb, var(--fg) 12%, transparent);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  transform: translateX(calc(100% + 24px)); transition: transform .45s cubic-bezier(.3,0,.1,1); visibility: hidden;
+}
+.soc-fil.on { transform: none; visibility: visible; }
+.soc-fil header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
+.soc-fil h2 { margin: 0; font-size: 13px; font-weight: 500; }
+.soc-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--muted); font-size: 18px; cursor: pointer; }
+.soc-liste { list-style: none; margin: 0; padding: 4px 16px 10px; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.soc-liste li { padding: 9px 0; border-bottom: .5px solid color-mix(in srgb, var(--fg) 8%, transparent); }
+.soc-liste li:last-child { border-bottom: 0; }
+.soc-qui { margin: 0 0 3px; display: flex; align-items: baseline; gap: 8px; font-size: 11px; }
+.soc-qui b { font-weight: 500; }
+.soc-qui time { color: var(--muted); font-size: 10px; }
+.soc-suppr { margin-left: auto; border: 0; background: none; color: var(--muted); font: inherit; font-size: 10px; cursor: pointer; padding: 0; }
+.soc-suppr[data-sur="1"] { color: #e5534b; }
+.soc-texte { margin: 0; font-size: 12.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.soc-vide { color: var(--muted); font-size: 12px; border: 0 !important; padding-top: 18px !important; text-align: center; }
+.soc-form { padding: 10px 12px 12px; border-top: .5px solid color-mix(in srgb, var(--fg) 10%, transparent); }
+.soc-nom, .soc-txt {
+  width: 100%; box-sizing: border-box; border: 0; outline: none; color: var(--fg); font-family: inherit; line-height: 1.35;
+  background: color-mix(in srgb, var(--fg) 7%, transparent); border-radius: 16px; padding: 8px 12px;
+}
+.soc-nom { margin-bottom: 8px; font-size: 13px; }
+@media (pointer: coarse) { .soc-nom { font-size: 16px; } }
+.soc-ligne { display: flex; align-items: flex-end; gap: 8px; }
+.soc-txt { resize: none; font-size: 13px; min-height: 34px; }
+@media (pointer: coarse) { .soc-txt { font-size: 16px; } }
+.soc-envoi { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #5b8cff; color: #fff; font-size: 16px; cursor: pointer; }
+.soc-envoi:disabled { opacity: .5; }
+.soc-etat { margin: 6px 0 0; font-size: 10.5px; color: #e5534b; }
+.soc-etat:empty { display: none; }
+@media (max-width: 700px), (pointer: coarse) and (max-height: 560px) {
+  .soc-fil { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: min(72vh, 560px); border-radius: 20px 20px 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom); }
+  .soc-fil.on { transform: none; }
+}
+body.fil-on #musique { opacity: 0; pointer-events: none; }
