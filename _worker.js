@@ -193,6 +193,84 @@ async function social(req, env, url) {
 }
 
 
+// ---------- Scans ajoutés par Scott lui-même (page « Add scans », ?scans) ----------
+// Le navigateur découpe les polaroids d'une page scannée ; chaque polaroid arrive ici en deux tailles
+// (pleine 1250x1990 et miniature 540x860). Index : scans/index.json = { albums: [...], photos: [...] }.
+// Lecture : tout visiteur qui a le mot de passe ; écriture : seulement Scott (cookie admin).
+const lireIndex = async B => { const o = await B.get('scans/index.json'); if (!o) return { albums: [], photos: [] }; try { const d = await o.json(); return { albums: d.albums || [], photos: d.photos || [] }; } catch (_) { return { albums: [], photos: [] }; } };
+const ecrireIndex = (B, d) => B.put('scans/index.json', JSON.stringify(d), { httpMetadata: { contentType: 'application/json' } });
+const court = (v, n) => String(v || '').trim().slice(0, n);
+async function scans(req, env, url) {
+  const B = env.UPLOADS;
+  if (!B) return json({ error: 'storage' }, 503);
+  const chemin = url.pathname.replace(/^\/api\/scans\/?/, '');
+  if (chemin === '' && req.method === 'GET') return json(await lireIndex(B));
+  // fichiers : GET /api/scans/f/<id>.jpg ou /api/scans/f/<id>-mini.jpg
+  const f = chemin.match(/^f\/([0-9a-z]{9}-[0-9a-f]{8}(?:-mini)?\.jpg)$/);
+  if (f && (req.method === 'GET' || req.method === 'HEAD')) {
+    const obj = await B.get('scans/f/' + f[1]);
+    if (!obj) return new Response('Not found', { status: 404 });
+    const h = new Headers(); obj.writeHttpMetadata(h);
+    h.set('Cache-Control', 'private, max-age=31536000, immutable'); h.set('X-Content-Type-Options', 'nosniff');
+    return new Response(req.method === 'HEAD' ? null : obj.body, { headers: h });
+  }
+  if (!(await estAdmin(req, env))) return json({ error: 'forbidden' }, 403);
+  // nouvel album : POST /api/scans/album { titre, lieu, date }
+  if (chemin === 'album' && req.method === 'POST') {
+    let b = {}; try { b = await req.json(); } catch (_) {}
+    const titre = court(b.titre, 40); if (!titre) return json({ error: 'titre' }, 400);
+    const d = await lireIndex(B);
+    let id = titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'album';
+    const pris = new Set([...d.albums.map(a => a.id), ...(b.existants || []).map(String)]);
+    for (let k = 2; pris.has(id); k++) id = id.replace(/-\d+$/, '') + '-' + k;
+    const a = { id, titre, lieu: court(b.lieu, 40), date: court(b.date, 10), trajectoire: ['ruban', 'vague', 'canal', 'spirale'].includes(b.trajectoire) ? b.trajectoire : 'ruban' };
+    d.albums.push(a); await ecrireIndex(B, d);
+    return json(a, 201);
+  }
+  // un polaroid : PUT /api/scans/photo?album=…&lieu=…&date=…&legende=…  corps = JPEG pleine taille
+  //               puis PUT /api/scans/photo/<id>/mini  corps = JPEG miniature
+  if (chemin === 'photo' && req.method === 'PUT') {
+    if ((req.headers.get('Content-Type') || '') !== 'image/jpeg') return json({ error: 'type' }, 415);
+    const taille = +req.headers.get('Content-Length') || 0;
+    if (!taille || taille > 15 * 1024 * 1024) return json({ error: 'size' }, 413);
+    const album = court(url.searchParams.get('album'), 40);
+    if (!/^[a-z0-9-]{1,40}$/.test(album)) return json({ error: 'album' }, 400);
+    const id = `${Date.now().toString(36).padStart(9, '0')}-${crypto.randomUUID().slice(0, 8)}`;
+    await B.put(`scans/f/${id}.jpg`, req.body, { httpMetadata: { contentType: 'image/jpeg' } });
+    const d = await lireIndex(B);
+    const ph = { id, album, fichier: `scans/${id}.jpg`, url: `/api/scans/f/${id}.jpg`, mini: `/api/scans/f/${id}-mini.jpg`,
+      lieu: court(url.searchParams.get('lieu'), 40), date: court(url.searchParams.get('date'), 10), legende: court(url.searchParams.get('legende'), 80), ajout: new Date().toISOString() };
+    d.photos.push(ph); await ecrireIndex(B, d);
+    return json(ph, 201);
+  }
+  const mini = chemin.match(/^photo\/([0-9a-z]{9}-[0-9a-f]{8})\/mini$/);
+  if (mini && req.method === 'PUT') {
+    if ((req.headers.get('Content-Type') || '') !== 'image/jpeg') return json({ error: 'type' }, 415);
+    const taille = +req.headers.get('Content-Length') || 0;
+    if (!taille || taille > 4 * 1024 * 1024) return json({ error: 'size' }, 413);
+    await B.put(`scans/f/${mini[1]}-mini.jpg`, req.body, { httpMetadata: { contentType: 'image/jpeg' } });
+    return json({ ok: true });
+  }
+  // modifier la légende / supprimer : PATCH ou DELETE /api/scans/photo/<id>
+  const une = chemin.match(/^photo\/([0-9a-z]{9}-[0-9a-f]{8})$/);
+  if (une && (req.method === 'DELETE' || req.method === 'PATCH')) {
+    const d = await lireIndex(B);
+    const k = d.photos.findIndex(p => p.id === une[1]);
+    if (k < 0) return json({ error: 'not found' }, 404);
+    if (req.method === 'PATCH') {
+      let b = {}; try { b = await req.json(); } catch (_) {}
+      for (const [c, n] of [['legende', 80], ['lieu', 40], ['date', 10]]) if (b[c] !== undefined) d.photos[k][c] = court(b[c], n);
+    } else {
+      d.photos.splice(k, 1);
+      await B.delete([`scans/f/${une[1]}.jpg`, `scans/f/${une[1]}-mini.jpg`]);
+    }
+    await ecrireIndex(B, d);
+    return json({ ok: true });
+  }
+  return json({ error: 'method' }, 405);
+}
+
+
 // ---------- Playlist partagée : Apple Music (choix de Scott le 2026-12-22, à la place de Spotify) ----------
 // La playlist collaborative de Scott est publique : on lit sa page music.apple.com (liste des morceaux),
 // puis l'API publique iTunes donne pour chaque morceau un extrait de 30 s (previewUrl), sans compte ni clé.
@@ -277,6 +355,10 @@ export default {
     if (url.pathname === '/api/music') {
       if (!ok) return json({ error: 'auth' }, 401);
       try { return await musique(); } catch (e) { return json({ error: 'apple', playlist: APPLE_MUSIC.playlist, invite: APPLE_MUSIC.invite, tracks: [] }, 502); }
+    }
+    if (url.pathname.startsWith('/api/scans')) {
+      if (!ok) return json({ error: 'auth' }, 401);
+      return scans(req, env, url);
     }
     if (url.pathname.startsWith('/api/social')) {
       if (!ok) return json({ error: 'auth' }, 401);

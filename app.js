@@ -219,10 +219,18 @@
   const fadeBack = new Map();             // photos qui reviennent dans le flux en fondu
 
   /* ---------- Chargement ---------- */
-  (window.gateOuverte || Promise.resolve()).then(() => fetch('photos.json')).then(r => r.json()).then(data => {
+  // scans ajoutés par Scott depuis le site (R2, /api/scans) : seulement en ligne
+  const chargerScans = () => document.documentElement.dataset.gate === 'server'
+    ? fetch('/api/scans', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  (window.gateOuverte || Promise.resolve()).then(() => Promise.all([fetch('photos.json').then(r => r.json()), chargerScans()])).then(([data, sc]) => {
     // photos.json : { albums: [{ id, titre, date }], photos: [{ fichier, album, date, lieu, legende }] }
     toutes = Array.isArray(data) ? data : data.photos;
-    albums = (Array.isArray(data) ? [] : data.albums || []).map(a => ({ ...a, n: toutes.filter(p => p.album === a.id).length }));
+    let listeAlbums = Array.isArray(data) ? [] : data.albums || [];
+    if (sc && Array.isArray(sc.photos)) {
+      listeAlbums = listeAlbums.concat((sc.albums || []).filter(a => a && a.id && !listeAlbums.some(b => b.id === a.id)));
+      toutes = toutes.concat(sc.photos.filter(p => p && p.album && p.url));
+    }
+    albums = listeAlbums.map(a => ({ ...a, n: toutes.filter(p => p.album === a.id).length }));
     const demande = new URLSearchParams(location.search).get('album');
     filtrer(demande === AMIS || albums.some(a => a.id === demande) ? demande : (albums.length === 1 ? albums[0].id : null));
     build();
@@ -858,6 +866,8 @@
   // liste des photos de l'album affiché, pour la vue « caisse » (crate.js : téléphone à l'horizontale)
   const signalerVue = () => dispatchEvent(new CustomEvent('sp:vue', { detail: { mode, album } }));
   window.Album = {
+    albums: () => albums.map(a => ({ id: a.id, titre: a.titre, lieu: a.lieu || '', date: a.date || '', n: a.n })),
+    album: () => album,
     liste: () => photos.map((p, i) => ({ i, vide: estVide(i), src: src(i), mini: mini(i), legende: p.legende || '', lieu: p.lieu || '', date: formatDate(p.date), num: pad3(i) })).filter(x => !x.vide),
     mode: () => mode,
     estVide,
