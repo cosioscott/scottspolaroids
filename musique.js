@@ -1,7 +1,7 @@
 /* Musique du site (playlist partagée Apple Music de Scott), sur toutes les pages.
  * Le serveur (_worker.js, /api/music) lit la playlist publique et donne pour chaque morceau
  * un extrait de 30 s (choix de Scott le 2026-12-22 : gratuit, sans abonnement pour les visiteurs).
- * Lecture automatique : dès que le navigateur l'autorise (souvent au premier clic ou toucher).
+ * Pas de lecture automatique (Scott a changé d'avis le 2026-12-22) : on lance avec le bouton ▶.
  * La pastille en bas à gauche montre le morceau en cours ; le bouton son du site coupe aussi la musique.
  * Les amis ajoutent des morceaux dans l'app Apple Music (« Add a song » = lien d'invitation). */
 (() => {
@@ -48,7 +48,7 @@
   const audio = window.spAudio || new Audio();   // lecteur déjà autorisé par l'écran du mot de passe (Safari)
   audio.preload = 'auto';
   audio.volume = 0.2;   // musique à 20 % (demandé par Scott)
-  let pistes = [], n = 0, veutJouer = true, ordre = [];
+  let pistes = [], n = 0, veutJouer = false, ordre = [];
 
   /* ---------- panneau ---------- */
   const ouvert = () => !panneau.hidden;
@@ -182,7 +182,7 @@
       li.append(b); return li;
     }));
     el.classList.remove('absent');
-    aller(0, true);
+    aller(0, false);   // pas de lecture automatique (Scott le 2026-12-22) : on lance avec ▶
   }
   (window.gateOuverte || Promise.resolve()).then(charger);
 })();
