@@ -543,13 +543,15 @@ body.crate-on #crateBox:not([hidden]) { display: grid; place-items: center; posi
 body.galerie-seule #toggleView { display: none; }
 body.galerie-seule.mode-flux #stage { visibility: hidden; }
 
-/* date / lieu écrits au feutre sur la bande blanche du polaroid */
+/* date / lieu écrits au feutre sur la bande blanche du polaroid (police Ann Marker, choisie par Scott ;
+   gratuite pour un usage personnel, ce site privé et non commercial) */
+@font-face { font-family: 'Ann Marker'; src: url('fonts/ann-marker.woff2') format('woff2'); font-display: swap; }
 .gimg, .pol .front { container-type: inline-size; }
 .gimg { position: relative; }
 .feutre {
   position: absolute; left: 9%; right: 9%; bottom: 4%; height: 12.5%;
   display: flex; align-items: center; justify-content: center;
-  font: 500 10.5cqw/1 'Caveat', 'Bradley Hand', cursive; color: #23232e; opacity: .82;
+  font: 400 8.6cqw/1 'Ann Marker', 'Caveat', 'Bradley Hand', cursive; color: #23232e; opacity: .82;
   transform: rotate(-2.2deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   pointer-events: none; user-select: none; letter-spacing: .01em;
 }

@@ -250,12 +250,12 @@
     if (!p) return '';
     if (p.vide) {   // polaroids vides de l'album partagé : un petit mot écrit à la main
       const premier = photos.findIndex(x => x.vide);
-      if (i === premier) return premier === 0 ? 'be the first ♡' : 'you’re next ♡';
-      return ['add yours', 'a memory goes here', 'your turn', 'save this one', 'still blank', 'for your best shot'][i % 6];
+      if (i === premier) return premier === 0 ? 'be the first ♡' : "you're next ♡";
+      return ['add yours', 'a memory here', 'your turn', 'save this one', 'still blank', 'your best shot'][i % 6];
     }
     if (p.cle) return p.legende || (p.lieu || '').replace(/^Added by (a friend)?/, '');
     const an = String(p.date || '').match(/\d{4}/);
-    return [p.lieu, an ? '\u2019' + an[0].slice(2) : ''].filter(Boolean).join(' ');
+    return [p.lieu, an ? "'" + an[0].slice(2) : ''].filter(Boolean).join(' ');
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
