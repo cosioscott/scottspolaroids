@@ -47,6 +47,7 @@
 
   const audio = window.spAudio || new Audio();   // lecteur déjà autorisé par l'écran du mot de passe (Safari)
   audio.preload = 'auto';
+  audio.volume = 0.2;   // musique à 20 % (demandé par Scott)
   let pistes = [], n = 0, veutJouer = true, ordre = [];
 
   /* ---------- panneau ---------- */
