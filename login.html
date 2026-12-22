@@ -39,7 +39,7 @@
     h1 { margin: 0; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: .01em; animation: fade .8s .25s both; }
     form { display: flex; align-items: center; gap: 10px; width: min(260px, 76vw); border-bottom: 1px solid var(--line); padding: 6px 2px; transition: border-color .2s; animation: fade .8s .35s both; }
     form:focus-within { border-color: var(--fg); }
-    input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; letter-spacing: .08em; padding: 4px 0; }
+    input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 16px; letter-spacing: .08em; padding: 4px 0; }
     input::placeholder { color: var(--muted); letter-spacing: .01em; }
     button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 18px; cursor: pointer; padding: 2px 4px; transition: color .2s, transform .2s; }
     button:hover, button:focus-visible { color: var(--fg); transform: translateX(3px); outline: 0; }
@@ -117,6 +117,7 @@
       if (envoi || !window.fetch || !('open' in document)) return;
       e.preventDefault();
       envoi = true;
+      try { document.activeElement && document.activeElement.blur(); } catch (_) {}   // referme le clavier du téléphone
       // Safari n'autorise le son que sur un lecteur lancé pendant un geste : on le prépare maintenant (silence)
       try {
         const a = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
