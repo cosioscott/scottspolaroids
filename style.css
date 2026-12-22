@@ -542,3 +542,15 @@ body.crate-on #crateBox:not([hidden]) { display: grid; place-items: center; posi
 /* téléphone : galerie seulement (Scott le 2026-12-22) */
 body.galerie-seule #toggleView { display: none; }
 body.galerie-seule.mode-flux #stage { visibility: hidden; }
+
+/* date / lieu écrits au feutre sur la bande blanche du polaroid */
+.gimg, .pol .front { container-type: inline-size; }
+.gimg { position: relative; }
+.feutre {
+  position: absolute; left: 9%; right: 9%; bottom: 4%; height: 12.5%;
+  display: flex; align-items: center; justify-content: center;
+  font: 500 10.5cqw/1 'Caveat', 'Bradley Hand', cursive; color: #23232e; opacity: .82;
+  transform: rotate(-2.2deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none; user-select: none; letter-spacing: .01em;
+}
+.feutre:empty { display: none; }

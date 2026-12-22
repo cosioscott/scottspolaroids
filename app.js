@@ -234,6 +234,19 @@
     route();
   });
 
+  // texte écrit « au feutre » sur la bande blanche : lieu + année ('22), ou pour l'album partagé la légende / le prénom
+  function feutre(i) {
+    const p = photos[i];
+    if (!p) return '';
+    if (p.vide) {   // polaroids vides de l'album partagé : un petit mot écrit à la main
+      const premier = photos.findIndex(x => x.vide);
+      if (i === premier) return premier === 0 ? 'be the first ♡' : 'you’re next ♡';
+      return ['add yours', 'a memory goes here', 'your turn', 'save this one', 'still blank', 'for your best shot'][i % 6];
+    }
+    if (p.cle) return p.legende || (p.lieu || '').replace(/^Added by (a friend)?/, '');
+    const an = String(p.date || '').match(/\d{4}/);
+    return [p.lieu, an ? '\u2019' + an[0].slice(2) : ''].filter(Boolean).join(' ');
+  }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
   function build() {
@@ -241,8 +254,8 @@
       const el = document.createElement('button');
       el.className = 'pol';
       el.type = 'button';
-      el.innerHTML = '<span class="front"><img alt="" draggable="false" decoding="async"></span><span class="rear"></span><span class="ex"></span><span class="ey"></span>';
-      el.img = el.querySelector('img');
+      el.innerHTML = '<span class="front"><img alt="" draggable="false" decoding="async"><span class="feutre"></span></span><span class="rear"></span><span class="ex"></span><span class="ey"></span>';
+      el.img = el.querySelector('img'); el.fe = el.querySelector('.feutre');
       el.g = null; el.photo = -1; el.pull = 0;
       el.addEventListener('pointerenter', () => { if (mode === 'flux' && !tactile && !drag && !pick && sourisBougee) { hover = el; Sons.jouer('souleve'); } });
       el.addEventListener('pointerleave', () => { if (hover === el) hover = null; });
@@ -287,7 +300,7 @@
   }
   function construireGrille() {
     gridEl.innerHTML = photos.map((p, i) =>
-      `<button class="gcard" type="button" data-i="${i}" aria-label="${escapeHtml(p.legende || pad3(i))}"><span class="gimg"><img alt="" loading="lazy" decoding="async"></span><span class="gdos" aria-hidden="true"></span><span class="glabel">${escapeHtml(p.legende || '')}<small>${escapeHtml([p.lieu, formatDate(p.date)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+      `<button class="gcard" type="button" data-i="${i}" aria-label="${escapeHtml(p.legende || pad3(i))}"><span class="gimg"><img alt="" loading="lazy" decoding="async"><span class="feutre">${escapeHtml(feutre(i))}</span></span><span class="gdos" aria-hidden="true"></span><span class="glabel">${escapeHtml(p.legende || '')}<small>${escapeHtml([p.lieu, formatDate(p.date)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
     gridEl.querySelectorAll('.gcard').forEach(b => {
       const i = +b.dataset.i;
       b.querySelector('img').src = mini(i);
@@ -519,7 +532,7 @@
       if (el.g !== g) {
         el.g = g;
         const ph = mod(g, N);
-        if (el.photo !== ph) { el.photo = ph; el.img.dataset.ph = ph; el.img.dataset.want = ''; el.img.src = mini(ph); el.img.alt = photos[ph].legende || ''; }
+        if (el.photo !== ph) { el.photo = ph; el.img.dataset.ph = ph; el.img.dataset.want = ''; el.img.src = mini(ph); el.img.alt = photos[ph].legende || ''; el.fe.textContent = feutre(ph); }
       }
       if (pick && pick.g === g && pick.dir > 0) pleine(el.img, el.photo);
       const s = (t - g) * GAP;
@@ -825,13 +838,14 @@
   // montre une image à la place du polaroid vide i (aperçu, puis photo enregistrée)
   function majImages(i, developper) {
     for (const el of pool) if (el.photo === i) {
-      el.img.dataset.want = ''; el.img.src = mini(i);
+      el.img.dataset.want = ''; el.img.src = mini(i); el.fe.textContent = feutre(i);
       if (pick && mod(pick.g, N) === i) pleine(el.img, i);
       if (developper) { el.img.classList.remove('dev'); void el.img.offsetWidth; el.img.classList.add('dev'); }
     }
     const g = gridEl.querySelector(`.gcard[data-i="${i}"]`);
     if (g) {
       const img = g.querySelector('img'); img.src = mini(i); img.dataset.want = '';
+      const fe = g.querySelector('.feutre'); if (fe) fe.textContent = feutre(i);
       if (current === i) pleine(img, i);
       if (developper) { g.classList.remove('dev'); void g.offsetWidth; g.classList.add('dev'); g.style.setProperty('--dev-delay', '0ms'); }
     }

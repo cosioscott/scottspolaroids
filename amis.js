@@ -142,6 +142,9 @@
     if (!conteneur) { panneau.remove(); return; }
     etat.classList.remove('err');
     if (panneau.parentNode !== conteneur) conteneur.appendChild(panneau);
+    const nb = items.filter(it => it.type === 'photo').length;
+    $p('.ap-sous').textContent = nb === 0 ? 'Nothing here yet. Be the first to fill one.'
+      : `${nb} ${nb > 1 ? 'friends have' : 'friend has'} added a photo. This one’s waiting for yours.`;
     etatPanneau();
   }
   function choisir() {
