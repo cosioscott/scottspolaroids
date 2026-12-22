@@ -29,6 +29,7 @@
   const bImg = box.querySelector('img'), bLeg = box.querySelector('.cb-legende'), bMeta = box.querySelector('.cb-meta'), bCol = box.querySelector('.cb-col');
 
   let items = [], liste = [];
+  let dernierTic = null, tTic = 0;
   let c = 0, cT = 0, v = 0;           // position dans la rangée (en polaroids), cible, vitesse
   let z = 0, zT = 0;                  // 0 = fermés (tranches), 1 = ouverts en éventail
   let H = 300, W = 188, T = 12;       // hauteur et largeur d'un polaroid, épaisseur de la tranche
@@ -99,6 +100,13 @@
       z = lerp(z, zT, .16);
     }
     c = tient ? cT : lerp(c, cT, .2);
+    // petit « tic » haptique chaque fois qu'un polaroid passe au centre (au plus un toutes les 45 ms)
+    const k = Math.round(c);
+    if (k !== dernierTic) {
+      const t = performance.now();
+      if (dernierTic !== null && t - tTic > 45) { try { Sons.haptique(3); } catch (_) {} tTic = t; }
+      dernierTic = k;
+    }
     rendre();
     if (tient || Math.abs(c - cT) > .001 || Math.abs(z - zT) > .001 || Math.abs(v) > .002) raf = requestAnimationFrame(boucle);
     else { c = cT; z = zT; rendre(); }
