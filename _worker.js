@@ -173,20 +173,24 @@ async function morceauxPlaylist() {
   return out;
 }
 async function extraits(ids) {
-  const res = {};
+  const res = {}; let etat = 0;
   for (let i = 0; i < ids.length; i += 150) {
-    const r = await fetch('https://itunes.apple.com/lookup?country=fr&entity=song&id=' + ids.slice(i, i + 150).join(','), { cf: { cacheTtl: 3600, cacheEverything: true } });
-    if (!r.ok) continue;
-    const j = await r.json();
-    for (const t of j.results || []) if (t.trackId && t.previewUrl) res[String(t.trackId)] = { preview: t.previewUrl, image: t.artworkUrl100 ? t.artworkUrl100.replace('100x100', '300x300') : '' };
+    try {
+      const r = await fetch('https://itunes.apple.com/lookup?country=fr&id=' + ids.slice(i, i + 150).join(','), { headers: NAV, cf: { cacheTtl: 3600, cacheEverything: true } });
+      etat = r.status;
+      if (!r.ok) continue;
+      const j = await r.json();
+      for (const t of j.results || []) if (t.trackId && t.previewUrl) res[String(t.trackId)] = { preview: t.previewUrl, image: t.artworkUrl100 ? t.artworkUrl100.replace('100x100', '300x300') : '' };
+    } catch (_) { etat = -1; }
   }
-  return res;
+  return { res, etat };
 }
 async function musique() {
   const pistes = await morceauxPlaylist();
-  const ex = await extraits(pistes.map(p => p.id));
-  const tracks = pistes.filter(p => ex[p.id]).map(p => ({ ...p, preview: ex[p.id].preview, image: p.image || ex[p.id].image }));
-  return new Response(JSON.stringify({ playlist: APPLE_MUSIC.playlist, invite: APPLE_MUSIC.invite, tracks }), {
+  const { res: ex, etat } = await extraits(pistes.map(p => p.id));
+  // si iTunes ne répond pas au serveur, le navigateur ira chercher les extraits lui-même (musique.js)
+  const tracks = pistes.map(p => ex[p.id] ? { ...p, preview: ex[p.id].preview, image: p.image || ex[p.id].image } : p);
+  return new Response(JSON.stringify({ playlist: APPLE_MUSIC.playlist, invite: APPLE_MUSIC.invite, tracks, debug: { lus: pistes.length, extraits: Object.keys(ex).length, itunes: etat } }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, max-age=60' },
   });
 }

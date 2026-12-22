@@ -144,7 +144,18 @@
     if (j.invite) $('.m-ajout').href = j.invite;
     $('.m-ouvrir').dataset.playlist = j.playlist || '';
     $('.m-ouvrir').href = j.playlist || '';
-    pistes = (j.tracks || []).filter(t => t && /^(https:\/\/|\/[^/])/.test(t.preview || ''));
+    pistes = (j.tracks || []).filter(t => t && t.id);
+    // extraits manquants (iTunes ne répond pas toujours au serveur) : le navigateur les demande lui-même
+    const manque = pistes.filter(t => !t.preview).map(t => t.id).filter(id => /^\d+$/.test(id));
+    for (let i = 0; i < manque.length; i += 150) {
+      try {
+        const r = await fetch('https://itunes.apple.com/lookup?country=fr&id=' + manque.slice(i, i + 150).join(','));
+        const x = await r.json();
+        const par = new Map((x.results || []).map(t => [String(t.trackId), t]));
+        pistes.forEach(p => { const t = par.get(p.id); if (t && !p.preview) { p.preview = t.previewUrl || ''; if (!p.image && t.artworkUrl100) p.image = t.artworkUrl100.replace('100x100', '300x300'); } });
+      } catch (_) {}
+    }
+    pistes = pistes.filter(t => /^(https:\/\/|\/[^/])/.test(t.preview || ''));
     if (!pistes.length) return;
     // ordre mélangé, différent à chaque visite
     for (let i = pistes.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pistes[i], pistes[k]] = [pistes[k], pistes[i]]; }
