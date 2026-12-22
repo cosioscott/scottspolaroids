@@ -11,5 +11,5 @@ Album privé de polaroids, en ligne sur Cloudflare Pages (scottspolaroids.pages.
 
 - Un album par génération (Kanto à Paldea), 1025 polaroids dans l'ordre du Pokédex, noms français.
 - Tant qu'un portrait manque, le polaroid montre un fond de studio gris clair (`"attente": true` dans `photos.json`).
-- Ajouter des portraits : nommer les images par numéro (`001.jpg`) ou par nom (`Bulbizarre.jpg`), puis `python3 outils/portraits.py ajouter DOSSIER`. Elles sont recadrées en portrait et mises dans le cadre.
+- Ajouter des portraits : nommer les images par numéro (`001.jpg`) ou par nom (`Bulbizarre.jpg`), puis `python3 outils/portraits.py ajouter DOSSIER`. Elles sont recadrées en portrait et mises dans le cadre ; une image détourée reçoit un dégradé à grain fait avec ses propres couleurs.
 - Pas d'album partagé ni d'ajout de scans dans cette version. Ne pas fusionner dans `main` : cela remplacerait le site des voyages.

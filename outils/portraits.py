@@ -6,12 +6,12 @@
 
 Une image s'appelle par son numéro (001.jpg, 25.png, 0025_nom.png) ou par le nom français (Bulbizarre.jpg).
 Elle est recadrée en portrait (haut de l'image privilégié) dans la fenêtre du cadre ;
-une image détourée (fond transparent) est posée sur le fond de studio gris clair.
+une image détourée (fond transparent) est posée sur un dégradé à grain fait avec ses propres couleurs.
 Nécessite Pillow.
 """
-import json, re, sys, unicodedata
+import colorsys, functools, json, re, sys, unicodedata
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 RACINE = Path(__file__).resolve().parent.parent
 PHOTOS = RACINE / 'photos'
@@ -47,12 +47,62 @@ def studio():
     return Image.blend(Image.new('RGB', (w, h), FOND), grain, .03)
 
 
+def palette(im):
+    """Les 3 couleurs qui résument le sujet, de la plus présente à la moins présente."""
+    petit = im.resize((96, 96), Image.BILINEAR)
+    px = [p[:3] for p in list(petit.getdata()) if p[3] > 200]
+    bande = Image.new('RGB', (len(px), 1))
+    bande.putdata(px)
+    q = bande.quantize(12, method=Image.MEDIANCUT, kmeans=4)
+    pal = q.getpalette()
+    couleurs = []
+    for n, i in q.getcolors():
+        c = tuple(pal[i * 3:i * 3 + 3])
+        _, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+        # les contours noirs et les reflets blancs comptent peu, les couleurs vives davantage
+        couleurs.append((n / len(px) * (.15 + s) * (.1 if v < .25 else 1), c))
+    couleurs.sort(reverse=True)
+    choix = [couleurs[0][1]]
+    while len(choix) < 3:
+        ecart = lambda c: min(sum((a - b) ** 2 for a, b in zip(c, d)) ** .5 for d in choix)
+        choix.append(max(couleurs, key=lambda x: x[0] ** .5 * ecart(x[1]))[1])
+    return choix
+
+
+def adoucir(c, clair):
+    """Même teinte, plus claire et un peu moins saturée : le sujet reste bien visible devant."""
+    h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+    c = colorsys.hsv_to_rgb(h, s * .85, max(v, .62))
+    return tuple(round(255 * (x + (1 - x) * clair)) for x in c)
+
+
+@functools.lru_cache(1)
+def grain():
+    _, _, w, h = FENETRE
+    return Image.effect_noise((w, h), 62).convert('RGB')
+
+
+def degrade(im):
+    """Dégradé à grain aux couleurs du sujet."""
+    _, _, w, h = FENETRE
+    a, b, c = palette(im)
+    lw, lh = w // 8, h // 8
+    fond = Image.new('RGB', (lw, lh), adoucir(a, .5))
+    d = ImageDraw.Draw(fond)
+    d.ellipse((-lw * .5, -lh * .35, lw * .75, lh * .38), fill=adoucir(b, .22))
+    d.ellipse((lw * .3, lh * .62, lw * 1.5, lh * 1.4), fill=adoucir(c, .22))
+    d.ellipse((-lw * .4, lh * .72, lw * .45, lh * 1.3), fill=adoucir(a, .12))
+    d.ellipse((lw * .12, lh * .3, lw * .88, lh * .74), fill=adoucir(a, .74))
+    fond = fond.filter(ImageFilter.GaussianBlur(lw * .17)).resize((w, h), Image.BICUBIC)
+    return ImageChops.soft_light(fond, grain())
+
+
 def enregistrer(image, nom):
     x, y, w, h = FENETRE
     carte = Image.open(PHOTOS / 'cadre.jpg').convert('RGB')
     carte.paste(image, (x, y))
-    carte.save(PHOTOS / f'{nom}.jpg', quality=90)
-    carte.resize(MINI, Image.LANCZOS).save(PHOTOS / 'mini' / f'{nom}.jpg', quality=86)
+    carte.save(PHOTOS / f'{nom}.jpg', quality=76)
+    carte.resize(MINI, Image.LANCZOS).save(PHOTOS / 'mini' / f'{nom}.jpg', quality=82)
 
 
 def ecrire(data):
@@ -95,7 +145,7 @@ def ajouter(dossier):
         if im.getchannel('A').getextrema()[0] < 250:      # image détourée
             im = im.crop(im.getchannel('A').getbbox() or (0, 0, *im.size))
             im = ImageOps.contain(im, (int(w * .92), int(h * .86)), Image.LANCZOS)
-            carte = studio().convert('RGBA')
+            carte = degrade(im).convert('RGBA')
             x, y = (w - im.width) // 2, min(int(h * .54 - im.height / 2), h - im.height - int(h * .06))
             carte.alpha_composite(im, (x, y))
         else:
