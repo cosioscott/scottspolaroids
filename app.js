@@ -502,7 +502,7 @@
       if (pick) {
         const f = Math.min(1, (now - pick.t0) / pick.dur);
         pick.b = pick.dir > 0 ? f : pick.from * (1 - f);
-        if (pick.dir < 0 && f >= 1) pick = null;
+        if (pick.dir < 0 && f >= 1) { pick = null; if (window.Amis) setTimeout(() => Amis.ranger(), 0); }
       }
       renderFlux(now);
     }
@@ -975,7 +975,7 @@
     cartes().forEach(b => { b.classList.remove('cur'); remettre(b); lacher(b); });
     document.title = titreBase();
     history.replaceState(null, '', location.pathname + location.search);
-    finZoom = setTimeout(() => { if (current < 0) { body.classList.remove('zoom-anim'); viewer.hidden = true; } }, ZOOM_MS + 40);
+    finZoom = setTimeout(() => { if (current < 0) { body.classList.remove('zoom-anim'); viewer.hidden = true; if (window.Amis) Amis.ranger(); } }, ZOOM_MS + 40);
   }
   addEventListener('resize', () => { if (current >= 0) { body.classList.remove('zoom-anim'); gridEl.style.transform = ''; const r = gridEl.getBoundingClientRect(); origine = { x: r.left, y: r.top }; cadrer(); requestAnimationFrame(() => body.classList.add('zoom-anim')); } });
   document.getElementById('close').addEventListener('click', e => { e.stopPropagation(); closeViewer(); });

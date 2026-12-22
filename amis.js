@@ -85,17 +85,12 @@
     lieu: it.name ? `Added by ${it.name}` : 'Added by a friend',
     date: (it.date || '').slice(0, 10), cle: it.key,
   });
-  // chaque photo garde la place du polaroid vide choisi (ou la suivante libre si deux amis ont pris la même)
+  // les photos se suivent, sans trou : dans l'ordre d'ajout, puis les polaroids vides
   function photos() {
     const ph = items.filter(it => it.type === 'photo').sort((a, b) => (a.date < b.date ? -1 : 1));
-    const maxSlot = ph.reduce((m, it) => Math.max(m, it.slot), -1);
-    const n = Math.max(VIDES_MIN, Math.max(maxSlot + 1, ph.length) + VIDES_EN_PLUS);
+    const n = Math.max(VIDES_MIN, ph.length + VIDES_EN_PLUS);
     const out = new Array(n).fill(null);
-    for (const it of ph) {
-      let s = it.slot >= 0 && it.slot < n && !out[it.slot] ? it.slot : out.indexOf(null);
-      if (s < 0) { out.push(null); s = out.length - 1; }
-      out[s] = enPolaroid(it);
-    }
+    ph.forEach((it, k) => { out[k] = enPolaroid(it); });
     return out.map(p => p || { vide: true });
   }
   function charger() {
@@ -129,6 +124,7 @@
   const legIn = $p('.ap-legende'), nomIn = $p('.ap-nom');
   try { nomIn.value = localStorage.getItem('sp_nom') || ''; } catch (_) {}
   let brouillon = null;            // { i, blob, url, envoi }
+  let aRanger = false;             // une photo est à remettre à la suite (après un ajout plus loin ou une suppression)
   let place = -1;                  // index du polaroid vide affiché
 
   function etatPanneau() {
@@ -248,9 +244,11 @@
     etatPanneau();
     etat.classList.remove('err'); etat.textContent = 'Adding…';
     try {
-      const r = await S().ajouter(b.blob, { name: nom, caption: legende, slot: b.i }, f => { if (place === b.i) etat.textContent = `Adding… ${Math.round(f * 100)}%`; });
+      const rang = items.filter(it => it.type === 'photo').length;   // la 1re place libre, à la suite
+      const r = await S().ajouter(b.blob, { name: nom, caption: legende, slot: rang }, f => { if (place === b.i) etat.textContent = `Adding… ${Math.round(f * 100)}%`; });
       garderMien(r.key, r.del);
-      const it = { key: r.key, type: 'photo', name: nom, caption: legende, slot: b.i, date: new Date().toISOString() };
+      const it = { key: r.key, type: 'photo', name: nom, caption: legende, slot: rang, date: new Date().toISOString() };
+      if (b.i !== rang) aRanger = true;   // ajoutée plus loin : on la remet à la suite quand la photo se referme
       items.push(it);
       brouillon = null; legIn.value = '';
       const p = enPolaroid(it);
@@ -303,6 +301,7 @@
       const m = lireMiens(); delete m[p.cle]; try { localStorage.setItem('sp_mine', JSON.stringify(m)); } catch (_) {}
       outils.remove(); cible = -1;
       Album.vider(i);
+      aRanger = true;
       jouer('fermer');
     } catch (e) {
       $o('.ao-suppr').hidden = false;
@@ -346,6 +345,8 @@
     choisir,
     enCours: () => brouillon ? brouillon.i : -1,
     n: () => items.filter(it => it.type === 'photo').length,
+    // appelé quand la photo ouverte se referme : on recolle les photos à la suite
+    ranger: () => { if (!aRanger || brouillon) return; aRanger = false; window.rafraichirAmis && window.rafraichirAmis(); },
   };
   (window.gateOuverte || Promise.resolve()).then(() => { charger(); verifierAdmin(); });
 })();
