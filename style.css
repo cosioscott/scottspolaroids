@@ -146,7 +146,16 @@ body.mode-grille #grid { display: grid; }
   position: relative; display: block; aspect-ratio: .628; perspective: 700px;
   transition: opacity .25s linear;
 }
-.gimg { display: block; width: 100%; height: 100%; }
+.gimg { display: block; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gcard { transform-style: preserve-3d; }
+/* dos de la photo, visible quand on la retourne dans la galerie */
+.gdos {
+  position: absolute; inset: 0; border-radius: 2.5% / 1.6%; transform: rotateY(180deg);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: hidden;
+  background: #1c1a1b url("photos/dos-instax-hd.jpg") center / 100% 100%;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.06), var(--sx, 0px) var(--sy, 6px) var(--sb, 9px) rgba(0,0,0,var(--sh, .12));
+}
+.gcard.retournee .gdos, .gcard.cur .gdos { visibility: visible; }
 .gcard img {
   border-radius: 2.5% / 1.6%;
   display: block; width: 100%; height: 100%; object-fit: cover; background: #e9e7e1;

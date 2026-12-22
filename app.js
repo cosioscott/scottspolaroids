@@ -255,7 +255,7 @@
   /* Galerie : au survol, exactement le même mouvement que la photo ouverte du ruban
      (inclinaison 0,16 rad / 0,13 rad vers la souris, léger grossissement de 2,5 %, ombre qui suit, lissage 0,12 par image) */
   const ressorts = new Map();
-  function etat(b) { let st = ressorts.get(b); if (!st) { st = { x: 0, y: 0, tx: 0, ty: 0, lift: 0, on: false }; ressorts.set(b, st); } return st; }
+  function etat(b) { let st = ressorts.get(b); if (!st) { st = { x: 0, y: 0, tx: 0, ty: 0, lift: 0, on: false, f: 0, ft: 0 }; ressorts.set(b, st); } return st; }
   function suivre(b, e) {
     const st = etat(b), r = b.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
@@ -269,27 +269,30 @@
     const f = 1 - Math.pow(1 - 0.12, Math.min(3, (now - (st.last || now - 16.7)) / 16.7)); st.last = now;
     st.x += (st.tx - st.x) * f; st.y += (st.ty - st.y) * f;
     st.lift += ((st.on ? 1 : 0) - st.lift) * f;
+    st.f += (st.ft - st.f) * Math.min(1, f * 1.1);   // retournement (dos de la photo)
+    if (Math.abs(st.ft - st.f) < 0.002) st.f = st.ft;
+    b.classList.toggle('retournee', st.f > 0.5);
     const h = b.offsetHeight, k = h / 650;          // le ruban est réglé pour une photo de ~650 px de haut
-    const ry = st.x * 0.16, rx = -st.y * 0.13, sc = 1 + 0.025 * st.lift;
-    b.style.transform = st.lift < 0.001 && Math.abs(st.x) + Math.abs(st.y) < 0.001 ? '' :
+    const ry = st.x * 0.16 + st.f * Math.PI, rx = -st.y * 0.13, sc = 1 + 0.025 * st.lift + 0.06 * Math.sin(st.f * Math.PI);
+    b.style.transform = st.lift < 0.001 && Math.abs(st.x) + Math.abs(st.y) < 0.001 && st.f === 0 ? '' :
       `perspective(${(h * 1.36).toFixed(0)}px) rotateY(${ry}rad) rotateX(${rx}rad) scale(${sc})`;
     b.style.setProperty('--sx', `${(-st.x * 6 * k).toFixed(1)}px`);
     b.style.setProperty('--sy', `${((8 + (6 + st.y * 4) * st.lift) * k).toFixed(1)}px`);
     b.style.setProperty('--sb', `${(24 + 16 * st.lift) * k}px`);
     b.style.setProperty('--sh', (0.12 + 0.06 * st.lift).toFixed(3));
     b.style.zIndex = st.lift > 0.02 ? 2 : '';
-    const calme = Math.abs(st.x - st.tx) + Math.abs(st.y - st.ty) + Math.abs((st.on ? 1 : 0) - st.lift) < 0.002;
+    const calme = Math.abs(st.x - st.tx) + Math.abs(st.y - st.ty) + Math.abs((st.on ? 1 : 0) - st.lift) + Math.abs(st.ft - st.f) < 0.002;
     if (calme) { st.run = false; return; }
     requestAnimationFrame(t => anime(b, st, t));
   }
   function construireGrille() {
     gridEl.innerHTML = photos.map((p, i) =>
-      `<button class="gcard" type="button" data-i="${i}" aria-label="${escapeHtml(p.legende || pad3(i))}"><span class="gimg"><img alt="" loading="lazy" decoding="async"></span><span class="glabel">${escapeHtml(p.legende || '')}<small>${escapeHtml([p.lieu, formatDate(p.date)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+      `<button class="gcard" type="button" data-i="${i}" aria-label="${escapeHtml(p.legende || pad3(i))}"><span class="gimg"><img alt="" loading="lazy" decoding="async"></span><span class="gdos" aria-hidden="true"></span><span class="glabel">${escapeHtml(p.legende || '')}<small>${escapeHtml([p.lieu, formatDate(p.date)].filter(Boolean).join(' · '))}</small></span></button>`).join('');
     gridEl.querySelectorAll('.gcard').forEach(b => {
       const i = +b.dataset.i;
       b.querySelector('img').src = mini(i);
       b.querySelector('img').dataset.ph = i;
-      b.addEventListener('click', e => { e.stopPropagation(); if (current < 0) openViewer(i); else if (i !== current) showBig(i); });
+      b.addEventListener('click', e => { e.stopPropagation(); if (current < 0) openViewer(i); else if (i !== current) showBig(i); else if (!estVide(i)) retournerCarte(b); });
       b.addEventListener('pointermove', e => { if (!tactile) suivre(b, e); });
       b.addEventListener('pointerenter', () => { if (!tactile) Sons.jouer('souleve'); });
       b.addEventListener('pointerleave', () => lacher(b));
@@ -912,8 +915,11 @@
     const cap = document.getElementById('caption');
     cap.style.top = `${cy + h * s / 2 + Math.max(14, vh * .022)}px`;
   }
+  // photo ouverte dans la galerie : un clic (ou un toucher) la retourne et montre le dos, comme dans la trajectoire
+  function retournerCarte(b) { const st = etat(b); st.ft = st.ft ? 0 : 1; Sons.jouer('souleve'); lancer(b, st); }
+  function remettre(b) { const st = ressorts.get(b); if (st && st.ft) { st.ft = 0; lancer(b, st); } }
   function marquer() {
-    cartes().forEach((b, k) => b.classList.toggle('cur', k === current));
+    cartes().forEach((b, k) => { b.classList.toggle('cur', k === current); if (k !== current) remettre(b); });
     const img = cartes()[current]?.querySelector('img');
     if (img) pleine(img, current);
   }
@@ -966,7 +972,7 @@
     viewer.classList.remove('open');
     body.classList.remove('zoom');
     gridEl.style.transform = '';
-    cartes().forEach(b => { b.classList.remove('cur'); lacher(b); });
+    cartes().forEach(b => { b.classList.remove('cur'); remettre(b); lacher(b); });
     document.title = titreBase();
     history.replaceState(null, '', location.pathname + location.search);
     finZoom = setTimeout(() => { if (current < 0) { body.classList.remove('zoom-anim'); viewer.hidden = true; } }, ZOOM_MS + 40);
@@ -980,8 +986,16 @@
   // glisser du doigt : gauche/droite/haut/bas
   let sw = null;
   addEventListener('touchstart', e => { if (current >= 0) sw = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
-  addEventListener('touchmove', e => { if (current >= 0) e.preventDefault(); }, { passive: false });
+  // au doigt, la photo ouverte s'incline vers le doigt, comme sous la souris sur ordinateur
+  addEventListener('touchmove', e => {
+    if (current < 0) return;
+    e.preventDefault();
+    const b = cartes()[current];
+    if (b && !document.body.classList.contains('crate-on')) suivre(b, e.touches[0]);
+  }, { passive: false });
   addEventListener('touchend', e => {
+    const b = current >= 0 && cartes()[current];
+    if (b && tactile) lacher(b);
     if (sw == null || current < 0) return;
     const dx = e.changedTouches[0].clientX - sw[0], dy = e.changedTouches[0].clientY - sw[1]; sw = null;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
