@@ -57,1212 +57,1061 @@
  ],
  "photos": [
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-001.jpg",
    "album": "kanto",
    "numero": "001",
    "lieu": "No. 001 · Kanto",
-   "legende": "Bulbizarre",
-   "attente": true
+   "legende": "Bulbizarre"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-002.jpg",
    "album": "kanto",
    "numero": "002",
    "lieu": "No. 002 · Kanto",
-   "legende": "Herbizarre",
-   "attente": true
+   "legende": "Herbizarre"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-003.jpg",
    "album": "kanto",
    "numero": "003",
    "lieu": "No. 003 · Kanto",
-   "legende": "Florizarre",
-   "attente": true
+   "legende": "Florizarre"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-004.jpg",
    "album": "kanto",
    "numero": "004",
    "lieu": "No. 004 · Kanto",
-   "legende": "Salamèche",
-   "attente": true
+   "legende": "Salamèche"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-005.jpg",
    "album": "kanto",
    "numero": "005",
    "lieu": "No. 005 · Kanto",
-   "legende": "Reptincel",
-   "attente": true
+   "legende": "Reptincel"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-006.jpg",
    "album": "kanto",
    "numero": "006",
    "lieu": "No. 006 · Kanto",
-   "legende": "Dracaufeu",
-   "attente": true
+   "legende": "Dracaufeu"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-007.jpg",
    "album": "kanto",
    "numero": "007",
    "lieu": "No. 007 · Kanto",
-   "legende": "Carapuce",
-   "attente": true
+   "legende": "Carapuce"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-008.jpg",
    "album": "kanto",
    "numero": "008",
    "lieu": "No. 008 · Kanto",
-   "legende": "Carabaffe",
-   "attente": true
+   "legende": "Carabaffe"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-009.jpg",
    "album": "kanto",
    "numero": "009",
    "lieu": "No. 009 · Kanto",
-   "legende": "Tortank",
-   "attente": true
+   "legende": "Tortank"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-010.jpg",
    "album": "kanto",
    "numero": "010",
    "lieu": "No. 010 · Kanto",
-   "legende": "Chenipan",
-   "attente": true
+   "legende": "Chenipan"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-011.jpg",
    "album": "kanto",
    "numero": "011",
    "lieu": "No. 011 · Kanto",
-   "legende": "Chrysacier",
-   "attente": true
+   "legende": "Chrysacier"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-012.jpg",
    "album": "kanto",
    "numero": "012",
    "lieu": "No. 012 · Kanto",
-   "legende": "Papilusion",
-   "attente": true
+   "legende": "Papilusion"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-013.jpg",
    "album": "kanto",
    "numero": "013",
    "lieu": "No. 013 · Kanto",
-   "legende": "Aspicot",
-   "attente": true
+   "legende": "Aspicot"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-014.jpg",
    "album": "kanto",
    "numero": "014",
    "lieu": "No. 014 · Kanto",
-   "legende": "Coconfort",
-   "attente": true
+   "legende": "Coconfort"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-015.jpg",
    "album": "kanto",
    "numero": "015",
    "lieu": "No. 015 · Kanto",
-   "legende": "Dardargnan",
-   "attente": true
+   "legende": "Dardargnan"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-016.jpg",
    "album": "kanto",
    "numero": "016",
    "lieu": "No. 016 · Kanto",
-   "legende": "Roucool",
-   "attente": true
+   "legende": "Roucool"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-017.jpg",
    "album": "kanto",
    "numero": "017",
    "lieu": "No. 017 · Kanto",
-   "legende": "Roucoups",
-   "attente": true
+   "legende": "Roucoups"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-018.jpg",
    "album": "kanto",
    "numero": "018",
    "lieu": "No. 018 · Kanto",
-   "legende": "Roucarnage",
-   "attente": true
+   "legende": "Roucarnage"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-019.jpg",
    "album": "kanto",
    "numero": "019",
    "lieu": "No. 019 · Kanto",
-   "legende": "Rattata",
-   "attente": true
+   "legende": "Rattata"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-020.jpg",
    "album": "kanto",
    "numero": "020",
    "lieu": "No. 020 · Kanto",
-   "legende": "Rattatac",
-   "attente": true
+   "legende": "Rattatac"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-021.jpg",
    "album": "kanto",
    "numero": "021",
    "lieu": "No. 021 · Kanto",
-   "legende": "Piafabec",
-   "attente": true
+   "legende": "Piafabec"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-022.jpg",
    "album": "kanto",
    "numero": "022",
    "lieu": "No. 022 · Kanto",
-   "legende": "Rapasdepic",
-   "attente": true
+   "legende": "Rapasdepic"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-023.jpg",
    "album": "kanto",
    "numero": "023",
    "lieu": "No. 023 · Kanto",
-   "legende": "Abo",
-   "attente": true
+   "legende": "Abo"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-024.jpg",
    "album": "kanto",
    "numero": "024",
    "lieu": "No. 024 · Kanto",
-   "legende": "Arbok",
-   "attente": true
+   "legende": "Arbok"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-025.jpg",
    "album": "kanto",
    "numero": "025",
    "lieu": "No. 025 · Kanto",
-   "legende": "Pikachu",
-   "attente": true
+   "legende": "Pikachu"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-026.jpg",
    "album": "kanto",
    "numero": "026",
    "lieu": "No. 026 · Kanto",
-   "legende": "Raichu",
-   "attente": true
+   "legende": "Raichu"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-027.jpg",
    "album": "kanto",
    "numero": "027",
    "lieu": "No. 027 · Kanto",
-   "legende": "Sabelette",
-   "attente": true
+   "legende": "Sabelette"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-028.jpg",
    "album": "kanto",
    "numero": "028",
    "lieu": "No. 028 · Kanto",
-   "legende": "Sablaireau",
-   "attente": true
+   "legende": "Sablaireau"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-029.jpg",
    "album": "kanto",
    "numero": "029",
    "lieu": "No. 029 · Kanto",
-   "legende": "Nidoran♀",
-   "attente": true
+   "legende": "Nidoran♀"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-030.jpg",
    "album": "kanto",
    "numero": "030",
    "lieu": "No. 030 · Kanto",
-   "legende": "Nidorina",
-   "attente": true
+   "legende": "Nidorina"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-031.jpg",
    "album": "kanto",
    "numero": "031",
    "lieu": "No. 031 · Kanto",
-   "legende": "Nidoqueen",
-   "attente": true
+   "legende": "Nidoqueen"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-032.jpg",
    "album": "kanto",
    "numero": "032",
    "lieu": "No. 032 · Kanto",
-   "legende": "Nidoran♂",
-   "attente": true
+   "legende": "Nidoran♂"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-033.jpg",
    "album": "kanto",
    "numero": "033",
    "lieu": "No. 033 · Kanto",
-   "legende": "Nidorino",
-   "attente": true
+   "legende": "Nidorino"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-034.jpg",
    "album": "kanto",
    "numero": "034",
    "lieu": "No. 034 · Kanto",
-   "legende": "Nidoking",
-   "attente": true
+   "legende": "Nidoking"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-035.jpg",
    "album": "kanto",
    "numero": "035",
    "lieu": "No. 035 · Kanto",
-   "legende": "Mélofée",
-   "attente": true
+   "legende": "Mélofée"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-036.jpg",
    "album": "kanto",
    "numero": "036",
    "lieu": "No. 036 · Kanto",
-   "legende": "Mélodelfe",
-   "attente": true
+   "legende": "Mélodelfe"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-037.jpg",
    "album": "kanto",
    "numero": "037",
    "lieu": "No. 037 · Kanto",
-   "legende": "Goupix",
-   "attente": true
+   "legende": "Goupix"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-038.jpg",
    "album": "kanto",
    "numero": "038",
    "lieu": "No. 038 · Kanto",
-   "legende": "Feunard",
-   "attente": true
+   "legende": "Feunard"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-039.jpg",
    "album": "kanto",
    "numero": "039",
    "lieu": "No. 039 · Kanto",
-   "legende": "Rondoudou",
-   "attente": true
+   "legende": "Rondoudou"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-040.jpg",
    "album": "kanto",
    "numero": "040",
    "lieu": "No. 040 · Kanto",
-   "legende": "Grodoudou",
-   "attente": true
+   "legende": "Grodoudou"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-041.jpg",
    "album": "kanto",
    "numero": "041",
    "lieu": "No. 041 · Kanto",
-   "legende": "Nosferapti",
-   "attente": true
+   "legende": "Nosferapti"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-042.jpg",
    "album": "kanto",
    "numero": "042",
    "lieu": "No. 042 · Kanto",
-   "legende": "Nosferalto",
-   "attente": true
+   "legende": "Nosferalto"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-043.jpg",
    "album": "kanto",
    "numero": "043",
    "lieu": "No. 043 · Kanto",
-   "legende": "Mystherbe",
-   "attente": true
+   "legende": "Mystherbe"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-044.jpg",
    "album": "kanto",
    "numero": "044",
    "lieu": "No. 044 · Kanto",
-   "legende": "Ortide",
-   "attente": true
+   "legende": "Ortide"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-045.jpg",
    "album": "kanto",
    "numero": "045",
    "lieu": "No. 045 · Kanto",
-   "legende": "Rafflesia",
-   "attente": true
+   "legende": "Rafflesia"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-046.jpg",
    "album": "kanto",
    "numero": "046",
    "lieu": "No. 046 · Kanto",
-   "legende": "Paras",
-   "attente": true
+   "legende": "Paras"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-047.jpg",
    "album": "kanto",
    "numero": "047",
    "lieu": "No. 047 · Kanto",
-   "legende": "Parasect",
-   "attente": true
+   "legende": "Parasect"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-048.jpg",
    "album": "kanto",
    "numero": "048",
    "lieu": "No. 048 · Kanto",
-   "legende": "Mimitoss",
-   "attente": true
+   "legende": "Mimitoss"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-049.jpg",
    "album": "kanto",
    "numero": "049",
    "lieu": "No. 049 · Kanto",
-   "legende": "Aéromite",
-   "attente": true
+   "legende": "Aéromite"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-050.jpg",
    "album": "kanto",
    "numero": "050",
    "lieu": "No. 050 · Kanto",
-   "legende": "Taupiqueur",
-   "attente": true
+   "legende": "Taupiqueur"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-051.jpg",
    "album": "kanto",
    "numero": "051",
    "lieu": "No. 051 · Kanto",
-   "legende": "Triopikeur",
-   "attente": true
+   "legende": "Triopikeur"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-052.jpg",
    "album": "kanto",
    "numero": "052",
    "lieu": "No. 052 · Kanto",
-   "legende": "Miaouss",
-   "attente": true
+   "legende": "Miaouss"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-053.jpg",
    "album": "kanto",
    "numero": "053",
    "lieu": "No. 053 · Kanto",
-   "legende": "Persian",
-   "attente": true
+   "legende": "Persian"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-054.jpg",
    "album": "kanto",
    "numero": "054",
    "lieu": "No. 054 · Kanto",
-   "legende": "Psykokwak",
-   "attente": true
+   "legende": "Psykokwak"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-055.jpg",
    "album": "kanto",
    "numero": "055",
    "lieu": "No. 055 · Kanto",
-   "legende": "Akwakwak",
-   "attente": true
+   "legende": "Akwakwak"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-056.jpg",
    "album": "kanto",
    "numero": "056",
    "lieu": "No. 056 · Kanto",
-   "legende": "Férosinge",
-   "attente": true
+   "legende": "Férosinge"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-057.jpg",
    "album": "kanto",
    "numero": "057",
    "lieu": "No. 057 · Kanto",
-   "legende": "Colossinge",
-   "attente": true
+   "legende": "Colossinge"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-058.jpg",
    "album": "kanto",
    "numero": "058",
    "lieu": "No. 058 · Kanto",
-   "legende": "Caninos",
-   "attente": true
+   "legende": "Caninos"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-059.jpg",
    "album": "kanto",
    "numero": "059",
    "lieu": "No. 059 · Kanto",
-   "legende": "Arcanin",
-   "attente": true
+   "legende": "Arcanin"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-060.jpg",
    "album": "kanto",
    "numero": "060",
    "lieu": "No. 060 · Kanto",
-   "legende": "Ptitard",
-   "attente": true
+   "legende": "Ptitard"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-061.jpg",
    "album": "kanto",
    "numero": "061",
    "lieu": "No. 061 · Kanto",
-   "legende": "Têtarte",
-   "attente": true
+   "legende": "Têtarte"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-062.jpg",
    "album": "kanto",
    "numero": "062",
    "lieu": "No. 062 · Kanto",
-   "legende": "Tartard",
-   "attente": true
+   "legende": "Tartard"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-063.jpg",
    "album": "kanto",
    "numero": "063",
    "lieu": "No. 063 · Kanto",
-   "legende": "Abra",
-   "attente": true
+   "legende": "Abra"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-064.jpg",
    "album": "kanto",
    "numero": "064",
    "lieu": "No. 064 · Kanto",
-   "legende": "Kadabra",
-   "attente": true
+   "legende": "Kadabra"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-065.jpg",
    "album": "kanto",
    "numero": "065",
    "lieu": "No. 065 · Kanto",
-   "legende": "Alakazam",
-   "attente": true
+   "legende": "Alakazam"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-066.jpg",
    "album": "kanto",
    "numero": "066",
    "lieu": "No. 066 · Kanto",
-   "legende": "Machoc",
-   "attente": true
+   "legende": "Machoc"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-067.jpg",
    "album": "kanto",
    "numero": "067",
    "lieu": "No. 067 · Kanto",
-   "legende": "Machopeur",
-   "attente": true
+   "legende": "Machopeur"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-068.jpg",
    "album": "kanto",
    "numero": "068",
    "lieu": "No. 068 · Kanto",
-   "legende": "Mackogneur",
-   "attente": true
+   "legende": "Mackogneur"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-069.jpg",
    "album": "kanto",
    "numero": "069",
    "lieu": "No. 069 · Kanto",
-   "legende": "Chétiflor",
-   "attente": true
+   "legende": "Chétiflor"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-070.jpg",
    "album": "kanto",
    "numero": "070",
    "lieu": "No. 070 · Kanto",
-   "legende": "Boustiflor",
-   "attente": true
+   "legende": "Boustiflor"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-071.jpg",
    "album": "kanto",
    "numero": "071",
    "lieu": "No. 071 · Kanto",
-   "legende": "Empiflor",
-   "attente": true
+   "legende": "Empiflor"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-072.jpg",
    "album": "kanto",
    "numero": "072",
    "lieu": "No. 072 · Kanto",
-   "legende": "Tentacool",
-   "attente": true
+   "legende": "Tentacool"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-073.jpg",
    "album": "kanto",
    "numero": "073",
    "lieu": "No. 073 · Kanto",
-   "legende": "Tentacruel",
-   "attente": true
+   "legende": "Tentacruel"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-074.jpg",
    "album": "kanto",
    "numero": "074",
    "lieu": "No. 074 · Kanto",
-   "legende": "Racaillou",
-   "attente": true
+   "legende": "Racaillou"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-075.jpg",
    "album": "kanto",
    "numero": "075",
    "lieu": "No. 075 · Kanto",
-   "legende": "Gravalanch",
-   "attente": true
+   "legende": "Gravalanch"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-076.jpg",
    "album": "kanto",
    "numero": "076",
    "lieu": "No. 076 · Kanto",
-   "legende": "Grolem",
-   "attente": true
+   "legende": "Grolem"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-077.jpg",
    "album": "kanto",
    "numero": "077",
    "lieu": "No. 077 · Kanto",
-   "legende": "Ponyta",
-   "attente": true
+   "legende": "Ponyta"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-078.jpg",
    "album": "kanto",
    "numero": "078",
    "lieu": "No. 078 · Kanto",
-   "legende": "Galopa",
-   "attente": true
+   "legende": "Galopa"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-079.jpg",
    "album": "kanto",
    "numero": "079",
    "lieu": "No. 079 · Kanto",
-   "legende": "Ramoloss",
-   "attente": true
+   "legende": "Ramoloss"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-080.jpg",
    "album": "kanto",
    "numero": "080",
    "lieu": "No. 080 · Kanto",
-   "legende": "Flagadoss",
-   "attente": true
+   "legende": "Flagadoss"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-081.jpg",
    "album": "kanto",
    "numero": "081",
    "lieu": "No. 081 · Kanto",
-   "legende": "Magnéti",
-   "attente": true
+   "legende": "Magnéti"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-082.jpg",
    "album": "kanto",
    "numero": "082",
    "lieu": "No. 082 · Kanto",
-   "legende": "Magnéton",
-   "attente": true
+   "legende": "Magnéton"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-083.jpg",
    "album": "kanto",
    "numero": "083",
    "lieu": "No. 083 · Kanto",
-   "legende": "Canarticho",
-   "attente": true
+   "legende": "Canarticho"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-084.jpg",
    "album": "kanto",
    "numero": "084",
    "lieu": "No. 084 · Kanto",
-   "legende": "Doduo",
-   "attente": true
+   "legende": "Doduo"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-085.jpg",
    "album": "kanto",
    "numero": "085",
    "lieu": "No. 085 · Kanto",
-   "legende": "Dodrio",
-   "attente": true
+   "legende": "Dodrio"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-086.jpg",
    "album": "kanto",
    "numero": "086",
    "lieu": "No. 086 · Kanto",
-   "legende": "Otaria",
-   "attente": true
+   "legende": "Otaria"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-087.jpg",
    "album": "kanto",
    "numero": "087",
    "lieu": "No. 087 · Kanto",
-   "legende": "Lamantine",
-   "attente": true
+   "legende": "Lamantine"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-088.jpg",
    "album": "kanto",
    "numero": "088",
    "lieu": "No. 088 · Kanto",
-   "legende": "Tadmorv",
-   "attente": true
+   "legende": "Tadmorv"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-089.jpg",
    "album": "kanto",
    "numero": "089",
    "lieu": "No. 089 · Kanto",
-   "legende": "Grotadmorv",
-   "attente": true
+   "legende": "Grotadmorv"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-090.jpg",
    "album": "kanto",
    "numero": "090",
    "lieu": "No. 090 · Kanto",
-   "legende": "Kokiyas",
-   "attente": true
+   "legende": "Kokiyas"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-091.jpg",
    "album": "kanto",
    "numero": "091",
    "lieu": "No. 091 · Kanto",
-   "legende": "Crustabri",
-   "attente": true
+   "legende": "Crustabri"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-092.jpg",
    "album": "kanto",
    "numero": "092",
    "lieu": "No. 092 · Kanto",
-   "legende": "Fantominus",
-   "attente": true
+   "legende": "Fantominus"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-093.jpg",
    "album": "kanto",
    "numero": "093",
    "lieu": "No. 093 · Kanto",
-   "legende": "Spectrum",
-   "attente": true
+   "legende": "Spectrum"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-094.jpg",
    "album": "kanto",
    "numero": "094",
    "lieu": "No. 094 · Kanto",
-   "legende": "Ectoplasma",
-   "attente": true
+   "legende": "Ectoplasma"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-095.jpg",
    "album": "kanto",
    "numero": "095",
    "lieu": "No. 095 · Kanto",
-   "legende": "Onix",
-   "attente": true
+   "legende": "Onix"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-096.jpg",
    "album": "kanto",
    "numero": "096",
    "lieu": "No. 096 · Kanto",
-   "legende": "Soporifik",
-   "attente": true
+   "legende": "Soporifik"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-097.jpg",
    "album": "kanto",
    "numero": "097",
    "lieu": "No. 097 · Kanto",
-   "legende": "Hypnomade",
-   "attente": true
+   "legende": "Hypnomade"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-098.jpg",
    "album": "kanto",
    "numero": "098",
    "lieu": "No. 098 · Kanto",
-   "legende": "Krabby",
-   "attente": true
+   "legende": "Krabby"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-099.jpg",
    "album": "kanto",
    "numero": "099",
    "lieu": "No. 099 · Kanto",
-   "legende": "Krabboss",
-   "attente": true
+   "legende": "Krabboss"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-100.jpg",
    "album": "kanto",
    "numero": "100",
    "lieu": "No. 100 · Kanto",
-   "legende": "Voltorbe",
-   "attente": true
+   "legende": "Voltorbe"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-101.jpg",
    "album": "kanto",
    "numero": "101",
    "lieu": "No. 101 · Kanto",
-   "legende": "Électrode",
-   "attente": true
+   "legende": "Électrode"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-102.jpg",
    "album": "kanto",
    "numero": "102",
    "lieu": "No. 102 · Kanto",
-   "legende": "Nœunœuf",
-   "attente": true
+   "legende": "Nœunœuf"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-103.jpg",
    "album": "kanto",
    "numero": "103",
    "lieu": "No. 103 · Kanto",
-   "legende": "Noadkoko",
-   "attente": true
+   "legende": "Noadkoko"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-104.jpg",
    "album": "kanto",
    "numero": "104",
    "lieu": "No. 104 · Kanto",
-   "legende": "Osselait",
-   "attente": true
+   "legende": "Osselait"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-105.jpg",
    "album": "kanto",
    "numero": "105",
    "lieu": "No. 105 · Kanto",
-   "legende": "Ossatueur",
-   "attente": true
+   "legende": "Ossatueur"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-106.jpg",
    "album": "kanto",
    "numero": "106",
    "lieu": "No. 106 · Kanto",
-   "legende": "Kicklee",
-   "attente": true
+   "legende": "Kicklee"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-107.jpg",
    "album": "kanto",
    "numero": "107",
    "lieu": "No. 107 · Kanto",
-   "legende": "Tygnon",
-   "attente": true
+   "legende": "Tygnon"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-108.jpg",
    "album": "kanto",
    "numero": "108",
    "lieu": "No. 108 · Kanto",
-   "legende": "Excelangue",
-   "attente": true
+   "legende": "Excelangue"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-109.jpg",
    "album": "kanto",
    "numero": "109",
    "lieu": "No. 109 · Kanto",
-   "legende": "Smogo",
-   "attente": true
+   "legende": "Smogo"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-110.jpg",
    "album": "kanto",
    "numero": "110",
    "lieu": "No. 110 · Kanto",
-   "legende": "Smogogo",
-   "attente": true
+   "legende": "Smogogo"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-111.jpg",
    "album": "kanto",
    "numero": "111",
    "lieu": "No. 111 · Kanto",
-   "legende": "Rhinocorne",
-   "attente": true
+   "legende": "Rhinocorne"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-112.jpg",
    "album": "kanto",
    "numero": "112",
    "lieu": "No. 112 · Kanto",
-   "legende": "Rhinoféros",
-   "attente": true
+   "legende": "Rhinoféros"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-113.jpg",
    "album": "kanto",
    "numero": "113",
    "lieu": "No. 113 · Kanto",
-   "legende": "Leveinard",
-   "attente": true
+   "legende": "Leveinard"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-114.jpg",
    "album": "kanto",
    "numero": "114",
    "lieu": "No. 114 · Kanto",
-   "legende": "Saquedeneu",
-   "attente": true
+   "legende": "Saquedeneu"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-115.jpg",
    "album": "kanto",
    "numero": "115",
    "lieu": "No. 115 · Kanto",
-   "legende": "Kangourex",
-   "attente": true
+   "legende": "Kangourex"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-116.jpg",
    "album": "kanto",
    "numero": "116",
    "lieu": "No. 116 · Kanto",
-   "legende": "Hypotrempe",
-   "attente": true
+   "legende": "Hypotrempe"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-117.jpg",
    "album": "kanto",
    "numero": "117",
    "lieu": "No. 117 · Kanto",
-   "legende": "Hypocéan",
-   "attente": true
+   "legende": "Hypocéan"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-118.jpg",
    "album": "kanto",
    "numero": "118",
    "lieu": "No. 118 · Kanto",
-   "legende": "Poissirène",
-   "attente": true
+   "legende": "Poissirène"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-119.jpg",
    "album": "kanto",
    "numero": "119",
    "lieu": "No. 119 · Kanto",
-   "legende": "Poissoroy",
-   "attente": true
+   "legende": "Poissoroy"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-120.jpg",
    "album": "kanto",
    "numero": "120",
    "lieu": "No. 120 · Kanto",
-   "legende": "Stari",
-   "attente": true
+   "legende": "Stari"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-121.jpg",
    "album": "kanto",
    "numero": "121",
    "lieu": "No. 121 · Kanto",
-   "legende": "Staross",
-   "attente": true
+   "legende": "Staross"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-122.jpg",
    "album": "kanto",
    "numero": "122",
    "lieu": "No. 122 · Kanto",
-   "legende": "M. Mime",
-   "attente": true
+   "legende": "M. Mime"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-123.jpg",
    "album": "kanto",
    "numero": "123",
    "lieu": "No. 123 · Kanto",
-   "legende": "Insécateur",
-   "attente": true
+   "legende": "Insécateur"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-124.jpg",
    "album": "kanto",
    "numero": "124",
    "lieu": "No. 124 · Kanto",
-   "legende": "Lippoutou",
-   "attente": true
+   "legende": "Lippoutou"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-125.jpg",
    "album": "kanto",
    "numero": "125",
    "lieu": "No. 125 · Kanto",
-   "legende": "Élektek",
-   "attente": true
+   "legende": "Élektek"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-126.jpg",
    "album": "kanto",
    "numero": "126",
    "lieu": "No. 126 · Kanto",
-   "legende": "Magmar",
-   "attente": true
+   "legende": "Magmar"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-127.jpg",
    "album": "kanto",
    "numero": "127",
    "lieu": "No. 127 · Kanto",
-   "legende": "Scarabrute",
-   "attente": true
+   "legende": "Scarabrute"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-128.jpg",
    "album": "kanto",
    "numero": "128",
    "lieu": "No. 128 · Kanto",
-   "legende": "Tauros",
-   "attente": true
+   "legende": "Tauros"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-129.jpg",
    "album": "kanto",
    "numero": "129",
    "lieu": "No. 129 · Kanto",
-   "legende": "Magicarpe",
-   "attente": true
+   "legende": "Magicarpe"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-130.jpg",
    "album": "kanto",
    "numero": "130",
    "lieu": "No. 130 · Kanto",
-   "legende": "Léviator",
-   "attente": true
+   "legende": "Léviator"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-131.jpg",
    "album": "kanto",
    "numero": "131",
    "lieu": "No. 131 · Kanto",
-   "legende": "Lokhlass",
-   "attente": true
+   "legende": "Lokhlass"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-132.jpg",
    "album": "kanto",
    "numero": "132",
    "lieu": "No. 132 · Kanto",
-   "legende": "Métamorph",
-   "attente": true
+   "legende": "Métamorph"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-133.jpg",
    "album": "kanto",
    "numero": "133",
    "lieu": "No. 133 · Kanto",
-   "legende": "Évoli",
-   "attente": true
+   "legende": "Évoli"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-134.jpg",
    "album": "kanto",
    "numero": "134",
    "lieu": "No. 134 · Kanto",
-   "legende": "Aquali",
-   "attente": true
+   "legende": "Aquali"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-135.jpg",
    "album": "kanto",
    "numero": "135",
    "lieu": "No. 135 · Kanto",
-   "legende": "Voltali",
-   "attente": true
+   "legende": "Voltali"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-136.jpg",
    "album": "kanto",
    "numero": "136",
    "lieu": "No. 136 · Kanto",
-   "legende": "Pyroli",
-   "attente": true
+   "legende": "Pyroli"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-137.jpg",
    "album": "kanto",
    "numero": "137",
    "lieu": "No. 137 · Kanto",
-   "legende": "Porygon",
-   "attente": true
+   "legende": "Porygon"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-138.jpg",
    "album": "kanto",
    "numero": "138",
    "lieu": "No. 138 · Kanto",
-   "legende": "Amonita",
-   "attente": true
+   "legende": "Amonita"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-139.jpg",
    "album": "kanto",
    "numero": "139",
    "lieu": "No. 139 · Kanto",
-   "legende": "Amonistar",
-   "attente": true
+   "legende": "Amonistar"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-140.jpg",
    "album": "kanto",
    "numero": "140",
    "lieu": "No. 140 · Kanto",
-   "legende": "Kabuto",
-   "attente": true
+   "legende": "Kabuto"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-141.jpg",
    "album": "kanto",
    "numero": "141",
    "lieu": "No. 141 · Kanto",
-   "legende": "Kabutops",
-   "attente": true
+   "legende": "Kabutops"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-142.jpg",
    "album": "kanto",
    "numero": "142",
    "lieu": "No. 142 · Kanto",
-   "legende": "Ptéra",
-   "attente": true
+   "legende": "Ptéra"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-143.jpg",
    "album": "kanto",
    "numero": "143",
    "lieu": "No. 143 · Kanto",
-   "legende": "Ronflex",
-   "attente": true
+   "legende": "Ronflex"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-144.jpg",
    "album": "kanto",
    "numero": "144",
    "lieu": "No. 144 · Kanto",
-   "legende": "Artikodin",
-   "attente": true
+   "legende": "Artikodin"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-145.jpg",
    "album": "kanto",
    "numero": "145",
    "lieu": "No. 145 · Kanto",
-   "legende": "Électhor",
-   "attente": true
+   "legende": "Électhor"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-146.jpg",
    "album": "kanto",
    "numero": "146",
    "lieu": "No. 146 · Kanto",
-   "legende": "Sulfura",
-   "attente": true
+   "legende": "Sulfura"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-147.jpg",
    "album": "kanto",
    "numero": "147",
    "lieu": "No. 147 · Kanto",
-   "legende": "Minidraco",
-   "attente": true
+   "legende": "Minidraco"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-148.jpg",
    "album": "kanto",
    "numero": "148",
    "lieu": "No. 148 · Kanto",
-   "legende": "Draco",
-   "attente": true
+   "legende": "Draco"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-149.jpg",
    "album": "kanto",
    "numero": "149",
    "lieu": "No. 149 · Kanto",
-   "legende": "Dracolosse",
-   "attente": true
+   "legende": "Dracolosse"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-150.jpg",
    "album": "kanto",
    "numero": "150",
    "lieu": "No. 150 · Kanto",
-   "legende": "Mewtwo",
-   "attente": true
+   "legende": "Mewtwo"
   },
   {
-   "fichier": "fond-kanto.jpg",
+   "fichier": "pk-151.jpg",
    "album": "kanto",
    "numero": "151",
    "lieu": "No. 151 · Kanto",
-   "legende": "Mew",
-   "attente": true
+   "legende": "Mew"
   },
   {
    "fichier": "fond-johto.jpg",

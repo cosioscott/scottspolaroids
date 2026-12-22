@@ -4,7 +4,7 @@
   python3 outils/portraits.py init noms.json     (re)crée photos.json et les fonds de studio
   python3 outils/portraits.py ajouter DOSSIER    met les images du dossier dans les polaroids
 
-Une image s'appelle par son numéro (001.jpg, 25.png) ou par le nom français (Bulbizarre.jpg).
+Une image s'appelle par son numéro (001.jpg, 25.png, 0025_nom.png) ou par le nom français (Bulbizarre.jpg).
 Elle est recadrée en portrait (haut de l'image privilégié) dans la fenêtre du cadre ;
 une image détourée (fond transparent) est posée sur le fond de studio de sa région.
 Nécessite Pillow.
@@ -92,7 +92,8 @@ def ajouter(dossier):
     for f in sorted(Path(dossier).iterdir()):
         if f.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
             continue
-        p = par_num.get(int(f.stem)) if f.stem.isascii() and f.stem.isdigit() else par_nom.get(simple(f.stem))
+        num = re.match(r'[0-9]+(?=$|[ _-])', f.stem)      # 001, 0001_nom, 001 - nom
+        p = par_num.get(int(num[0])) if num else par_nom.get(simple(f.stem))
         if not p:
             ignores.append(f.name)
             continue
@@ -102,7 +103,12 @@ def ajouter(dossier):
             im = im.crop(im.getchannel('A').getbbox() or (0, 0, *im.size))
             im = ImageOps.contain(im, (int(w * .92), int(h * .86)), Image.LANCZOS)
             carte = studio(couleurs[p['album']]).convert('RGBA')
-            carte.alpha_composite(im, ((w - im.width) // 2, h - im.height - int(h * .06)))
+            x, y = (w - im.width) // 2, min(int(h * .54 - im.height / 2), h - im.height - int(h * .06))
+            ombre = Image.new('L', (w // 8, h // 8), 0)      # ombre douce derrière le sujet
+            ombre.paste(im.getchannel('A').resize((im.width // 8, im.height // 8)).point(lambda a: a * 2 // 5), (x // 8, y // 8 + 5))
+            ombre = ombre.filter(ImageFilter.GaussianBlur(5)).resize((w, h), Image.BICUBIC)
+            carte.paste('#14100e', (0, 0), ombre)
+            carte.alpha_composite(im, (x, y))
         else:
             carte = ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(.5, HAUT))
         enregistrer(carte.convert('RGB'), f"pk-{p['numero']}")
