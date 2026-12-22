@@ -233,6 +233,7 @@
     requestAnimationFrame(frame);
     if (galerieSeule() || new URLSearchParams(location.search).get('vue') === 'grille') setMode('grille', true);
     route();
+    if (!location.search && !location.hash) montrerAccueil(true);
   });
 
   // texte écrit « au feutre » sur la bande blanche : lieu + année ('22), ou pour l'album partagé la légende / le prénom
@@ -758,11 +759,13 @@
   function construireMenu() {
     const items = [{ id: null, titre: 'All albums', n: toutes.length }, ...albums];
     const sel = id => id === album;
-    albumMenu.innerHTML = items.map(a =>
+    albumMenu.innerHTML = `<li class="sep-accueil"><button type="button" role="menuitem" data-accueil="1">Home<span>←</span></button></li>` + items.map(a =>
       `<li><button type="button" role="menuitemradio" data-id="${a.id ? escapeHtml(a.id) : ''}" aria-checked="${sel(a.id)}">${escapeHtml(a.titre)}<span>${a.n}</span></button></li>`).join('')
       + `<li class="sep-amis"><button type="button" role="menuitemradio" data-id="${AMIS}" aria-checked="${sel(AMIS)}">Shared album<span>${window.Amis && Amis.n() != null ? Amis.n() : ''}</span></button></li>`;
     albumMenu.querySelectorAll('button').forEach(b => b.addEventListener('click', e => {
-      e.stopPropagation(); ouvrirMenu(false); changerAlbum(b.dataset.id || null);
+      e.stopPropagation(); ouvrirMenu(false);
+      if (b.dataset.accueil) { montrerAccueil(true); return; }
+      changerAlbum(b.dataset.id || null);
     }));
   }
   function ouvrirMenu(on) {
@@ -875,9 +878,17 @@
       construireMenu();
     },
   };
-  function changerAlbum(id) {
+  // changement d'album : les polaroids s'en vont (fondu vers le bas), puis le nouvel album arrive
+  let enTransition = 0;
+  function changerAlbum(id, direct) {
     if (id === AMIS && window.Amis) Amis.charger();
     if (id === album) return;
+    if (!direct) {
+      if (enTransition) return;
+      body.classList.add('sortie');
+      enTransition = setTimeout(() => { enTransition = 0; changerAlbum(id, true); requestAnimationFrame(() => body.classList.remove('sortie')); }, 300);
+      return;
+    }
     if (pick) { pick = null; body.classList.remove('picking'); pickCap.classList.remove('on'); if (window.Social) Social.monter(null, null); retourner(0, true); }
     if (current >= 0) closeViewer();
     history.replaceState(null, '', location.pathname + (id ? '?album=' + encodeURIComponent(id) : '') + (mode === 'grille' ? (id ? '&' : '?') + 'vue=grille' : ''));
@@ -891,6 +902,68 @@
     else { scrollTo(0, 0); arriveGrid(); }
     signalerVue();
   }
+
+
+  /* ---------- Accueil : une pile de polaroids par album (on touche une pile pour l'ouvrir) ---------- */
+  const accueil = document.createElement('section');
+  accueil.id = 'accueil'; accueil.setAttribute('aria-label', 'Albums');
+  document.getElementById('stage').before(accueil);
+  const enAccueil = () => body.classList.contains('accueil');
+  function couvertures(liste, affiche) {
+    const ph = liste.filter(p => !p.vide);
+    if (!ph.length) return ['photos/mini/vide.jpg', 'photos/mini/vide.jpg', 'photos/mini/vide.jpg'];
+    const prem = ph.find(p => p.fichier === affiche) || ph[0];
+    const autres = ph.filter(p => p !== prem);
+    const choix = [autres[Math.floor(autres.length * .62)], autres[Math.floor(autres.length * .3)], prem].filter(Boolean);
+    while (choix.length < 3) choix.unshift(prem);
+    return choix.map(p => p.mini || p.url || 'photos/mini/' + p.fichier);
+  }
+  function construireAccueil() {
+    const amisPh = window.Amis ? Amis.photos() : [];
+    const nAmis = amisPh.filter(p => !p.vide).length;
+    const piles = [
+      ...albums.map(a => ({ id: a.id, titre: a.titre, sous: `${a.n} photos`, ims: couvertures(toutes.filter(p => p.album === a.id), a.affiche) })),
+      { id: '', titre: 'All albums', sous: `${toutes.length} photos`, ims: couvertures(toutes.filter((_, k) => k % 7 === 3)) },
+      { id: AMIS, titre: 'Shared album', sous: nAmis ? `${nAmis} from friends` : 'Add yours', ims: couvertures(amisPh), amis: true },
+    ];
+    accueil.innerHTML = `<div class="ac-grille">${piles.map((p, k) => `<button type="button" class="pile${p.amis ? ' pile-amis' : ''}" data-id="${escapeHtml(p.id)}" style="--k:${k}">
+        <span class="pile-cartes">${p.ims.map((u, j) => `<i style="--j:${j}"><img src="${escapeHtml(u)}" alt="" decoding="async" draggable="false"></i>`).join('')}</span>
+        <span class="pile-titre">${escapeHtml(p.titre)}</span><span class="pile-sous">${escapeHtml(p.sous)}</span></button>`).join('')}</div>`;
+    accueil.querySelectorAll('.pile').forEach(b => {
+      b.addEventListener('pointerenter', () => { if (!tactile) Sons.jouer('souleve'); });
+      b.addEventListener('click', e => { e.stopPropagation(); ouvrirPile(b); });
+    });
+  }
+  function montrerAccueil(on) {
+    if (on === enAccueil()) return;
+    if (on) {
+      if (pick) closePick();
+      if (current >= 0) closeViewer();
+      ouvrirMenu(false);
+      construireAccueil();
+      history.replaceState(null, '', location.pathname);
+      document.title = "Scott's Polaroids";
+      body.classList.add('accueil');
+      accueil.classList.remove('sort'); void accueil.offsetWidth; accueil.classList.add('entre');
+      scrollTo(0, 0);
+    } else body.classList.remove('accueil');
+    signalerVue();
+  }
+  function ouvrirPile(b) {
+    if (accueil.classList.contains('sort')) return;
+    const id = b.dataset.id || null;
+    b.classList.add('choisie'); accueil.classList.add('sort');
+    Sons.jouer('ouvrir');
+    setTimeout(() => {
+      body.classList.remove('accueil'); accueil.classList.remove('sort', 'entre');
+      if (id === album) {
+        history.replaceState(null, '', location.pathname + (id ? '?album=' + encodeURIComponent(id) : '') + (mode === 'grille' ? (id ? '&' : '?') + 'vue=grille' : ''));
+        if (mode === 'flux') { t = -3; tTarget = 0; reveal = { t0: performance.now() }; } else { scrollTo(0, 0); arriveGrid(); }
+        document.title = titreBase(); signalerVue();
+      } else changerAlbum(id, true);
+    }, 520);
+  }
+  document.querySelector('.top .title').addEventListener('click', () => montrerAccueil(true));
 
   document.getElementById('toggleView').addEventListener('click', () => { if (!galerieSeule()) setMode(mode === 'grille' ? 'flux' : 'grille'); });
 

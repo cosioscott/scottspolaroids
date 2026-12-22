@@ -69,7 +69,7 @@ body.mode-grille #ambiance { opacity: 0; }
   position: absolute; inset: 0; opacity: .5; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-body.mode-grille #stage { opacity: 0; visibility: hidden; pointer-events: none; }
+body.mode-grille #stage { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s, visibility .6s; }
 #world { position: absolute; top: 50%; left: 50%; transform-style: preserve-3d; }
 
 .pol {
@@ -638,3 +638,57 @@ body.galerie-seule.mode-flux #stage { visibility: hidden; }
   .soc-fil.on { transform: none; }
 }
 body.fil-on #musique { opacity: 0; pointer-events: none; }
+
+/* ---------- accueil : une pile de polaroids par album ---------- */
+#accueil { display: none; }
+body.accueil #accueil {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 18; overflow-y: auto;
+  padding: 110px 40px 80px; box-sizing: border-box; -webkit-overflow-scrolling: touch;
+}
+body.accueil #stage { opacity: 0 !important; pointer-events: none !important; }
+body.accueil #stage *, body.accueil #grid *, body.accueil #vlog * { visibility: hidden !important; }
+body.accueil #grid, body.accueil #vlog, body.accueil #ambiance, body.accueil #crate, body.accueil #crateBox,
+body.accueil #pickCap, body.accueil #pickClose { visibility: hidden !important; }
+body.accueil .album, body.accueil #toggleView { visibility: hidden; }
+body.accueil .title { opacity: 1 !important; }
+.top .title { cursor: pointer; }
+.ac-grille { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 64px; max-width: 1180px; }
+.pile {
+  all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: clamp(110px, 12.5vw, 170px); -webkit-tap-highlight-color: transparent;
+}
+.pile-cartes { position: relative; display: block; width: 100%; aspect-ratio: .628; margin-bottom: 22px; }
+.pile-cartes i {
+  position: absolute; inset: 0; border-radius: 2.5% / 1.6%; overflow: hidden; background: #e9e7e1;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.06), 0 6px 16px rgba(0,0,0,.18);
+  transform: rotate(calc((var(--j) - 2) * -5.5deg + (var(--j) - 1) * 1deg)) translate(calc((var(--j) - 2) * -6px), calc((var(--j) - 2) * -3px));
+  transition: transform .45s cubic-bezier(.3,1.3,.4,1), box-shadow .3s;
+}
+.pile-cartes i:nth-child(1) { --j: 0; } .pile-cartes i:nth-child(2) { --j: 1; } .pile-cartes i:nth-child(3) { --j: 2; }
+.pile-cartes img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pile:hover .pile-cartes i:nth-child(1), .pile:focus-visible .pile-cartes i:nth-child(1) { transform: rotate(-14deg) translate(-26%, 2%); }
+.pile:hover .pile-cartes i:nth-child(2), .pile:focus-visible .pile-cartes i:nth-child(2) { transform: rotate(9deg) translate(24%, 1%); }
+.pile:hover .pile-cartes i:nth-child(3), .pile:focus-visible .pile-cartes i:nth-child(3) { transform: translateY(-6%) scale(1.03); box-shadow: 0 0 0 .5px rgba(0,0,0,.06), 0 14px 30px rgba(0,0,0,.28); }
+.pile-titre { font-size: 13px; color: var(--fg); }
+.pile-sous { font-size: 10px; color: var(--muted); }
+.pile-amis .pile-titre::after { content: ' ♡'; color: var(--muted); }
+/* arrivée : les piles tombent sur la table l'une après l'autre */
+#accueil.entre .pile { animation: pileArrive .7s cubic-bezier(.2,.9,.25,1.05) both; animation-delay: calc(var(--k) * 70ms + 80ms); }
+@keyframes pileArrive { from { opacity: 0; transform: translateY(40px) rotate(-3deg) scale(.94); } }
+/* départ : la pile choisie grossit et s'efface, les autres glissent */
+#accueil.sort .pile { transition: opacity .35s, transform .5s cubic-bezier(.5,0,.2,1); opacity: 0; transform: translateY(20px) scale(.95); }
+#accueil.sort .pile.choisie { opacity: 0; transform: scale(1.18); transition: opacity .45s .08s, transform .5s cubic-bezier(.3,0,.1,1); }
+#accueil.sort .pile.choisie .pile-cartes i:nth-child(1) { transform: rotate(-22deg) translate(-60%, 0); }
+#accueil.sort .pile.choisie .pile-cartes i:nth-child(2) { transform: rotate(16deg) translate(58%, 0); }
+@media (max-width: 700px) {
+  body.accueil #accueil { padding: 96px 20px 110px; place-items: start center; }
+  .ac-grille { gap: 44px 26px; }
+  .pile { width: calc(50vw - 46px); }
+}
+/* changement d'album : ce qui est affiché s'en va vers le bas avant que le nouvel album arrive */
+#stage { transition: opacity .3s ease, visibility .6s, scale .3s cubic-bezier(.5,0,.75,0); }
+#grid, #vlog { transition: opacity .3s ease, translate .3s cubic-bezier(.5,0,.75,0), scale .3s cubic-bezier(.5,0,.75,0); }
+body.sortie #stage { opacity: 0; scale: .97; }
+body.sortie #grid, body.sortie #vlog { opacity: 0; translate: 0 26px; }
+.album #albumNom { transition: opacity .3s; }
+body.sortie .album #albumNom, body.sortie .album .years { opacity: 0; }
