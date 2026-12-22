@@ -30,8 +30,9 @@
     return d ? `${MOIS[m - 1]} ${d}, ${y}` : `${MOIS[m - 1]} ${y}`;
   };
   // album partagé : photos venues du serveur (url) ou polaroids vides (vide)
-  const src = i => { const p = photos[i]; return p.url || (p.vide ? 'photos/vide.jpg' : 'photos/' + p.fichier); };   // pleine taille
-  const mini = i => { const p = photos[i]; return p.mini || p.url || (p.vide ? 'photos/mini/vide.jpg' : 'photos/mini/' + p.fichier); };   // miniature (flux, grille)
+  const V = '?v=gris1';   // à changer quand des images gardent leur nom mais changent (sinon le navigateur montre les anciennes)
+  const src = i => { const p = photos[i]; return p.url || (p.vide ? 'photos/vide.jpg' : 'photos/' + p.fichier + V); };   // pleine taille
+  const mini = i => { const p = photos[i]; return p.mini || p.url || (p.vide ? 'photos/mini/vide.jpg' : 'photos/mini/' + p.fichier + V); };   // miniature (flux, grille)
   const idPhoto = i => { const p = photos[i]; return !p || p.vide ? null : p.numero ? 'pk-' + p.numero : (p.cle || p.fichier || null); };   // pour les réactions / commentaires
   const estVide = i => !!(photos[i] && photos[i].vide);
   // affiche la miniature tout de suite, puis la pleine taille une fois chargée
@@ -919,7 +920,7 @@
     const autres = ph.filter(p => p !== prem);
     const choix = [autres[Math.floor(autres.length * .62)], autres[Math.floor(autres.length * .3)], prem].filter(Boolean);
     while (choix.length < 3) choix.unshift(prem);
-    return choix.map(p => p.mini || p.url || 'photos/mini/' + p.fichier);
+    return choix.map(p => p.mini || p.url || 'photos/mini/' + p.fichier + V);
   }
   function construireAccueil() {
     const piles = [
