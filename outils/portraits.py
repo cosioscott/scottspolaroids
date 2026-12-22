@@ -97,6 +97,53 @@ def degrade(im):
     return ImageChops.soft_light(fond, grain())
 
 
+def flou(masque, rayon):
+    """Flou large calculé au quart de la taille."""
+    w, h = masque.size
+    return masque.resize((w // 4, h // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(rayon / 4)).resize((w, h), Image.BICUBIC)
+
+
+@functools.lru_cache(1)
+def eclat():
+    """Lumière du flash : forte au centre, elle tombe vite vers les bords."""
+    _, _, w, h = FENETRE
+    m = Image.new('L', (w // 8, h // 8), 92)
+    ImageDraw.Draw(m).ellipse((-w * .004, h * .006, w * .129, h * .108), fill=255)
+    return m.filter(ImageFilter.GaussianBlur(w / 8 * .2)).resize((w, h), Image.BICUBIC)
+
+
+def photo_flash(im, fond, x, y):
+    """Le sujet détouré, comme photographié à l'Instax avec le flash de face."""
+    w, h = fond.size
+    masque = Image.new('L', (w, h), 0)
+    masque.paste(im.getchannel('A'), (x, y))
+    # ombre portée du flash : nette, sombre, décalée sur le fond juste derrière
+    ombre = ImageChops.offset(masque, 30, 26)
+    ImageDraw.Draw(ombre).rectangle((0, 0, 30, h), fill=0)
+    ImageDraw.Draw(ombre).rectangle((0, 0, w, 26), fill=0)
+    ombre = ImageChops.lighter(ombre.filter(ImageFilter.GaussianBlur(7)).point(lambda v: v * 50 // 100), flou(masque, 60).point(lambda v: v * 22 // 100))
+    carte = fond.copy()
+    carte.paste('#1a1214', (0, 0), ombre)
+    # sujet : plein éclairage de face, contours qui s'assombrissent
+    sujet = Image.new('RGB', (w, h))
+    sujet.paste(im.convert('RGB'), (x, y))
+    volume = flou(masque, 46).point(lambda v: min(255, 60 + v * 215 // 255))
+    sujet = ImageChops.multiply(sujet, Image.merge('RGB', [volume] * 3))
+    sujet = sujet.point([min(255, round(v * 1.1 + 34 * (v / 255) ** 3)) for v in range(256)] * 3)
+    carte.paste(sujet, (0, 0), masque)
+    # chute de lumière, halo des hautes lumières
+    carte = ImageChops.multiply(carte, Image.merge('RGB', [eclat()] * 3))
+    hautes = carte.point([max(0, v - 205) * 3 for v in range(256)] * 3)
+    carte = ImageChops.screen(carte, flou(hautes, 26).point(lambda v: v * 45 // 100))
+    # rendu du film : noirs délavés un peu bleus, blancs chauds, contraste doux
+    def film(bas, haut, g):
+        return [round(bas + (haut - bas) * (v / 255) ** g) for v in range(256)]
+    carte = carte.point(film(20, 255, .84) + film(24, 250, .87) + film(32, 236, .9))
+    # la chimie de l'Instax : piqué doux, grain sur toute l'image
+    carte = carte.filter(ImageFilter.GaussianBlur(1.1))
+    return Image.blend(carte, ImageChops.soft_light(carte, grain()), .42)
+
+
 def enregistrer(image, nom):
     x, y, w, h = FENETRE
     carte = Image.open(PHOTOS / 'cadre.jpg').convert('RGB')
@@ -145,9 +192,9 @@ def ajouter(dossier):
         if im.getchannel('A').getextrema()[0] < 250:      # image détourée
             im = im.crop(im.getchannel('A').getbbox() or (0, 0, *im.size))
             im = ImageOps.contain(im, (int(w * .92), int(h * .86)), Image.LANCZOS)
-            carte = degrade(im).convert('RGBA')
+            fond = degrade(im)
             x, y = (w - im.width) // 2, min(int(h * .54 - im.height / 2), h - im.height - int(h * .06))
-            carte.alpha_composite(im, (x, y))
+            carte = photo_flash(im, fond, x, y)
         else:
             carte = ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(.5, HAUT))
         enregistrer(carte.convert('RGB'), f"pk-{p['numero']}")
