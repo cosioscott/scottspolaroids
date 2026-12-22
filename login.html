@@ -55,7 +55,7 @@
     html, body { transition: background-color .4s, color .4s; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
-  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (_) {}</script>
+  <script>try { if (localStorage.getItem('theme') === 'light') { document.documentElement.classList.add('light'); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = '#fbfaf7'; } } catch (_) {}</script>
 </head>
 <body>
   <button class="theme" id="theme" type="button" aria-label="Switch theme" title="Light / dark"><span></span></button>
@@ -84,7 +84,7 @@
     document.getElementById('theme').addEventListener('click', () => {
       const clair = document.documentElement.classList.toggle('light');
       try { localStorage.setItem('theme', clair ? 'light' : 'dark'); } catch (_) {}
-      document.querySelector('meta[name="theme-color"]').content = clair ? '#efede7' : '#0b0b0a';
+      document.querySelector('meta[name="theme-color"]').content = clair ? '#fbfaf7' : '#0b0b0a';
       document.getElementById('pw')?.focus();
     });
     // inclinaison du dos vers la souris (même réglage que la photo ouverte du site)

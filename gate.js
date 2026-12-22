@@ -15,7 +15,7 @@
     const clair = !document.body.classList.contains('light');
     document.body.classList.toggle('light', clair);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = clair ? '#efede7' : '#0b0b0a';
+    if (meta) meta.content = clair ? '#fbfaf7' : '#0b0b0a';
     try { localStorage.setItem('theme', clair ? 'light' : 'dark'); } catch (_) {}
     try { Sons.jouer('theme', clair); } catch (_) {}
     pw.focus();

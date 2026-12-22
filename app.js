@@ -882,7 +882,7 @@
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   function setTheme(light) {
     body.classList.toggle('light', light);
-    themeMeta.content = light ? '#efede7' : '#0b0b0a';
+    themeMeta.content = light ? '#fbfaf7' : '#0b0b0a';
     try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (_) {}
   }
   try { if (localStorage.getItem('theme') === 'light') setTheme(true); } catch (_) {}

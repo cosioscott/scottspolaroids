@@ -20,6 +20,10 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 body.light::before { opacity: .12; filter: invert(1); }
+/* mode clair : la page entière (au-dessus/derrière le body, ex. zone de l'heure sur iPhone) doit être claire aussi */
+html:has(body.light) { background: #fbfaf7; }
+/* menu des albums ouvert : au-dessus de la vidéo de l'album (téléphone) */
+body:has(#albumMenu:not([hidden])) .top { z-index: 70; }
 body.mode-flux { overflow: hidden; height: 100vh; height: 100dvh; }
 html:has(body.mode-grille), body.mode-grille { overflow-x: clip; }   /* la grille zoomée ne doit pas élargir la page sur téléphone */
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
