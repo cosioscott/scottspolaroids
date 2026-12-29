@@ -141,7 +141,7 @@
     let j = null;
     try { const r = await fetch('/api/music', { credentials: 'same-origin' }); j = await r.json(); } catch (_) {}
     if (!j) return;
-    if (j.invite) $('.m-ajout').href = j.invite;
+    if (j.invite) $('.m-ajout').href = j.invite; else $('.m-ajout').remove();   // version publique : pas de lien d'invitation
     $('.m-ouvrir').dataset.playlist = j.playlist || '';
     $('.m-ouvrir').href = j.playlist || '';
     pistes = (j.tracks || []).filter(t => t && t.id);
