@@ -181,6 +181,7 @@
   /* ---------- Polaroid en grand ---------- */
   function montrer(k) {
     const p = liste[k];
+    dispatchEvent(new CustomEvent('sp:fond', { detail: p.i }));   // fond de page aux couleurs de la photo
     bImg.src = p.mini; bImg.alt = p.legende;
     const full = new Image(); full.src = p.src; full.onload = () => { if (ouvert === k) bImg.src = p.src; };
     bLeg.textContent = p.legende;
@@ -196,6 +197,7 @@
   function fermer() {
     if (ouvert < 0) return;
     ouvert = -1; relancer();
+    dispatchEvent(new CustomEvent('sp:fond', { detail: -1 }));
     box.classList.remove('on'); box.classList.add('ferme');
     jouer('fermer');
     setTimeout(() => { if (ouvert < 0) { box.hidden = true; box.classList.remove('ferme'); } }, 320);
