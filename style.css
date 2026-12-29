@@ -97,7 +97,7 @@ body.mode-grille #stage { opacity: 0; visibility: hidden; pointer-events: none; 
 /* le dos d'un Instax Mini (photo du vrai dos) */
 .pol .rear {
   transform: rotateY(180deg) translateZ(calc(var(--thick) / 2));
-  background: #1c1a1b url("photos/dos-instax-hd.jpg") center / 100% 100% no-repeat;
+  background: #1c1a1b url("photos/dos-instax-hd.jpg?v=pk2") center / 100% 100% no-repeat;
 }
 /* tranches (épaisseur du polaroid, visible de profil) */
 .pol .ex, .pol .ey { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
@@ -158,7 +158,7 @@ body.mode-grille #grid { display: grid; }
 .gdos {
   position: absolute; inset: 0; border-radius: 2.5% / 1.6%; transform: rotateY(180deg);
   backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: hidden;
-  background: #1c1a1b url("photos/dos-instax-hd.jpg") center / 100% 100%;
+  background: #1c1a1b url("photos/dos-instax-hd.jpg?v=pk2") center / 100% 100%;
   box-shadow: 0 0 0 .5px rgba(0,0,0,.06), var(--sx, 0px) var(--sy, 6px) var(--sb, 9px) rgba(0,0,0,var(--sh, .12));
 }
 .gcard.retournee .gdos, .gcard.cur .gdos { visibility: visible; }
@@ -318,7 +318,7 @@ html.locked body > :not(#gate):not(script) { visibility: hidden; }
 #gate .g-card { width: min(170px, 38vw); aspect-ratio: .628; perspective: 600px; animation: g-arrive 1s cubic-bezier(.2,.7,.2,1) both; }
 #gate .g-card i {
   display: block; width: 100%; height: 100%; border-radius: 4.5% / 2.8%;
-  background: #1c1a1b url("photos/dos-instax-hd.jpg") center / 100% 100%;
+  background: #1c1a1b url("photos/dos-instax-hd.jpg?v=pk2") center / 100% 100%;
   box-shadow: 0 0 0 .5px rgba(0,0,0,.06), var(--sx, 0px) var(--sy, 8px) 28px rgba(0,0,0,.18);
   transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) scale(var(--s, 1));
 }

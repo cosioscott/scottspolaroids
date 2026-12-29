@@ -915,19 +915,16 @@
   accueil.id = 'accueil'; accueil.setAttribute('aria-label', 'Albums');
   document.getElementById('stage').before(accueil);
   const enAccueil = () => body.classList.contains('accueil');
-  function couvertures(liste, affiche) {
-    const ph = liste.filter(p => !p.vide);
-    if (!ph.length) return ['photos/mini/vide.jpg', 'photos/mini/vide.jpg', 'photos/mini/vide.jpg'];
-    const prem = ph.find(p => p.fichier === affiche) || ph[0];
-    const autres = ph.filter(p => p !== prem);
-    const choix = [autres[Math.floor(autres.length * .62)], autres[Math.floor(autres.length * .3)], prem].filter(Boolean);
-    while (choix.length < 3) choix.unshift(prem);
+  // trois polaroids tirés au hasard, différents à chaque affichage de l'accueil (demandé par Scott le 2026-12-29)
+  function couvertures(liste) {
+    const ph = liste.filter(p => !p.vide), choix = [];
+    while (choix.length < 3 && ph.length) choix.push(ph.splice(Math.floor(Math.random() * ph.length), 1)[0]);
     return choix.map(p => p.mini || p.url || 'photos/mini/' + p.fichier + V);
   }
   function construireAccueil() {
     const piles = [
-      ...albums.map(a => ({ id: a.id, titre: a.titre, sous: `${a.n} Pokémon`, ims: couvertures(toutes.filter(p => p.album === a.id), a.affiche) })),
-      { id: '', titre: 'All albums', sous: `${toutes.length} Pokémon`, ims: couvertures(toutes.filter((_, k) => k % 7 === 3)) },
+      ...albums.map(a => ({ id: a.id, titre: a.titre, sous: `${a.n} Pokémon`, ims: couvertures(toutes.filter(p => p.album === a.id)) })),
+      { id: '', titre: 'All albums', sous: `${toutes.length} Pokémon`, ims: couvertures(toutes) },
     ];
     accueil.innerHTML = `<div class="ac-grille">${piles.map((p, k) => `<button type="button" class="pile${p.amis ? ' pile-amis' : ''}" data-id="${escapeHtml(p.id)}" style="--k:${k}">
         <span class="pile-cartes">${p.ims.map((u, j) => `<i style="--j:${j}"><img src="${escapeHtml(u)}" alt="" decoding="async" draggable="false"></i>`).join('')}</span>
