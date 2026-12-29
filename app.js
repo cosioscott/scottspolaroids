@@ -186,7 +186,7 @@
     majVlog(a);
     const years = photos.map(p => +(p.date || '').slice(0, 4)).filter(Boolean);
     const span = years.length ? (Math.min(...years) === Math.max(...years) ? Math.min(...years) : `${Math.min(...years)} – ${Math.max(...years)}`) : '';
-    document.getElementById('albumNom').textContent = a ? a.titre : 'All albums';
+    document.getElementById('albumNom').textContent = a ? a.titre : 'All regions';
     document.getElementById('years').textContent = a && String(a.titre).includes(String(span)) ? '' : span;
     document.title = titreBase();
   }
@@ -761,7 +761,7 @@
   function titreBase() { const a = album === AMIS ? ALBUM_AMIS : albums.find(x => x.id === album); return a ? `${a.titre} · Polaroids` : 'Polaroids'; }
   const albumBtn = document.getElementById('albumBtn'), albumMenu = document.getElementById('albumMenu');
   function construireMenu() {
-    const items = [{ id: null, titre: 'All albums', n: toutes.length }, ...albums];
+    const items = [{ id: null, titre: 'All regions', n: toutes.length }, ...albums];
     const sel = id => id === album;
     albumMenu.innerHTML = `<li class="sep-accueil"><button type="button" role="menuitem" data-accueil="1">Home<span>←</span></button></li>` + items.map(a =>
       `<li><button type="button" role="menuitemradio" data-id="${a.id ? escapeHtml(a.id) : ''}" aria-checked="${sel(a.id)}">${escapeHtml(a.titre)}<span>${a.n}</span></button></li>`).join('');
@@ -924,7 +924,7 @@
   function construireAccueil() {
     const piles = [
       ...albums.map(a => ({ id: a.id, titre: a.titre, sous: `${a.n} Pokémon`, ims: couvertures(toutes.filter(p => p.album === a.id)) })),
-      { id: '', titre: 'All albums', sous: `${toutes.length} Pokémon`, ims: couvertures(toutes) },
+      { id: '', titre: 'All regions', sous: `${toutes.length} Pokémon`, ims: couvertures(toutes) },
     ];
     accueil.innerHTML = `<div class="ac-grille">${piles.map((p, k) => `<button type="button" class="pile${p.amis ? ' pile-amis' : ''}" data-id="${escapeHtml(p.id)}" style="--k:${k}">
         <span class="pile-cartes">${p.ims.map((u, j) => `<i style="--j:${j}"><img src="${escapeHtml(u)}" alt="" decoding="async" draggable="false"></i>`).join('')}</span>
